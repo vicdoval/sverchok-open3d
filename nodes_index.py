@@ -15,6 +15,8 @@ def nodes_index():
                     ("point_cloud.point_cloud_mask", "SvO3PointCloudMaskNode"),
                     ("point_cloud.point_cloud_join", "SvO3PointCloudJoinNode"),
                     ("point_cloud.point_cloud_calc_normals", "SvO3PointCloudCalcNormalsNode"),
+                    ("point_cloud.point_cloud_icp", "SvO3PointCloudICPNode"),
+                    ("point_cloud.point_cloud_evaluate_registration", "SvO3PointCloudEvaluateRegistrationNode"),
                     ]},
                 {"Triangle Mesh": [
                     ({'icon_name': 'SV_DELAUNAY'}, ),
