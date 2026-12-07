@@ -41,3 +41,10 @@ try:
     print(f"Open3D {o3d.__version__}: {len(ids)} nodes instantiated; geometry smoke passed")
 finally:
     bpy.data.node_groups.remove(tree)
+
+# Each feature supplies an independent headless test module.
+import runpy
+from pathlib import Path
+for test in sorted(Path(__file__).parent.glob("ci_feature_*.py")):
+    print(f"Running {test.name}")
+    runpy.run_path(str(test), run_name="__main__")
