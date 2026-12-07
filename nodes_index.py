@@ -38,5 +38,8 @@ def nodes_index():
                     ("triangle_mesh.triangle_mesh_intersect", "SvO3TriangleMeshIntersectNode"),
                     ("triangle_mesh.triangle_mesh_self_intersect", "SvO3TriangleMeshSelfIntersectNode"),
                     ("triangle_mesh.triangle_mesh_clean", "SvO3TriangleMeshCleanNode"),
+                    ("triangle_mesh.mesh_boolean", "SvO3MeshBooleanNode"),
+                    ("triangle_mesh.mesh_clip_plane", "SvO3MeshClipPlaneNode"),
+                    ("triangle_mesh.mesh_fill_holes", "SvO3MeshFillHolesNode"),
                 ]},
             ]}]
