@@ -1,0 +1,42 @@
+name: Blender Open3D CI
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master, 'ci/**', 'feature/**', 'fix/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: vicdoval/sverchok
+          ref: a5a37993533c635f194a28b90698b04f579ed659
+          path: .ci/sverchok
+      - uses: actions/cache@v4
+        with:
+          path: .ci/blender
+          key: blender-4.5.10-open3d-0.19-v1
+      - name: Install Blender and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libxfixes3 libegl1 libgomp1
+          if [ ! -x .ci/blender/blender ]; then
+            mkdir -p .ci/blender
+            curl -fL --retry 3 https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.10-linux-x64.tar.xz | tar -xJ -C .ci/blender --strip-components=1
+          fi
+          PY=.ci/blender/4.5/python/bin/python3.11
+          "$PY" -m ensurepip
+          "$PY" -m pip install 'numpy<2.3' 'scipy<1.17' geomdl scikit-image 'open3d==0.19.0'
+      - name: Register addons and test geometry
+        run: |
+          mkdir -p "$RUNNER_TEMP/blender/scripts/addons"
+          ln -s "$GITHUB_WORKSPACE/.ci/sverchok" "$RUNNER_TEMP/blender/scripts/addons/sverchok"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/blender/scripts/addons/sverchok_open3d"
+          export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
+          .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_smoke.py
