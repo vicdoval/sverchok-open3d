@@ -5,6 +5,11 @@ def nodes_index():
                 ("utils.o3d_import", "SvO3ImportNode"),     # Menu item path and class name
                 ("utils.o3d_export", "SvO3ExportNode"),
                 ("utils.o3d_transform", "SvO3Transform"),
+                {"Voxel Grid": [
+                    ("utils.voxelize", "SvO3VoxelizeNode"),
+                    ("utils.voxel_grid_out", "SvO3VoxelGridOutNode"),
+                    ("utils.voxel_grid_query", "SvO3VoxelGridQueryNode"),
+                ]},
                 {"Point Cloud": [
                     ({'icon_name': 'OUTLINER_DATA_POINTCLOUD'}, ),
                     ("point_cloud.point_cloud_in", "SvO3PointCloudInNode"),

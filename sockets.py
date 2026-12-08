@@ -55,7 +55,22 @@ class SvO3RaycastingSceneSocket(NodeSocket, SvSocketCommon):
         types = (o3d.t.geometry.RaycastingScene,) if o3d is not None else ()
         return graft_data(data, item_level=0, data_types=types)
 
+class SvO3VoxelGridSocket(NodeSocket, SvSocketCommon):
+    """Sparse Open3D voxel grid."""
+    bl_idname = "SvO3VoxelGridSocket"
+    bl_label = "Open3D Voxel Grid Socket"
+    nesting_level: bpy.props.IntProperty(default=1)
+    color = (0.36, 0.72, 0.38, 1.0)
+
+    def do_flatten(self, data):
+        types = (o3d.geometry.VoxelGrid,) if o3d is not None else ()
+        return flatten_data(data, 1, data_types=types)
+
+    def do_graft(self, data):
+        types = (o3d.geometry.VoxelGrid,) if o3d is not None else ()
+        return graft_data(data, item_level=0, data_types=types)
+
 classes = [
-    SvO3PointCloudSocket, SvO3TriangleMeshSocket, SvO3RaycastingSceneSocket
+    SvO3PointCloudSocket, SvO3TriangleMeshSocket, SvO3RaycastingSceneSocket, SvO3VoxelGridSocket
 ]
 register, unregister = bpy.utils.register_classes_factory(classes)

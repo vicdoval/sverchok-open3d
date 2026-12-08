@@ -3,7 +3,8 @@ Sverchok-Open3D
 
 Sverchok-Open3D exposes Open3D geometry and processing operations as Sverchok
 nodes. The addon currently works with Open3D legacy ``PointCloud`` and
-``TriangleMesh`` geometry objects.
+``TriangleMesh`` geometry objects, sparse ``VoxelGrid`` objects and reusable
+``RaycastingScene`` snapshots.
 
 The pages below describe the Sverchok-facing behavior of each node and link to
 the corresponding Open3D API documentation.
@@ -15,6 +16,7 @@ the corresponding Open3D API documentation.
    nodes/utils/o3d_import
    nodes/utils/o3d_export
    nodes/utils/o3d_transform
+   nodes/utils/voxel_grid
 
 .. toctree::
    :maxdepth: 2

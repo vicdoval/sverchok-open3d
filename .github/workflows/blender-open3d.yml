@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [master]
   push:
-    branches: [master, 'ci/**', 'feature/**', 'fix/**']
+    branches: [master, 'ci/**', 'feature/**', 'fix/**', 'integration/**', 'benchmark/**']
   workflow_dispatch:
 permissions:
   contents: read
