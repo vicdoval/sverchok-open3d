@@ -18,7 +18,7 @@ def slice_mesh(mesh, point, normal, offsets):
         raise ValueError('Plane point and nonzero normal must be finite')
     if not np.isfinite(offsets).all():
         raise ValueError('Offsets must be finite')
-    normal /= length
+    normal = normal / length
     if not len(mesh.triangles):
         return [(np.empty((0,3)), np.empty((0,2), dtype=np.int64)) for _ in offsets]
     tensor = o3d.t.geometry.TriangleMesh.from_legacy(mesh)
