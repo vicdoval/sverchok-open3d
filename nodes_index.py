@@ -12,6 +12,7 @@ def nodes_index():
                     ("utils.voxel_grid_query", "SvO3VoxelGridQueryNode"),
                     ("utils.voxel_grid_boolean", "SvO3VoxelGridBooleanNode"),
                     ("utils.voxel_grid_surface", "SvO3VoxelGridSurfaceNode"),
+                    ("utils.voxel_grid_morphology", "SvO3VoxelGridMorphologyNode"),
                 ]},
                 {"Point Cloud": [
                     ({'icon_name': 'OUTLINER_DATA_POINTCLOUD'}, ),

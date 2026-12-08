@@ -18,3 +18,8 @@ Solid voxelization
 ------------------
 
 Solid Voxelize selects cells whose centers lie inside a watertight triangle mesh using Open3D occupancy queries. The Origin is the lattice corner at index (0,0,0), defaulting to world origin. Use identical Origin and Voxel Size for aligned Boolean operands. The method is a center-sampled approximation; thin features smaller than a voxel may disappear, and centers exactly on a surface have ambiguous membership. It is not conservative surface voxelization. Input meshes are unchanged. Candidate centers are evaluated in blocks; Max Candidate Cells prevents unbounded work for large bounding boxes. Occupied cells are stored sparsely, but processing time depends on the full bounding box. Colors are a constant gray. Nested intersecting shells are not Boolean unions.
+
+Voxel morphology
+----------------
+
+Voxel Grid Morphology applies dilation, erosion, opening or closing to the occupied cell set. Choose six face neighbors (Manhattan distance) or 26 face/edge/corner neighbors (Chebyshev distance). Iterations specifies the number of passes per stage; zero returns an equivalent independent grid. Opening erodes then dilates; closing dilates then erodes. Origin and cell size are preserved. Existing cells retain their original colors, while newly occupied cells are gray. Max Cells limits intermediate expansion. This first implementation uses sparse Python sets, not a dense array or compiled accelerator. Results approximate morphology at the chosen voxel resolution.
