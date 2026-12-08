@@ -13,3 +13,8 @@ Boolean and surface extraction
 Voxel Grid Boolean supports union, intersection, A minus B and symmetric difference. Both grids must have the same voxel size and origins offset by integer cells (within numerical tolerance). No resampling is performed. Output uses A's lattice and A's color for shared cells. Inputs are unchanged.
 
 Voxel Grid Surface emits outward-facing quads on exposed cell faces and shares vertices at identical lattice corners. Internal faces between occupied neighbors are omitted. Edge- or corner-touching cells can produce non-manifold topology; no smoothing or greedy quad merging is performed. Colors are not emitted by this node.
+
+Solid voxelization
+------------------
+
+Solid Voxelize selects cells whose centers lie inside a watertight triangle mesh using Open3D occupancy queries. The Origin is the lattice corner at index (0,0,0), defaulting to world origin. Use identical Origin and Voxel Size for aligned Boolean operands. The method is a center-sampled approximation; thin features smaller than a voxel may disappear, and centers exactly on a surface have ambiguous membership. It is not conservative surface voxelization. Input meshes are unchanged. Candidate centers are evaluated in blocks; Max Candidate Cells prevents unbounded work for large bounding boxes. Occupied cells are stored sparsely, but processing time depends on the full bounding box. Colors are a constant gray. Nested intersecting shells are not Boolean unions.

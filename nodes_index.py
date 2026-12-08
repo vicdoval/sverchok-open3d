@@ -7,6 +7,7 @@ def nodes_index():
                 ("utils.o3d_transform", "SvO3Transform"),
                 {"Voxel Grid": [
                     ("utils.voxelize", "SvO3VoxelizeNode"),
+                    ("utils.solid_voxelize", "SvO3SolidVoxelizeNode"),
                     ("utils.voxel_grid_out", "SvO3VoxelGridOutNode"),
                     ("utils.voxel_grid_query", "SvO3VoxelGridQueryNode"),
                     ("utils.voxel_grid_boolean", "SvO3VoxelGridBooleanNode"),
