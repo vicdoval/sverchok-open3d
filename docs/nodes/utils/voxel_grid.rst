@@ -23,3 +23,8 @@ Voxel morphology
 ----------------
 
 Voxel Grid Morphology applies dilation, erosion, opening or closing to the occupied cell set. Choose six face neighbors (Manhattan distance) or 26 face/edge/corner neighbors (Chebyshev distance). Iterations specifies the number of passes per stage; zero returns an equivalent independent grid. Opening erodes then dilates; closing dilates then erodes. Origin and cell size are preserved. Existing cells retain their original colors, while newly occupied cells are gray. Max Cells limits intermediate expansion. This first implementation uses sparse Python sets, not a dense array or compiled accelerator. Results approximate morphology at the chosen voxel resolution.
+
+Voxel scalar field
+------------------
+
+Voxel Grid Scalar Field outputs a native Sverchok scalar field. Cell mode returns 0 or 1 according to voxel membership. Trilinear mode interpolates the binary values at cell centers, giving a continuous field in [0,1]; use an isovalue of 0.5 as a starting point for Marching Cubes. The result is not a signed distance field and interpolation can round or alter thin features. The field stores a sorted snapshot of occupied integer cell indices and performs vectorized NumPy lookups in batches without allocating a dense volume. Re-evaluating the node rebuilds its snapshot. The input grid is unchanged.
