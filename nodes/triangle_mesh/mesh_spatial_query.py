@@ -8,10 +8,22 @@ from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
 from sverchok_open3d.dependencies import open3d as o3d
 
 
-def make_scene(mesh):
+def make_combined_scene(meshes):
+    """Build a snapshot whose geometry IDs equal the input mesh indices."""
     scene = o3d.t.geometry.RaycastingScene()
-    scene.add_triangles(o3d.t.geometry.TriangleMesh.from_legacy(mesh))
+    for index, mesh in enumerate(meshes):
+        if not isinstance(mesh, o3d.geometry.TriangleMesh):
+            raise TypeError('Expected an Open3D triangle mesh')
+        if not len(mesh.triangles):
+            raise ValueError(f'Mesh {index} has no triangles')
+        geometry_id = scene.add_triangles(o3d.t.geometry.TriangleMesh.from_legacy(mesh))
+        if geometry_id != index:
+            raise RuntimeError('Unexpected Open3D geometry ID')
     return scene
+
+
+def make_scene(mesh):
+    return make_combined_scene([mesh])
 
 
 def resolve_scene(geometry, scenes):
@@ -52,7 +64,7 @@ class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
     def update_sockets(self, context):
         closest = self.mode == 'CLOSEST'
         self.outputs['Values'].hide_safe = closest
-        for name in ('Closest Points', 'Face Index', 'UV', 'Normals'):
+        for name in ('Closest Points', 'Face Index', 'UV', 'Normals', 'Mesh Index'):
             self.outputs[name].hide_safe = not closest
         updateNode(self, context)
 
@@ -76,6 +88,7 @@ class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
         self.outputs.new('SvStringsSocket', 'Face Index')
         self.outputs.new('SvStringsSocket', 'UV')
         self.outputs.new('SvVerticesSocket', 'Normals')
+        self.outputs.new('SvStringsSocket', 'Mesh Index')
         self.update_sockets(context)
 
     def draw_buttons(self, context, layout):
@@ -87,20 +100,20 @@ class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
         layout.prop(self, 'list_match')
 
     def process_data(self, params):
-        outputs = [[] for _ in range(5)]
+        outputs = [[] for _ in range(6)]
         scenes = {}
         def convert(value):
             a = value.numpy()
             return a if self.output_numpy else a.tolist()
         for mesh, points in zip(*params):
-            row = [[], [], [], [], []]
+            row = [[], [], [], [], [], []]
             if len(points):
                 scene = resolve_scene(mesh, scenes)
                 query = as_tensor(points)
                 if self.mode == 'CLOSEST':
                     result = scene.compute_closest_points(query)
                     row[1:] = [convert(result[k]) for k in (
-                        'points', 'primitive_ids', 'primitive_uvs', 'primitive_normals')]
+                        'points', 'primitive_ids', 'primitive_uvs', 'primitive_normals', 'geometry_ids')]
                 else:
                     method = {'DISTANCE': scene.compute_distance,
                               'SIGNED': scene.compute_signed_distance,

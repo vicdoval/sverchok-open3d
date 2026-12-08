@@ -28,7 +28,8 @@ class SvO3MeshRaycastNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode)
         self.inputs.new('SvVerticesSocket', 'Directions').is_mandatory = True
         for socket, name in [('SvStringsSocket', 'Hit'), ('SvVerticesSocket', 'Position'),
                              ('SvStringsSocket', 'Distance'), ('SvStringsSocket', 'Face Index'),
-                             ('SvVerticesSocket', 'Normals'), ('SvStringsSocket', 'UV')]:
+                             ('SvVerticesSocket', 'Normals'), ('SvStringsSocket', 'UV'),
+                             ('SvStringsSocket', 'Mesh Index')]:
             self.outputs.new(socket, name)
 
     def draw_buttons(self, context, layout):
@@ -39,7 +40,7 @@ class SvO3MeshRaycastNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode)
         layout.prop(self, 'list_match')
 
     def process_data(self, params):
-        outputs = [[] for _ in range(6)]
+        outputs = [[] for _ in range(7)]
         scenes = {}
         for mesh, origins, directions in zip(*params):
             if not len(origins) or not len(directions):
@@ -60,7 +61,9 @@ class SvO3MeshRaycastNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode)
             pos[hit] = origins[hit] + directions[hit] * t[hit, None]
             ids = result['primitive_ids'].numpy().astype(np.int64)
             ids[~hit] = -1
-            row = [hit, pos, t, ids, result['primitive_normals'].numpy(), result['primitive_uvs'].numpy()]
+            mesh_ids = result['geometry_ids'].numpy().astype(np.int64)
+            mesh_ids[~hit] = -1
+            row = [hit, pos, t, ids, result['primitive_normals'].numpy(), result['primitive_uvs'].numpy(), mesh_ids]
             for out, value in zip(outputs, row):
                 out.append(value if self.output_numpy else value.tolist())
         return outputs
