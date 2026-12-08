@@ -8,10 +8,46 @@ from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
 from sverchok_open3d.dependencies import open3d as o3d
 
 
-def make_scene(mesh):
+def make_combined_scene(meshes):
+    """Build a snapshot whose geometry IDs equal the input mesh indices."""
     scene = o3d.t.geometry.RaycastingScene()
-    scene.add_triangles(o3d.t.geometry.TriangleMesh.from_legacy(mesh))
+    for index, mesh in enumerate(meshes):
+        if not isinstance(mesh, o3d.geometry.TriangleMesh):
+            raise TypeError('Expected an Open3D triangle mesh')
+        if not len(mesh.triangles):
+            raise ValueError(f'Mesh {index} has no triangles')
+        geometry_id = scene.add_triangles(o3d.t.geometry.TriangleMesh.from_legacy(mesh))
+        if geometry_id != index:
+            raise RuntimeError('Unexpected Open3D geometry ID')
     return scene
+
+
+def make_scene(mesh):
+    return make_combined_scene([mesh])
+
+
+def resolve_scene(geometry, scenes):
+    if isinstance(geometry, o3d.t.geometry.RaycastingScene):
+        return geometry
+    if not isinstance(geometry, o3d.geometry.TriangleMesh):
+        raise TypeError('Expected an Open3D triangle mesh or raycasting scene')
+    if not len(geometry.triangles):
+        raise ValueError('Spatial query requires a nonempty triangle mesh')
+    key = id(geometry)
+    if key not in scenes:
+        scenes[key] = make_scene(geometry)
+    return scenes[key]
+
+
+def update_geometry_input(node, context):
+    socket = node.inputs.get('Mesh')
+    if socket is not None:
+        kind = 'SvO3RaycastingSceneSocket' if node.geometry_mode == 'SCENE' else 'SvO3TriangleMeshSocket'
+        if socket.bl_idname != kind:
+            socket = socket.replace_socket(kind)
+            socket.is_mandatory = True
+        socket.label = 'Scene' if node.geometry_mode == 'SCENE' else 'Mesh'
+    updateNode(node, context)
 
 
 def as_tensor(vectors):
@@ -28,7 +64,7 @@ class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
     def update_sockets(self, context):
         closest = self.mode == 'CLOSEST'
         self.outputs['Values'].hide_safe = closest
-        for name in ('Closest Points', 'Face Index', 'UV', 'Normals'):
+        for name in ('Closest Points', 'Face Index', 'UV', 'Normals', 'Mesh Index'):
             self.outputs[name].hide_safe = not closest
         updateNode(self, context)
 
@@ -38,6 +74,10 @@ class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
         ('OCCUPANCY', 'Occupancy', 'Inside watertight mesh'),
         ('CLOSEST', 'Closest Point', 'Nearest point and triangle information'),
     ], default='DISTANCE', update=update_sockets)
+    geometry_mode: EnumProperty(name='Geometry', items=[
+        ('MESH', 'Mesh', 'Build a scene from a mesh'),
+        ('SCENE', 'Scene', 'Reuse a prebuilt raycasting scene'),
+    ], default='MESH', update=update_geometry_input)
     output_numpy: BoolProperty(name='Output NumPy', default=False, update=updateNode)
 
     def sv_init(self, context):
@@ -48,9 +88,11 @@ class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
         self.outputs.new('SvStringsSocket', 'Face Index')
         self.outputs.new('SvStringsSocket', 'UV')
         self.outputs.new('SvVerticesSocket', 'Normals')
+        self.outputs.new('SvStringsSocket', 'Mesh Index')
         self.update_sockets(context)
 
     def draw_buttons(self, context, layout):
+        layout.prop(self, 'geometry_mode', expand=True)
         layout.prop(self, 'mode', text='')
 
     def draw_buttons_ext(self, context, layout):
@@ -58,25 +100,20 @@ class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
         layout.prop(self, 'list_match')
 
     def process_data(self, params):
-        outputs = [[] for _ in range(5)]
+        outputs = [[] for _ in range(6)]
         scenes = {}
         def convert(value):
             a = value.numpy()
             return a if self.output_numpy else a.tolist()
         for mesh, points in zip(*params):
-            row = [[], [], [], [], []]
+            row = [[], [], [], [], [], []]
             if len(points):
-                if not len(mesh.triangles):
-                    raise ValueError('Spatial query requires a nonempty triangle mesh')
-                key = id(mesh)
-                if key not in scenes:
-                    scenes[key] = make_scene(mesh)
-                scene = scenes[key]
+                scene = resolve_scene(mesh, scenes)
                 query = as_tensor(points)
                 if self.mode == 'CLOSEST':
                     result = scene.compute_closest_points(query)
                     row[1:] = [convert(result[k]) for k in (
-                        'points', 'primitive_ids', 'primitive_uvs', 'primitive_normals')]
+                        'points', 'primitive_ids', 'primitive_uvs', 'primitive_normals', 'geometry_ids')]
                 else:
                     method = {'DISTANCE': scene.compute_distance,
                               'SIGNED': scene.compute_signed_distance,

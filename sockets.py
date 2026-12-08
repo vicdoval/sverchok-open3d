@@ -40,7 +40,22 @@ class SvO3TriangleMeshSocket(NodeSocket, SvSocketCommon):
     def do_graft(self, data):
         return graft_data(data, item_level=0, data_types=(TriangleMesh,))
 
+class SvO3RaycastingSceneSocket(NodeSocket, SvSocketCommon):
+    """Read-only Open3D spatial acceleration structure."""
+    bl_idname = "SvO3RaycastingSceneSocket"
+    bl_label = "Open3D Raycasting Scene Socket"
+    nesting_level: bpy.props.IntProperty(default=1)
+    color = (0.32, 0.65, 0.78, 1.0)
+
+    def do_flatten(self, data):
+        types = (o3d.t.geometry.RaycastingScene,) if o3d is not None else ()
+        return flatten_data(data, 1, data_types=types)
+
+    def do_graft(self, data):
+        types = (o3d.t.geometry.RaycastingScene,) if o3d is not None else ()
+        return graft_data(data, item_level=0, data_types=types)
+
 classes = [
-    SvO3PointCloudSocket, SvO3TriangleMeshSocket
+    SvO3PointCloudSocket, SvO3TriangleMeshSocket, SvO3RaycastingSceneSocket
 ]
 register, unregister = bpy.utils.register_classes_factory(classes)
