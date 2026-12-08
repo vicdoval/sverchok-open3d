@@ -9,6 +9,8 @@ def nodes_index():
                     ("utils.voxelize", "SvO3VoxelizeNode"),
                     ("utils.voxel_grid_out", "SvO3VoxelGridOutNode"),
                     ("utils.voxel_grid_query", "SvO3VoxelGridQueryNode"),
+                    ("utils.voxel_grid_boolean", "SvO3VoxelGridBooleanNode"),
+                    ("utils.voxel_grid_surface", "SvO3VoxelGridSurfaceNode"),
                 ]},
                 {"Point Cloud": [
                     ({'icon_name': 'OUTLINER_DATA_POINTCLOUD'}, ),
