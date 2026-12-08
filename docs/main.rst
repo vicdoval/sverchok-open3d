@@ -49,6 +49,7 @@ the corresponding Open3D API documentation.
    nodes/triangle_mesh/triangle_mesh_intersect
    nodes/triangle_mesh/triangle_mesh_self_intersect
    nodes/triangle_mesh/triangle_mesh_clean
+   nodes/triangle_mesh/mesh_analysis
 
 Open3D
 ------
