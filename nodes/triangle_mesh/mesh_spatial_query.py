@@ -14,6 +14,30 @@ def make_scene(mesh):
     return scene
 
 
+def resolve_scene(geometry, scenes):
+    if isinstance(geometry, o3d.t.geometry.RaycastingScene):
+        return geometry
+    if not isinstance(geometry, o3d.geometry.TriangleMesh):
+        raise TypeError('Expected an Open3D triangle mesh or raycasting scene')
+    if not len(geometry.triangles):
+        raise ValueError('Spatial query requires a nonempty triangle mesh')
+    key = id(geometry)
+    if key not in scenes:
+        scenes[key] = make_scene(geometry)
+    return scenes[key]
+
+
+def update_geometry_input(node, context):
+    socket = node.inputs.get('Mesh')
+    if socket is not None:
+        kind = 'SvO3RaycastingSceneSocket' if node.geometry_mode == 'SCENE' else 'SvO3TriangleMeshSocket'
+        if socket.bl_idname != kind:
+            socket = socket.replace_socket(kind)
+            socket.is_mandatory = True
+        socket.label = 'Scene' if node.geometry_mode == 'SCENE' else 'Mesh'
+    updateNode(node, context)
+
+
 def as_tensor(vectors):
     return o3d.core.Tensor(np.asarray(vectors, dtype=np.float32).reshape(-1, 3))
 
@@ -38,6 +62,10 @@ class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
         ('OCCUPANCY', 'Occupancy', 'Inside watertight mesh'),
         ('CLOSEST', 'Closest Point', 'Nearest point and triangle information'),
     ], default='DISTANCE', update=update_sockets)
+    geometry_mode: EnumProperty(name='Geometry', items=[
+        ('MESH', 'Mesh', 'Build a scene from a mesh'),
+        ('SCENE', 'Scene', 'Reuse a prebuilt raycasting scene'),
+    ], default='MESH', update=update_geometry_input)
     output_numpy: BoolProperty(name='Output NumPy', default=False, update=updateNode)
 
     def sv_init(self, context):
@@ -51,6 +79,7 @@ class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
         self.update_sockets(context)
 
     def draw_buttons(self, context, layout):
+        layout.prop(self, 'geometry_mode', expand=True)
         layout.prop(self, 'mode', text='')
 
     def draw_buttons_ext(self, context, layout):
@@ -66,12 +95,7 @@ class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
         for mesh, points in zip(*params):
             row = [[], [], [], [], []]
             if len(points):
-                if not len(mesh.triangles):
-                    raise ValueError('Spatial query requires a nonempty triangle mesh')
-                key = id(mesh)
-                if key not in scenes:
-                    scenes[key] = make_scene(mesh)
-                scene = scenes[key]
+                scene = resolve_scene(mesh, scenes)
                 query = as_tensor(points)
                 if self.mode == 'CLOSEST':
                     result = scene.compute_closest_points(query)
