@@ -15,6 +15,7 @@ the corresponding Open3D API documentation.
    nodes/utils/o3d_import
    nodes/utils/o3d_export
    nodes/utils/o3d_transform
+   nodes/utils/voxel_grid
 
 .. toctree::
    :maxdepth: 2
