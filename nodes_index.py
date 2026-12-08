@@ -41,5 +41,7 @@ def nodes_index():
                     ("triangle_mesh.mesh_raycasting_scene", "SvO3MeshRaycastingSceneNode"),
                     ("triangle_mesh.mesh_spatial_query", "SvO3MeshSpatialQueryNode"),
                     ("triangle_mesh.mesh_raycast", "SvO3MeshRaycastNode"),
+                    ("triangle_mesh.mesh_spatial_scalar_field", "SvO3MeshScalarFieldNode"),
+                    ("triangle_mesh.mesh_spatial_vector_field", "SvO3MeshVectorFieldNode"),
                 ]},
             ]}]
