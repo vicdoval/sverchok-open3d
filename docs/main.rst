@@ -28,6 +28,10 @@ the corresponding Open3D API documentation.
    nodes/point_cloud/point_cloud_calc_normals
    nodes/point_cloud/point_cloud_outlier_removal
    nodes/point_cloud/point_cloud_smooth
+   nodes/point_cloud/point_cloud_analysis
+   nodes/point_cloud/point_cloud_registration
+   nodes/point_cloud/point_cloud_advanced
+   nodes/point_cloud/point_cloud_global_registration
 
 .. toctree::
    :maxdepth: 2
@@ -49,6 +53,12 @@ the corresponding Open3D API documentation.
    nodes/triangle_mesh/triangle_mesh_intersect
    nodes/triangle_mesh/triangle_mesh_self_intersect
    nodes/triangle_mesh/triangle_mesh_clean
+   nodes/triangle_mesh/mesh_spatial_fields
+   nodes/triangle_mesh/mesh_spatial_query
+   nodes/triangle_mesh/mesh_raycast_all
+   nodes/triangle_mesh/mesh_operations
+   nodes/triangle_mesh/mesh_analysis
+   nodes/triangle_mesh/mesh_slice
 
 Open3D
 ------
