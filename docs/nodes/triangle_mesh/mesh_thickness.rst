@@ -1,0 +1,6 @@
+Mesh Thickness
+==============
+
+Measures the first directional chord through the first hit mesh. Rays must start outside all solids, and meshes should be closed, consistently oriented and free of self-intersections. Directions are normalized so thickness is in scene units. The first distinct subsequent hit on the same mesh is the exit; hits on other meshes are ignored. This is not a minimum wall thickness calculation, nor the total length of all solid intervals. Grazing, coincident surfaces, open meshes and origins inside solids can give invalid or misleading measurements; Valid only indicates a pair was found, not that these assumptions hold.
+
+Outputs validity, thickness, entry and exit points, source mesh index and local triangle indices. Invalid rays return NaN and -1. Hit Tolerance excludes near-origin hits and merges near-coincident parameters; it must be small relative to wall thickness. Mesh mode builds a scene; Scene mode reuses a snapshot. All-hit records are materialized and sorted per ray, so very large queries may require significant memory.

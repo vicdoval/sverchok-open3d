@@ -57,6 +57,7 @@ the corresponding Open3D API documentation.
    nodes/triangle_mesh/triangle_mesh_clean
    nodes/triangle_mesh/mesh_spatial_fields
    nodes/triangle_mesh/mesh_spatial_query
+   nodes/triangle_mesh/mesh_thickness
    nodes/triangle_mesh/mesh_visibility
    nodes/triangle_mesh/mesh_raycast_all
    nodes/triangle_mesh/mesh_operations
