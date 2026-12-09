@@ -70,6 +70,35 @@ def run():
                 bt,ot = measure(bfn),measure(ofn)
                 rows.append(dict(triangles=len(faces),queries=n,operation=name,
                                  blender_ms=bt,open3d_ms=ot,blender_over_open3d=bt/ot))
+    # Separate large-ray benchmark: identical inputs, same scene, explicit query threads.
+    # Do not repeat the expensive million-point nearest-distance loop.
+    mesh = o3d.geometry.TriangleMesh.create_sphere(resolution=128)
+    vertices = np.asarray(mesh.vertices)
+    faces = np.asarray(mesh.triangles)
+    b = BVHTree.FromPolygons(vertices.tolist(),faces.tolist(),all_triangles=True)
+    o = o3d.t.geometry.RaycastingScene(nthreads=THREADS)
+    o.add_triangles(o3d.t.geometry.TriangleMesh.from_legacy(mesh))
+    n = 1_000_000
+    origins = rng.normal(size=(n,3))
+    origins /= np.linalg.norm(origins,axis=1)[:,None]
+    origins = (origins*2).astype(np.float32)
+    directions = -origins/2
+    directions[::2] *= -1
+    def br_large():
+        return np.array([hit[3] if hit[0] is not None else np.inf
+                         for hit in (b.ray_cast(p,d) for p,d in zip(origins.tolist(),directions.tolist()))])
+    def or_large(threads):
+        rays = o3d.core.Tensor(np.concatenate((origins,directions),axis=1))
+        return o.cast_rays(rays,nthreads=threads)['t_hit'].numpy()
+    baseline = br_large()
+    bt = measure(br_large)
+    for threads in (1,2,4):
+        result = or_large(threads)
+        np.testing.assert_array_equal(np.isfinite(result),np.isfinite(baseline))
+        np.testing.assert_allclose(result,baseline,atol=2e-5,rtol=2e-5)
+        ot = measure(lambda: or_large(threads))
+        rows.append(dict(triangles=len(faces),queries=n,operation='raycast_thread_scaling',
+                         open3d_threads=threads,blender_ms=bt,open3d_ms=ot,blender_over_open3d=bt/ot))
     result=dict(blender=bpy.app.version_string,open3d=o3d.__version__,numpy=np.__version__,
                 machine=platform.machine(),cpu=platform.processor(),open3d_threads=THREADS,
                 repeats=REPEATS,results=rows)
