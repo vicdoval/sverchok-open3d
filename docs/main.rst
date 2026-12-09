@@ -31,6 +31,7 @@ the corresponding Open3D API documentation.
    nodes/point_cloud/point_cloud_outlier_removal
    nodes/point_cloud/point_cloud_smooth
    nodes/point_cloud/point_cloud_analysis
+   nodes/point_cloud/point_cloud_neighbors
    nodes/point_cloud/point_cloud_registration
    nodes/point_cloud/point_cloud_advanced
    nodes/point_cloud/point_cloud_global_registration
