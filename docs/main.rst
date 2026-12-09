@@ -23,6 +23,7 @@ the corresponding Open3D API documentation.
    :caption: Point Cloud
 
    nodes/point_cloud/point_cloud_in
+   nodes/point_cloud/point_cloud_object_in
    nodes/point_cloud/point_cloud_out
    nodes/point_cloud/point_cloud_draw_viewer
    nodes/point_cloud/point_cloud_object_viewer
