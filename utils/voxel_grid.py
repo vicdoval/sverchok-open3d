@@ -62,3 +62,52 @@ def grid_surface(grid):
     verts = np.asarray(vertices, dtype=np.float64).reshape(-1,3)
     verts = np.asarray(grid.origin) + verts * grid.voxel_size
     return verts, np.asarray(faces, dtype=np.int64).reshape(-1,4)
+
+
+def grid_surface_greedy(grid):
+    """Merge exposed coplanar unit faces into sparse integer rectangles.
+
+    The output can have T-junctions where differently sized rectangles meet.
+    """
+    from collections import defaultdict
+    cells = {tuple(int(i) for i in v.grid_index) for v in grid.get_voxels()}
+    planes = defaultdict(set)
+    for cell in cells:
+        for axis in range(3):
+            u, v = (axis+1)%3, (axis+2)%3
+            for sign in (-1, 1):
+                neighbor = list(cell)
+                neighbor[axis] += sign
+                if tuple(neighbor) not in cells:
+                    planes[axis, sign, cell[axis]+(sign>0)].add((cell[u],cell[v]))
+    vertices, faces, lookup = [], [], {}
+    for (axis, sign, level), remaining in sorted(planes.items()):
+        u, v = (axis+1)%3, (axis+2)%3
+        # A sorted seed list avoids repeatedly scanning for the minimum.
+        for x,y in sorted(remaining):
+            if (x,y) not in remaining:
+                continue
+            width = 1
+            while (x+width,y) in remaining:
+                width += 1
+            height = 1
+            while all((x+i,y+height) in remaining for i in range(width)):
+                height += 1
+            for i in range(width):
+                for j in range(height):
+                    remaining.remove((x+i,y+j))
+            corners = [(x,y),(x+width,y),(x+width,y+height),(x,y+height)]
+            if sign < 0:
+                corners.reverse()
+            face = []
+            for a,b in corners:
+                point = [0,0,0]
+                point[axis], point[u], point[v] = level,a,b
+                key = tuple(point)
+                if key not in lookup:
+                    lookup[key] = len(vertices)
+                    vertices.append(key)
+                face.append(lookup[key])
+            faces.append(face)
+    verts = np.asarray(vertices,dtype=np.float64).reshape(-1,3)
+    return np.asarray(grid.origin)+verts*grid.voxel_size, np.asarray(faces,dtype=np.int64).reshape(-1,4)
