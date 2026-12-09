@@ -1,0 +1,6 @@
+Point Cloud Draw Viewer
+=======================
+
+Displays Open3D point clouds directly in the 3D viewport using GPU point primitives. Does not create Blender objects or renderable geometry. Point Size is in screen pixels. Uses source RGB colors when enabled, with a fallback color for uncolored clouds. X-Ray disables depth testing. The display follows the node and tree visibility and viewport overlays.
+
+Max Points limits preview density (default one million); zero disables the limit. Sampling is deterministic across all clouds, and affects only the display, not source geometry. A CPU Float32 snapshot is built during node evaluation; GPU buffers are created lazily in a viewport draw context and reused until the next update. Background Blender skips drawing. GPU appearance and backend support need visual testing on the target Blender installation.

@@ -1,0 +1,6 @@
+Point Cloud Object Viewer
+=========================
+
+Creates one real Blender PointCloud object per Open3D cloud, with point-domain position, radius, Color (RGBA) and optional normal_o3d attributes. The Objects socket returns native Blender objects. Choose a uniform radius in scene units, fallback color, optional collection and material. A material can read the Color attribute; appearance depends on Blender's renderer and shading settings. No mesh vertices or instanced spheres are generated.
+
+Objects are updated by stable node ownership and slot, preserving object identity and transforms when count changes. Same-size updates write attributes in place where the data is not shared. The Blender 4.5 Python API lacks a public point allocation method, so count changes use a temporary Geometry Nodes Points object and copy its evaluated point data, then remove temporary resources. No operator context override is required. This is a first implementation for Blender 4.5 LTS; check compatibility on other versions. Disabling the node hides its objects in the viewport; removing the node removes its generated objects. Disconnecting or reducing the input removes obsolete objects. The node owns these objects; duplicate them independently before editing or retaining them.
