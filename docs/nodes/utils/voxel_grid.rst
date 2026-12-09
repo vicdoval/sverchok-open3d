@@ -22,7 +22,7 @@ Solid Voxelize selects cells whose centers lie inside a watertight triangle mesh
 Voxel morphology
 ----------------
 
-Voxel Grid Morphology applies dilation, erosion, opening or closing to the occupied cell set. Choose six face neighbors (Manhattan distance) or 26 face/edge/corner neighbors (Chebyshev distance). Iterations specifies the number of passes per stage; zero returns an equivalent independent grid. Opening erodes then dilates; closing dilates then erodes. Origin and cell size are preserved. Existing cells retain their original colors, while newly occupied cells are gray. Max Cells limits intermediate expansion. This first implementation uses sparse Python sets, not a dense array or compiled accelerator. Results approximate morphology at the chosen voxel resolution.
+Voxel Grid Morphology applies dilation, erosion, opening or closing to the occupied cell set. Choose six face neighbors (Manhattan distance) or 26 face/edge/corner neighbors (Chebyshev distance). Iterations specifies the number of passes per stage; zero returns an equivalent independent grid. Opening erodes then dilates; closing dilates then erodes. Origin and cell size are preserved. Existing cells retain their original colors, while newly occupied cells are gray. Max Cells limits intermediate expansion. Compact grids can use optional SciPy ndimage binary morphology on a bounded temporary Boolean array. Sparse Python sets remain the fallback for dispersed grids, small inputs or unavailable SciPy. Both paths preserve the same cell sets, colors and intermediate Max Cells guard. Dense allocation is limited to 8 million cells and is also bounded by input density and Max Cells. Results approximate morphology at the chosen voxel resolution.
 
 Voxel scalar field
 ------------------

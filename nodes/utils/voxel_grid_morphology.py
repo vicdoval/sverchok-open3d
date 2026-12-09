@@ -10,7 +10,45 @@ from sverchok_open3d.dependencies import open3d as o3d
 from sverchok_open3d.utils.voxel_grid import voxel_map
 
 
-def morphology(grid, operation, connectivity, iterations, max_cells):
+def dense_morphology(cells, operation, connectivity, iterations, max_cells, backend='AUTO'):
+    """Return a cell set, or None when a bounded dense path is unsuitable."""
+    if backend == 'SPARSE' or not cells or iterations == 0:
+        return None
+    try:
+        from scipy import ndimage
+    except ImportError:
+        return None
+    from math import prod
+    indices = np.asarray(list(cells),dtype=np.int64)
+    # Pad the input by the largest possible growth; no wrap at array edges.
+    pad = iterations if operation in ('DILATE','CLOSE','OPEN') else 0
+    lo = indices.min(axis=0) - pad
+    hi = indices.max(axis=0) + pad
+    shape = tuple(int(v) for v in hi-lo+1)
+    count = prod(shape)
+    # Hard cap on dense allocation, and avoid wasting memory on sparse grids.
+    if count > min(8_000_000, max_cells*8) or count > max(4096, len(cells)*16):
+        return None
+    if backend == 'AUTO' and len(cells) < 512:
+        return None
+    mask = np.zeros(shape,dtype=bool)
+    mask[tuple((indices-lo).T)] = True
+    structure = ndimage.generate_binary_structure(3,1 if connectivity == '6' else 3)
+    stages = {'DILATE': (ndimage.binary_dilation,), 'ERODE': (ndimage.binary_erosion,),
+              'OPEN': (ndimage.binary_erosion,ndimage.binary_dilation),
+              'CLOSE': (ndimage.binary_dilation,ndimage.binary_erosion)}[operation]
+    for stage in stages:
+        for _ in range(iterations):
+            mask = stage(mask, structure=structure, border_value=0)
+            occupied = np.count_nonzero(mask)
+            if occupied > max_cells:
+                raise ValueError('Dilation exceeds Max Cells')
+            if not occupied:
+                break
+    return {tuple(int(v) for v in row) for row in np.argwhere(mask)+lo}
+
+
+def morphology(grid, operation, connectivity, iterations, max_cells, backend='AUTO'):
     size = float(grid.voxel_size)
     origin = np.asarray(grid.origin)
     if not np.isfinite(size) or size <= 0 or not np.isfinite(origin).all():
@@ -39,11 +77,15 @@ def morphology(grid, operation, connectivity, iterations, max_cells):
 
     stages = {'DILATE': (dilate,), 'ERODE': (erode,),
               'OPEN': (erode,dilate), 'CLOSE': (dilate,erode)}[operation]
-    for stage in stages:
-        for _ in range(iterations):
-            if not cells:
-                break
-            cells = stage(cells)
+    dense = dense_morphology(cells, operation, connectivity, iterations, max_cells, backend)
+    if dense is not None:
+        cells = dense
+    else:
+        for stage in stages:
+            for _ in range(iterations):
+                if not cells:
+                    break
+                cells = stage(cells)
     result = o3d.geometry.VoxelGrid()
     result.origin = origin.copy()
     result.voxel_size = size
