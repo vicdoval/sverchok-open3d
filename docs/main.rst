@@ -24,6 +24,7 @@ the corresponding Open3D API documentation.
 
    nodes/point_cloud/point_cloud_in
    nodes/point_cloud/point_cloud_out
+   nodes/point_cloud/point_cloud_object_viewer
    nodes/point_cloud/point_cloud_downsample
    nodes/point_cloud/point_cloud_mask
    nodes/point_cloud/point_cloud_join
