@@ -19,6 +19,7 @@ def nodes_index():
                     ({'icon_name': 'OUTLINER_DATA_POINTCLOUD'}, ),
                     ("point_cloud.point_cloud_in", "SvO3PointCloudInNode"),
                     ("point_cloud.point_cloud_out", "SvO3PointCloudOutNode"),
+                    ("point_cloud.point_cloud_draw_viewer", "SvO3PointCloudDrawViewerNode"),
                     ("point_cloud.point_cloud_downsample", "SvO3PointCloudDownSampleNode"),
                     ("point_cloud.point_cloud_outlier_removal", "SvO3PointCloudOutlierRemovalNode"),
                     ("point_cloud.point_cloud_smooth", "SvO3PointCloudSmoothNode"),
