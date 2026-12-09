@@ -28,3 +28,8 @@ Voxel scalar field
 ------------------
 
 Voxel Grid Scalar Field outputs a native Sverchok scalar field. Cell mode returns 0 or 1 according to voxel membership. Trilinear mode interpolates the binary values at cell centers, giving a continuous field in [0,1]; use an isovalue of 0.5 as a starting point for Marching Cubes. The result is not a signed distance field and interpolation can round or alter thin features. The field stores a sorted snapshot of occupied integer cell indices and performs vectorized NumPy lookups in batches without allocating a dense volume. Re-evaluating the node rebuilds its snapshot. The input grid is unchanged.
+
+Greedy surface extraction
+-------------------------
+
+Voxel Grid Surface now offers Cell Faces (unchanged default) and Greedy. Greedy merges adjacent coplanar exposed unit faces into larger rectangular quads, preserving the geometric boundary and its orientation. It does not allocate a dense bounding box. A rectangular solid can be represented by six quads. T-junctions may occur between rectangles, so choose Cell Faces when conforming topology is required for downstream Boolean or manifold operations. Vertex and face indices differ between modes; neither mode emits colors.
