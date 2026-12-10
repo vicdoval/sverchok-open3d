@@ -40,3 +40,15 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/blender/scripts/addons/sverchok_open3d"
           export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
           .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_smoke.py
+      - name: Benchmark point cloud viewers
+        if: startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-viewers')
+        run: |
+          export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
+          .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/benchmark_point_cloud_viewers.py
+      - name: Upload viewer benchmark
+        if: startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-viewers')
+        uses: actions/upload-artifact@v4
+        with:
+          name: point-cloud-viewer-benchmark
+          path: benchmark_point_cloud_viewers.json
+          if-no-files-found: error
