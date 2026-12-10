@@ -42,7 +42,7 @@ try:
             np.testing.assert_array_equal(ids[i],want)
             np.testing.assert_allclose(dist[i],d[want],atol=1e-12)
             np.testing.assert_array_equal(pos[i],pts[want])
-    assert len(cache)==2
+    assert len(cache)==1
     np.testing.assert_array_equal(np.asarray(c.points),pts)
 finally:
     bpy.data.node_groups.remove(tree)

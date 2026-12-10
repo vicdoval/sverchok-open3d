@@ -32,6 +32,7 @@ def nodes_index():
                     ("point_cloud.point_cloud_dbscan", "SvO3PointCloudDBSCANNode"),
                     ("point_cloud.point_cloud_segment_plane", "SvO3PointCloudSegmentPlaneNode"),
                     ("point_cloud.point_cloud_distance", "SvO3PointCloudDistanceNode"),
+                    ("point_cloud.point_cloud_spatial_index", "SvO3PointCloudSpatialIndexNode"),
                     ("point_cloud.point_cloud_neighbors", "SvO3PointCloudNeighborsNode"),
                     ("point_cloud.point_cloud_local_features", "SvO3PointCloudLocalFeaturesNode"),
                     ("point_cloud.point_cloud_icp", "SvO3PointCloudICPNode"),

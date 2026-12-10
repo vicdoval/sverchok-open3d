@@ -70,7 +70,22 @@ class SvO3VoxelGridSocket(NodeSocket, SvSocketCommon):
         types = (o3d.geometry.VoxelGrid,) if o3d is not None else ()
         return graft_data(data, item_level=0, data_types=types)
 
+class SvO3PointCloudIndexSocket(NodeSocket, SvSocketCommon):
+    """Reusable point cloud spatial index snapshot."""
+    bl_idname = "SvO3PointCloudIndexSocket"
+    bl_label = "Open3D Point Cloud Index Socket"
+    nesting_level: bpy.props.IntProperty(default=1)
+    color = (0.85, 0.53, 0.23, 1.0)
+
+    def do_flatten(self,data):
+        from sverchok_open3d.utils.point_cloud_index import PointCloudSpatialIndex
+        return flatten_data(data,1,data_types=(PointCloudSpatialIndex,))
+
+    def do_graft(self,data):
+        from sverchok_open3d.utils.point_cloud_index import PointCloudSpatialIndex
+        return graft_data(data,item_level=0,data_types=(PointCloudSpatialIndex,))
+
 classes = [
-    SvO3PointCloudSocket, SvO3TriangleMeshSocket, SvO3RaycastingSceneSocket, SvO3VoxelGridSocket
+    SvO3PointCloudSocket, SvO3TriangleMeshSocket, SvO3RaycastingSceneSocket, SvO3VoxelGridSocket, SvO3PointCloudIndexSocket
 ]
 register, unregister = bpy.utils.register_classes_factory(classes)

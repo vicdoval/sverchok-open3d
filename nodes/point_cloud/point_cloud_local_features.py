@@ -1,17 +1,19 @@
 """Local covariance descriptors of point cloud neighborhoods."""
 import bpy
 import numpy as np
-from bpy.props import IntProperty, BoolProperty
+from bpy.props import IntProperty, BoolProperty, EnumProperty
 from sverchok.node_tree import SverchCustomTreeNode
 from sverchok.data_structure import updateNode
 from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
 from sverchok_open3d.dependencies import open3d as o3d
 from .point_cloud_distance import scalar_socket
+from sverchok_open3d.utils.point_cloud_index import resolve_index, update_index_input
 
 
 def local_features(cloud, k, batch_size):
     """Population covariance PCA, descending eigenvalues, per source point."""
-    points = np.asarray(cloud.points,dtype=np.float64)
+    index = resolve_index(cloud,{})
+    points = index.points
     if not np.isfinite(points).all():
         raise ValueError('Point coordinates must be finite')
     if k < 3 or batch_size < 1:
@@ -24,9 +26,7 @@ def local_features(cloud, k, batch_size):
     descriptors = np.zeros((n,5),dtype=float)
     if k < 3:
         return (valid,eigenvalues,normals,*descriptors.T)
-    search = o3d.core.nns.NearestNeighborSearch(o3d.core.Tensor(points))
-    if not search.knn_index():
-        raise RuntimeError('Open3D could not construct neighbor index')
+    search = index.search()
     step = max(1,min(batch_size,500000//k))
     for start in range(0,n,step):
         end = min(start+step,n)
@@ -43,8 +43,8 @@ def local_features(cloud, k, batch_size):
         good = nonzero & ((b-c) > a*1e-10)
         valid[start:end] = good
         normal = vectors[:,:,0]
-        if cloud.has_normals():
-            reference = np.asarray(cloud.normals)[start:end]
+        if index.normals is not None:
+            reference = index.normals[start:end]
             flip = np.einsum('ij,ij->i',normal,reference) < 0
         else:
             major = np.argmax(np.abs(normal),axis=1)
@@ -68,6 +68,10 @@ class SvO3PointCloudLocalFeaturesNode(bpy.types.Node, SverchCustomTreeNode, SvRe
     bl_label = 'Point Cloud Local Features'
     bl_icon = 'OUTLINER_OB_POINTCLOUD'
     sv_dependencies = ['open3d']
+    geometry_mode: EnumProperty(name='Geometry',items=[
+        ('CLOUD','Cloud','Build index from point cloud'),
+        ('INDEX','Index','Reuse spatial index')],
+        default='CLOUD',update=update_index_input)
     k: IntProperty(name='K',default=30,min=3,update=updateNode)
     batch_size: IntProperty(name='Batch Size',default=8192,min=1,update=updateNode)
     output_numpy: BoolProperty(name='Output NumPy',default=False,update=updateNode)
@@ -81,6 +85,9 @@ class SvO3PointCloudLocalFeaturesNode(bpy.types.Node, SverchCustomTreeNode, SvRe
             ('SvStringsSocket','Planarity'),('SvStringsSocket','Scattering'),
             ('SvStringsSocket','Surface Variation'),('SvStringsSocket','Roughness')]:
             self.outputs.new(kind,name)
+
+    def draw_buttons(self,context,layout):
+        layout.prop(self,'geometry_mode',expand=True)
 
     def draw_buttons_ext(self,context,layout):
         layout.prop(self,'batch_size')
