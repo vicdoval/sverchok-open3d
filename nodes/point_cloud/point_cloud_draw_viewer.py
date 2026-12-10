@@ -8,6 +8,7 @@ from sverchok.node_tree import SverchCustomTreeNode
 from sverchok.data_structure import updateNode, node_id
 from sverchok.ui.bgl_callback_3dview import callback_enable, callback_disable
 from sverchok_open3d.dependencies import open3d as o3d
+from sverchok_open3d.utils.point_cloud_viewer import attribute_group, match_values, rgba
 
 _active = set()
 
@@ -22,7 +23,7 @@ def flatten_clouds(data):
         raise TypeError('Expected Open3D PointCloud data')
 
 
-def prepare_points(clouds, color, use_colors=True, max_points=1000000):
+def prepare_points(clouds, color, use_colors=True, max_points=1000000, color_groups=None):
     """Sample across the entire input deterministically and retain point colors."""
     clouds = list(clouds)
     counts = [len(c.points) for c in clouds]
@@ -36,11 +37,14 @@ def prepare_points(clouds, color, use_colors=True, max_points=1000000):
     # Globally uniform index sampling without constructing the full concatenation.
     selected = (np.arange(limit,dtype=np.int64)*total)//limit
     offset = 0
-    for cloud,count in zip(clouds,counts):
+    for i,(cloud,count) in enumerate(zip(clouds,counts)):
         a,b = np.searchsorted(selected,[offset,offset+count])
         ids = selected[a:b]-offset
         positions[a:b] = np.asarray(cloud.points)[ids]
-        if use_colors and cloud.has_colors():
+        override = match_values(attribute_group(color_groups,i),count,4,indices=ids)
+        if override is not None:
+            colors[a:b] = rgba(override)
+        elif use_colors and cloud.has_colors():
             colors[a:b,:3] = np.asarray(cloud.colors)[ids]
         offset += count
     valid = np.isfinite(positions).all(axis=1) & np.isfinite(colors).all(axis=1)
@@ -100,6 +104,7 @@ class SvO3PointCloudDrawViewerNode(bpy.types.Node,SverchCustomTreeNode):
 
     def sv_init(self,context):
         self.inputs.new('SvO3PointCloudSocket','Point Cloud')
+        self.inputs.new('SvColorSocket','Colors')
 
     def draw_buttons(self,context,layout):
         layout.prop(self,'activate',toggle=True)
@@ -118,7 +123,8 @@ class SvO3PointCloudDrawViewerNode(bpy.types.Node,SverchCustomTreeNode):
         if not (self.activate and self.id_data.sv_show and self.inputs[0].is_linked):
             return
         data = self.inputs[0].sv_get(deepcopy=False,default=[])
-        positions,colors = prepare_points(flatten_clouds(data),self.color,self.use_colors,self.max_points)
+        color_groups = self.inputs['Colors'].sv_get(deepcopy=False,default=[]) if self.inputs['Colors'].is_linked else None
+        positions,colors = prepare_points(flatten_clouds(data),self.color,self.use_colors,self.max_points,color_groups)
         if not len(positions):
             return
         key = node_id(self)

@@ -6,6 +6,7 @@ from bpy.props import BoolProperty, FloatProperty, FloatVectorProperty, StringPr
 from sverchok.node_tree import SverchCustomTreeNode
 from sverchok.data_structure import updateNode
 from sverchok_open3d.dependencies import open3d as o3d
+from sverchok_open3d.utils.point_cloud_viewer import attribute_group, match_values, rgba
 
 OWNER = 'sv_o3d_pointcloud_owner'
 SLOT = 'sv_o3d_pointcloud_slot'
@@ -74,18 +75,27 @@ def allocate_points(obj, count, owner, context):
     remove_owned_data(old,owner)
 
 
-def write_cloud(obj, cloud, radius, fallback, owner, context, material=None):
+def write_cloud(obj, cloud, radius, fallback, owner, context, material=None, radius_values=None, color_values=None):
     points = np.asarray(cloud.points,dtype=np.float32)
     if not np.isfinite(points).all() or not np.isfinite(radius) or radius < 0:
         raise ValueError('Coordinates and nonnegative radius must be finite')
+    radii = match_values(radius_values,len(points))
+    if radii is None:
+        radii = np.full(len(points),radius,dtype=np.float32)
+    if np.any(radii < 0):
+        raise ValueError('Point radii must be nonnegative')
+    override = match_values(color_values,len(points),4)
+    if override is not None:
+        color = rgba(override)
+    else:
+        color = np.ones((len(points),4),dtype=np.float32)
+        color[:,:3] = np.asarray(cloud.colors) if cloud.has_colors() else fallback[:3]
     allocate_points(obj,len(points),owner,context)
     data = obj.data
     if len(points):
         data.attributes['position'].data.foreach_set('vector',points.ravel())
     rad = data.attributes.get('radius') or data.attributes.new('radius','FLOAT','POINT')
-    rad.data.foreach_set('value',np.full(len(points),radius,dtype=np.float32))
-    color = np.ones((len(points),4),dtype=np.float32)
-    color[:,:3] = np.asarray(cloud.colors) if cloud.has_colors() else fallback[:3]
+    rad.data.foreach_set('value',radii)
     attr = data.attributes.get('Color') or data.attributes.new('Color','FLOAT_COLOR','POINT')
     attr.data.foreach_set('color',color.ravel())
     normal = data.attributes.get('normal_o3d')
@@ -119,6 +129,8 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
     def sv_init(self,context):
         self.owner = uuid.uuid4().hex
         self.inputs.new('SvO3PointCloudSocket','Point Cloud')
+        self.inputs.new('SvStringsSocket','Radius')
+        self.inputs.new('SvColorSocket','Colors')
         self.outputs.new('SvObjectSocket','Objects')
 
     def sv_copy(self,node):
@@ -145,14 +157,16 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
     def draw_buttons(self,context,layout):
         layout.prop(self,'activate',toggle=True)
         layout.prop(self,'object_name')
-        layout.prop(self,'radius')
-        layout.prop(self,'color')
+        if not self.inputs['Radius'].is_linked:
+            layout.prop(self,'radius')
+        if not self.inputs['Colors'].is_linked:
+            layout.prop(self,'color')
 
     def draw_buttons_ext(self,context,layout):
         layout.prop(self,'collection')
         layout.prop(self,'material')
 
-    def sync_clouds(self,clouds,context):
+    def sync_clouds(self,clouds,context,radii=None,colors=None):
         if not self.owner:
             self.owner = uuid.uuid4().hex
         previous = {}
@@ -173,7 +187,8 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
             if obj.name not in collection.objects:
                 collection.objects.link(obj)
             obj.name = f'{self.object_name}.{i:03d}'
-            write_cloud(obj,cloud,self.radius,self.color,self.owner,context,self.material)
+            write_cloud(obj,cloud,self.radius,self.color,self.owner,context,self.material,
+                        attribute_group(radii,i),attribute_group(colors,i))
             obj.hide_viewport = not self.id_data.sv_show
             result.append(obj)
         for candidates in previous.values():
@@ -186,7 +201,9 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
             self.show_viewport(False)
             return
         data = self.inputs[0].sv_get(deepcopy=False,default=[])
-        objects = self.sync_clouds(list(flatten_clouds(data)),bpy.context)
+        radii = self.inputs['Radius'].sv_get(deepcopy=False,default=[]) if self.inputs['Radius'].is_linked else None
+        colors = self.inputs['Colors'].sv_get(deepcopy=False,default=[]) if self.inputs['Colors'].is_linked else None
+        objects = self.sync_clouds(list(flatten_clouds(data)),bpy.context,radii,colors)
         if self.outputs[0].is_linked:
             self.outputs[0].sv_set(objects)
 
