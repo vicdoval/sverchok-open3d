@@ -37,6 +37,7 @@ def nodes_index():
                     ("point_cloud.point_cloud_local_features", "SvO3PointCloudLocalFeaturesNode"),
                     ("point_cloud.point_cloud_density", "SvO3PointCloudDensityNode"),
                     ("point_cloud.point_cloud_fpfh", "SvO3PointCloudFPFHNode"),
+                    ("point_cloud.point_cloud_feature_matching", "SvO3PointCloudFeatureMatchingNode"),
                     ("point_cloud.point_cloud_icp", "SvO3PointCloudICPNode"),
                     ("point_cloud.point_cloud_evaluate_registration", "SvO3PointCloudEvaluateRegistrationNode"),
                     ("point_cloud.point_cloud_convex_hull", "SvO3PointCloudConvexHullNode"),

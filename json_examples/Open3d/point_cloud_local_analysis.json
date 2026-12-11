@@ -1,0 +1,195 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {},
+  "groups": {},
+  "nodes": {
+    "Grid": {
+      "bl_idname": "SvHomogenousVectorField",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Editable synthetic point cloud",
+      "location": [
+        0,
+        0
+      ],
+      "params": {
+        "xdim__": 12,
+        "ydim__": 12,
+        "zdim__": 3,
+        "sizex__": 4,
+        "sizey__": 4,
+        "sizez__": 0.35,
+        "randomize_factor": 0.15,
+        "seed": 42
+      },
+      "width": 190
+    },
+    "Point Cloud": {
+      "bl_idname": "SvO3PointCloudInNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Open3D cloud",
+      "location": [
+        250,
+        0
+      ],
+      "params": {
+        "normal_method": "NONE"
+      },
+      "width": 190
+    },
+    "Spatial Index": {
+      "bl_idname": "SvO3PointCloudSpatialIndexNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "One index, two consumers",
+      "location": [
+        500,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Local Features": {
+      "bl_idname": "SvO3PointCloudLocalFeaturesNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "PCA neighborhood",
+      "location": [
+        750,
+        0
+      ],
+      "params": {
+        "geometry_mode": "INDEX",
+        "k": 16,
+        "output_numpy": true
+      },
+      "width": 190
+    },
+    "Density": {
+      "bl_idname": "SvO3PointCloudDensityNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Sampling density",
+      "location": [
+        750,
+        -410
+      ],
+      "params": {
+        "geometry_mode": "INDEX",
+        "dimension": "2",
+        "k": 16
+      },
+      "width": 190
+    },
+    "Planarity": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Planarity (0–1)",
+      "location": [
+        1020,
+        100
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Roughness": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "RMS plane distance",
+      "location": [
+        1020,
+        -170
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Density Values": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Surface density",
+      "location": [
+        1020,
+        -440
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Draw Viewer": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Preview",
+      "location": [
+        500,
+        340
+      ],
+      "params": {
+        "point_size": 4
+      },
+      "width": 190
+    }
+  },
+  "update_lists": [
+    [
+      "Grid",
+      0,
+      "Point Cloud",
+      0
+    ],
+    [
+      "Point Cloud",
+      0,
+      "Spatial Index",
+      0
+    ],
+    [
+      "Spatial Index",
+      0,
+      "Local Features",
+      0
+    ],
+    [
+      "Spatial Index",
+      0,
+      "Density",
+      0
+    ],
+    [
+      "Local Features",
+      4,
+      "Planarity",
+      0
+    ],
+    [
+      "Local Features",
+      7,
+      "Roughness",
+      0
+    ],
+    [
+      "Density",
+      0,
+      "Density Values",
+      0
+    ],
+    [
+      "Point Cloud",
+      0,
+      "Draw Viewer",
+      0
+    ]
+  ]
+}
