@@ -1,0 +1,277 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {},
+  "groups": {},
+  "nodes": {
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Closed reference solid",
+      "location": [
+        0,
+        0
+      ],
+      "params": {
+        "Size": 2
+      },
+      "width": 190
+    },
+    "Triangulate": {
+      "bl_idname": "SvTriangulateNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Triangular faces",
+      "location": [
+        250,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Mesh": {
+      "bl_idname": "SvO3TriangleMeshInNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Open3D triangle mesh",
+      "location": [
+        500,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Solid Voxelize": {
+      "bl_idname": "SvO3SolidVoxelizeNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Fill the interior",
+      "location": [
+        750,
+        0
+      ],
+      "params": {
+        "voxel_size": 0.25
+      },
+      "width": 190
+    },
+    "Cells": {
+      "bl_idname": "SvO3VoxelGridOutNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Occupied centers",
+      "location": [
+        1000,
+        300
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Cell Centers": {
+      "bl_idname": "SvViewerDrawMk5",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Cell centers",
+      "location": [
+        1250,
+        300
+      ],
+      "params": {
+        "display_verts": true,
+        "display_edges": false,
+        "display_faces": false,
+        "point_size": 3
+      },
+      "width": 190
+    },
+    "Surface": {
+      "bl_idname": "SvO3VoxelGridSurfaceNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Exposed unit quads",
+      "location": [
+        1000,
+        0
+      ],
+      "params": {
+        "method": "CELLS"
+      },
+      "width": 190
+    },
+    "Greedy": {
+      "bl_idname": "SvO3VoxelGridSurfaceNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Merge planar rectangles",
+      "location": [
+        1000,
+        -340
+      ],
+      "params": {
+        "method": "GREEDY"
+      },
+      "width": 190
+    },
+    "Cell Face Viewer": {
+      "bl_idname": "SvViewerDrawMk5",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Unit faces",
+      "location": [
+        1250,
+        0
+      ],
+      "params": {
+        "activate": false,
+        "display_verts": false,
+        "display_edges": false,
+        "display_faces": true
+      },
+      "width": 190
+    },
+    "Greedy Viewer": {
+      "bl_idname": "SvViewerDrawMk5",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Six quads for a box",
+      "location": [
+        1250,
+        -340
+      ],
+      "params": {
+        "display_verts": false,
+        "display_edges": false,
+        "display_faces": true
+      },
+      "width": 190
+    },
+    "Cell Faces": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Compare topology",
+      "location": [
+        1500,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Greedy Faces": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Compare topology",
+      "location": [
+        1500,
+        -340
+      ],
+      "params": {},
+      "width": 190
+    }
+  },
+  "update_lists": [
+    [
+      "Box",
+      0,
+      "Triangulate",
+      0
+    ],
+    [
+      "Box",
+      2,
+      "Triangulate",
+      2
+    ],
+    [
+      "Triangulate",
+      0,
+      "Mesh",
+      1
+    ],
+    [
+      "Triangulate",
+      2,
+      "Mesh",
+      4
+    ],
+    [
+      "Mesh",
+      0,
+      "Solid Voxelize",
+      0
+    ],
+    [
+      "Solid Voxelize",
+      0,
+      "Cells",
+      0
+    ],
+    [
+      "Cells",
+      0,
+      "Cell Centers",
+      0
+    ],
+    [
+      "Solid Voxelize",
+      0,
+      "Surface",
+      0
+    ],
+    [
+      "Solid Voxelize",
+      0,
+      "Greedy",
+      0
+    ],
+    [
+      "Surface",
+      0,
+      "Cell Face Viewer",
+      0
+    ],
+    [
+      "Surface",
+      1,
+      "Cell Face Viewer",
+      2
+    ],
+    [
+      "Greedy",
+      0,
+      "Greedy Viewer",
+      0
+    ],
+    [
+      "Greedy",
+      1,
+      "Greedy Viewer",
+      2
+    ],
+    [
+      "Surface",
+      1,
+      "Cell Faces",
+      0
+    ],
+    [
+      "Greedy",
+      1,
+      "Greedy Faces",
+      0
+    ]
+  ]
+}
