@@ -7,6 +7,7 @@ from sverchok.data_structure import updateNode
 from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
 from sverchok_open3d.dependencies import open3d as o3d
 from .point_cloud_distance import scalar_socket
+from sverchok_open3d.utils.point_cloud_neighbors import format_knn_batch
 from sverchok_open3d.utils.point_cloud_index import resolve_index, update_index_input
 
 
@@ -41,6 +42,12 @@ def search_neighbors(points, queries, k, radius, mode, batch_size, cache):
             n = np.full(end-start,k,dtype=np.int64)
         ids,d2 = ids.numpy(),d2.numpy()
         counts[start:end] = n
+        if mode == 'KNN':
+            ii,dd,pp = format_knn_batch(data,ids,d2)
+            indices.extend(ii)
+            distances.extend(dd)
+            positions.extend(pp)
+            continue
         for row,count in enumerate(n):
             ii = ids[row,:count].astype(np.int64)
             dd = np.sqrt(np.maximum(d2[row,:count],0))
