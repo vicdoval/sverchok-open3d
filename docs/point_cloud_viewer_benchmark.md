@@ -1,0 +1,3 @@
+# Point cloud viewer benchmark
+
+Headless Blender 4.5 / Open3D 0.19. Tests 1, 5 and 10 million colored points with normals. Measures CPU draw buffer preparation with and without a one-million-point cap, native PointCloud allocation and attribute writes, and same-count updates. Median of three runs for repeated operations; allocation is a single sample. Reports cumulative peak process RSS (Linux), not isolated viewer memory. GPU upload, viewport rendering, FPS and interactive latency are not measured. Run in CI or with both addons available using Blender background mode and tests/benchmark_point_cloud_viewers.py. Results are published as a JSON artifact.
