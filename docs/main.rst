@@ -40,6 +40,7 @@ the corresponding Open3D API documentation.
    nodes/point_cloud/point_cloud_local_features
    nodes/point_cloud/point_cloud_density
    nodes/point_cloud/point_cloud_fpfh
+   nodes/point_cloud/point_cloud_feature_matching
    nodes/point_cloud/point_cloud_registration
    nodes/point_cloud/point_cloud_advanced
    nodes/point_cloud/point_cloud_global_registration
