@@ -34,21 +34,32 @@ def prepare_points(clouds, color, use_colors=True, max_points=1000000, color_gro
     positions = np.empty((limit,3),dtype=np.float32)
     colors = np.ones((limit,4),dtype=np.float32)
     colors[:,:3] = color[:3]
-    # Globally uniform index sampling without constructing the full concatenation.
-    selected = (np.arange(limit,dtype=np.int64)*total)//limit
+    # Avoid allocating integer indices or gathering copies for full-resolution input.
+    full = limit == total
+    selected = None if full else (np.arange(limit,dtype=np.int64)*total)//limit
     offset = 0
     for i,(cloud,count) in enumerate(zip(clouds,counts)):
-        a,b = np.searchsorted(selected,[offset,offset+count])
-        ids = selected[a:b]-offset
-        positions[a:b] = np.asarray(cloud.points)[ids]
+        if full:
+            a,b = offset,offset+count
+            ids = None
+        else:
+            a,b = np.searchsorted(selected,[offset,offset+count])
+            ids = selected[a:b]-offset
+        p = np.asarray(cloud.points)
+        positions[a:b] = p if full else p[ids]
         override = match_values(attribute_group(color_groups,i),count,4,indices=ids)
         if override is not None:
             colors[a:b] = rgba(override)
         elif use_colors and cloud.has_colors():
-            colors[a:b,:3] = np.asarray(cloud.colors)[ids]
+            c = np.asarray(cloud.colors)
+            colors[a:b,:3] = c if full else c[ids]
         offset += count
-    valid = np.isfinite(positions).all(axis=1) & np.isfinite(colors).all(axis=1)
-    return positions[valid], np.clip(colors[valid],0,1)
+    # The common all-finite path avoids a per-point mask and two full copies.
+    if not (np.isfinite(positions).all() and np.isfinite(colors).all()):
+        valid = np.isfinite(positions).all(axis=1) & np.isfinite(colors).all(axis=1)
+        positions,colors = positions[valid],colors[valid]
+    np.clip(colors,0,1,out=colors)
+    return positions,colors
 
 
 class DrawData:
