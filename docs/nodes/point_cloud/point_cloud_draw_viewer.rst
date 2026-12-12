@@ -8,3 +8,5 @@ Max Points limits preview density (default one million); zero disables the limit
 The optional Colors socket overrides the source RGB with per-point RGB or RGBA, using repeat-last matching by cloud and point. Empty groups retain the original colors. The preview samples the same color indices as positions. Alpha is stored in the GPU buffer; transparent point compositing is not guaranteed by this viewer.
 
 Full-resolution previews use contiguous array writes instead of integer-index gathering. Finite buffers are returned without a filtering copy; invalid points or colors still use the original filtering behavior. This optimizes CPU preparation only, not GPU drawing.
+
+Optional Normals preview displays existing nonzero finite normals as line segments, normalized to Normal Length in scene units. Points and Normals can be enabled independently. Max Normals defaults to 10,000 (0 means unlimited); normals are sampled independently of point display limits, only across clouds that contain normals. Invalid normals are skipped and the source is unchanged. Normal Color controls the uniform line color. GPU rendering requires interactive testing.
