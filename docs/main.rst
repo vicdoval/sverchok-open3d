@@ -53,6 +53,7 @@ the corresponding Open3D API documentation.
    nodes/triangle_mesh/triangle_mesh_in
    nodes/triangle_mesh/triangle_mesh_out
    nodes/triangle_mesh/triangle_mesh_object_viewer
+   nodes/triangle_mesh/triangle_mesh_draw_viewer
    nodes/triangle_mesh/triangle_mesh_from_point_cloud
    nodes/triangle_mesh/triangle_mesh_sampling
    nodes/triangle_mesh/triangle_mesh_simplify
