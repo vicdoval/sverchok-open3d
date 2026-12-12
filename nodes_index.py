@@ -50,6 +50,7 @@ def nodes_index():
                     ({'icon_name': 'SV_DELAUNAY'}, ),
                     ("triangle_mesh.triangle_mesh_in", "SvO3TriangleMeshInNode"),
                     ("triangle_mesh.triangle_mesh_out", "SvO3TriangleMeshOutNode"),
+                    ("triangle_mesh.triangle_mesh_object_viewer", "SvO3TriangleMeshObjectViewerNode"),
                     None,
                     ("triangle_mesh.triangle_mesh_from_point_cloud", "SvO3TriangleMeshFromPointCloudNode"),
                     ("triangle_mesh.triangle_mesh_sampling", "SvO3TriangleMeshSamplingNode"),
