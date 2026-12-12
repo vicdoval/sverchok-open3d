@@ -30,11 +30,13 @@ def remove_owned_data(data, owner):
 def allocate_points(obj, count, owner, context):
     """Use a temporary Points GN modifier to allocate native point storage."""
     old = obj.data
-    if len(old.points) == count and old.users == 1:
+    if len(old.points) == count and old.users == 1 and old.get(OWNER) == owner:
         return
     if count == 0:
         data = bpy.data.pointclouds.new(obj.name)
         data[OWNER] = owner
+        for mat in old.materials:
+            data.materials.append(mat)
         obj.data = data
         remove_owned_data(old,owner)
         return
@@ -62,6 +64,8 @@ def allocate_points(obj, count, owner, context):
             if len(new.points) != count:
                 raise RuntimeError('Native point allocation returned wrong point count')
             new[OWNER] = owner
+            for mat in old.materials:
+                new.materials.append(mat)
             obj.data = new
             new = None
         finally:
@@ -90,6 +94,9 @@ def write_cloud(obj, cloud, radius, fallback, owner, context, material=None, rad
     else:
         color = np.ones((len(points),4),dtype=np.float32)
         color[:,:3] = np.asarray(cloud.colors) if cloud.has_colors() else fallback[:3]
+    normals = np.asarray(cloud.normals,dtype=np.float32) if cloud.has_normals() else None
+    if not np.isfinite(color).all() or (normals is not None and not np.isfinite(normals).all()):
+        raise ValueError('Point colors and normals must be finite Float32 values')
     allocate_points(obj,len(points),owner,context)
     data = obj.data
     if len(points):
@@ -99,9 +106,9 @@ def write_cloud(obj, cloud, radius, fallback, owner, context, material=None, rad
     attr = data.attributes.get('Color') or data.attributes.new('Color','FLOAT_COLOR','POINT')
     attr.data.foreach_set('color',color.ravel())
     normal = data.attributes.get('normal_o3d')
-    if cloud.has_normals():
+    if normals is not None:
         normal = normal or data.attributes.new('normal_o3d','FLOAT_VECTOR','POINT')
-        normal.data.foreach_set('vector',np.asarray(cloud.normals,dtype=np.float32).ravel())
+        normal.data.foreach_set('vector',normals.ravel())
     elif normal is not None:
         data.attributes.remove(normal)
     if material is not None:
@@ -176,6 +183,7 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
         collection = self.collection or context.scene.collection
         for i,cloud in enumerate(clouds):
             candidates = previous.get(i,[])
+            created = not candidates
             if candidates:
                 obj = candidates.pop(0)
             else:
@@ -184,12 +192,17 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
                 obj = bpy.data.objects.new(self.object_name,data)
                 obj[OWNER] = self.owner
                 obj[SLOT] = i
-            if obj.name not in collection.objects:
-                collection.objects.link(obj)
-            obj.name = f'{self.object_name}.{i:03d}'
-            write_cloud(obj,cloud,self.radius,self.color,self.owner,context,self.material,
-                        attribute_group(radii,i),attribute_group(colors,i))
-            obj.hide_viewport = not self.id_data.sv_show
+            try:
+                write_cloud(obj,cloud,self.radius,self.color,self.owner,context,self.material,
+                            attribute_group(radii,i),attribute_group(colors,i))
+                if obj.name not in collection.objects:
+                    collection.objects.link(obj)
+                obj.name = f'{self.object_name}.{i:03d}'
+                obj.hide_viewport = not self.id_data.sv_show
+            except Exception:
+                if created:
+                    self.remove_object(obj)
+                raise
             result.append(obj)
         for candidates in previous.values():
             for obj in candidates:
@@ -199,6 +212,8 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
     def process(self):
         if not self.activate:
             self.show_viewport(False)
+            if self.outputs[0].is_linked:
+                self.outputs[0].sv_set(sorted(self.owned_objects(),key=lambda o:o.get(SLOT)))
             return
         data = self.inputs[0].sv_get(deepcopy=False,default=[])
         radii = self.inputs['Radius'].sv_get(deepcopy=False,default=[]) if self.inputs['Radius'].is_linked else None

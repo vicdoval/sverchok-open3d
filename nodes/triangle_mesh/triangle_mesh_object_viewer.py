@@ -98,6 +98,13 @@ def write_attributes(data,source,smooth,material):
 
 def write_mesh(obj,source,owner,smooth=False,material=None):
     vertices,triangles = mesh_arrays(source)
+    # Validate attribute values before writing to an existing datablock.
+    for present,values in ((source.has_vertex_colors(),source.vertex_colors),
+                           (source.has_triangle_uvs(),source.triangle_uvs),
+                           (source.has_vertex_normals(),source.vertex_normals),
+                           (source.has_triangle_normals(),source.triangle_normals)):
+        if present and not np.isfinite(np.asarray(values,dtype=np.float32)).all():
+            raise ValueError('Mesh attributes must be finite Float32 values')
     old = obj.data
     reuse = old.users==1 and old.get(OWNER)==owner and same_topology(old,vertices,triangles)
     data = old if reuse else bpy.data.meshes.new(obj.name)
