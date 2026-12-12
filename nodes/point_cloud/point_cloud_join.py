@@ -29,6 +29,8 @@ class SvO3PointCloudJoinNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNo
 
     def process_data(self, params):
         pcd_in = params[0]
+        if not len(pcd_in):
+            return []
         new_pcd = copy.deepcopy(pcd_in[0])
         new_pcd.points = o3d.utility.Vector3dVector(
             np.concatenate([np.asarray(pcd.points) for pcd in pcd_in])
@@ -52,7 +54,7 @@ class SvO3PointCloudJoinNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNo
                 )
         elif any(has_colors):
             new_pcd.colors = o3d.utility.Vector3dVector(
-                np.concatenate([np.asarray(pcd.colors) if pcd.has_colors else np.zeros((len(pcd.colors), 3), dtype='float')
+                np.concatenate([np.asarray(pcd.colors) if pcd.has_colors() else np.zeros((len(pcd.points), 3), dtype='float')
                                 for pcd in pcd_in])
                 )
 
