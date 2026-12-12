@@ -107,7 +107,7 @@ class SvO3TriangleMeshJoinNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
                 )
         elif any(has_triangle_material_ids):
             new_mesh.triangle_material_ids = o3d.utility.IntVector(
-                np.concatenate([np.asarray(mesh.triangle_material_ids) if mesh.has_triangle_material_ids() else np.zeros(len(mesh.triangles), dtype='int')
+                np.concatenate([np.asarray(mesh.triangle_material_ids) if mesh.has_triangle_material_ids() else np.zeros(len(mesh.triangles), dtype=np.int32)
                 for mesh in mesh_in])
                 )
 
