@@ -121,7 +121,7 @@ of different lengths are paired.
 Requirements
 ------------
 
-Point Cloud smoothing requires Open3D 0.20 or newer.
+Point Cloud smoothing requires the native methods introduced in Open3D 0.20. On older Open3D versions this node reports a version requirement; other compatible nodes remain available. CI tests both Open3D 0.19.0 and 0.20.0, including linked-node execution of every smoothing method when supported.
 
 Open3D Reference
 ----------------
