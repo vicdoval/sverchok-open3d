@@ -3,7 +3,8 @@ Sverchok-Open3D
 
 Sverchok-Open3D exposes Open3D geometry and processing operations as Sverchok
 nodes. The addon currently works with Open3D legacy ``PointCloud`` and
-``TriangleMesh`` geometry objects.
+``TriangleMesh`` geometry objects, sparse ``VoxelGrid`` objects and reusable
+``RaycastingScene`` snapshots.
 
 The pages below describe the Sverchok-facing behavior of each node and link to
 the corresponding Open3D API documentation.
@@ -15,19 +16,35 @@ the corresponding Open3D API documentation.
    nodes/utils/o3d_import
    nodes/utils/o3d_export
    nodes/utils/o3d_transform
+   nodes/utils/voxel_grid
 
 .. toctree::
    :maxdepth: 2
    :caption: Point Cloud
 
    nodes/point_cloud/point_cloud_in
+   nodes/point_cloud/point_cloud_object_in
    nodes/point_cloud/point_cloud_out
+   nodes/point_cloud/point_cloud_draw_viewer
+   nodes/point_cloud/point_cloud_object_viewer
    nodes/point_cloud/point_cloud_downsample
    nodes/point_cloud/point_cloud_mask
    nodes/point_cloud/point_cloud_join
    nodes/point_cloud/point_cloud_calc_normals
+   nodes/point_cloud/point_cloud_orient_normals
    nodes/point_cloud/point_cloud_outlier_removal
    nodes/point_cloud/point_cloud_smooth
+   nodes/point_cloud/point_cloud_analysis
+   nodes/point_cloud/point_cloud_spatial_index
+   nodes/point_cloud/point_cloud_neighbors
+   nodes/point_cloud/point_cloud_local_features
+   nodes/point_cloud/point_cloud_density
+   nodes/point_cloud/point_cloud_fpfh
+   nodes/point_cloud/point_cloud_feature_matching
+   nodes/point_cloud/point_cloud_correspondence_registration
+   nodes/point_cloud/point_cloud_registration
+   nodes/point_cloud/point_cloud_advanced
+   nodes/point_cloud/point_cloud_global_registration
 
 .. toctree::
    :maxdepth: 2
@@ -35,6 +52,8 @@ the corresponding Open3D API documentation.
 
    nodes/triangle_mesh/triangle_mesh_in
    nodes/triangle_mesh/triangle_mesh_out
+   nodes/triangle_mesh/triangle_mesh_object_viewer
+   nodes/triangle_mesh/triangle_mesh_draw_viewer
    nodes/triangle_mesh/triangle_mesh_from_point_cloud
    nodes/triangle_mesh/triangle_mesh_sampling
    nodes/triangle_mesh/triangle_mesh_simplify
@@ -49,6 +68,14 @@ the corresponding Open3D API documentation.
    nodes/triangle_mesh/triangle_mesh_intersect
    nodes/triangle_mesh/triangle_mesh_self_intersect
    nodes/triangle_mesh/triangle_mesh_clean
+   nodes/triangle_mesh/mesh_spatial_fields
+   nodes/triangle_mesh/mesh_spatial_query
+   nodes/triangle_mesh/mesh_thickness
+   nodes/triangle_mesh/mesh_visibility
+   nodes/triangle_mesh/mesh_raycast_all
+   nodes/triangle_mesh/mesh_operations
+   nodes/triangle_mesh/mesh_analysis
+   nodes/triangle_mesh/mesh_slice
 
 Open3D
 ------
