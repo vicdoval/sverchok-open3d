@@ -1,0 +1,279 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {},
+  "groups": {},
+  "nodes": {
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Closed reference solid",
+      "location": [
+        0,
+        0
+      ],
+      "params": {
+        "Size": 2
+      },
+      "width": 190
+    },
+    "Triangulate": {
+      "bl_idname": "SvTriangulateNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Triangular faces",
+      "location": [
+        250,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Mesh": {
+      "bl_idname": "SvO3TriangleMeshInNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Open3D triangle mesh",
+      "location": [
+        500,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Scene": {
+      "bl_idname": "SvO3MeshRaycastingSceneNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "One shared acceleration structure",
+      "location": [
+        750,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Origins": {
+      "bl_idname": "SvHomogenousVectorField",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Rays start below the box",
+      "location": [
+        500,
+        -350
+      ],
+      "params": {
+        "xdim__": 9,
+        "ydim__": 9,
+        "zdim__": 1,
+        "sizex__": 1.5,
+        "sizey__": 1.5,
+        "sizez__": 6
+      },
+      "width": 190
+    },
+    "Direction": {
+      "bl_idname": "GenVectorsNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Unit +Z",
+      "location": [
+        750,
+        -680
+      ],
+      "params": {
+        "z_": 1
+      },
+      "width": 190
+    },
+    "Raycast": {
+      "bl_idname": "SvO3MeshRaycastNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "First surface hit",
+      "location": [
+        1000,
+        0
+      ],
+      "params": {
+        "geometry_mode": "SCENE"
+      },
+      "width": 190
+    },
+    "Distance": {
+      "bl_idname": "SvO3MeshSpatialQueryNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Unsigned distance to surface",
+      "location": [
+        1000,
+        -380
+      ],
+      "params": {
+        "geometry_mode": "SCENE"
+      },
+      "width": 190
+    },
+    "Hit Points": {
+      "bl_idname": "SvViewerDrawMk5",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "First-hit locations",
+      "location": [
+        1250,
+        0
+      ],
+      "params": {
+        "display_verts": true,
+        "display_edges": false,
+        "display_faces": false,
+        "point_size": 5
+      },
+      "width": 190
+    },
+    "Hit Distance": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Ray parameter",
+      "location": [
+        1250,
+        -280
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Surface Distance": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Unsigned distance",
+      "location": [
+        1250,
+        -550
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Reference Viewer": {
+      "bl_idname": "SvViewerDrawMk5",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "Reference box",
+      "location": [
+        750,
+        340
+      ],
+      "params": {
+        "display_verts": false,
+        "display_edges": true,
+        "display_faces": false
+      },
+      "width": 190
+    }
+  },
+  "update_lists": [
+    [
+      "Box",
+      0,
+      "Triangulate",
+      0
+    ],
+    [
+      "Box",
+      2,
+      "Triangulate",
+      2
+    ],
+    [
+      "Triangulate",
+      0,
+      "Mesh",
+      1
+    ],
+    [
+      "Triangulate",
+      2,
+      "Mesh",
+      4
+    ],
+    [
+      "Mesh",
+      0,
+      "Scene",
+      0
+    ],
+    [
+      "Scene",
+      0,
+      "Raycast",
+      0
+    ],
+    [
+      "Scene",
+      0,
+      "Distance",
+      0
+    ],
+    [
+      "Origins",
+      0,
+      "Raycast",
+      1
+    ],
+    [
+      "Direction",
+      0,
+      "Raycast",
+      2
+    ],
+    [
+      "Origins",
+      0,
+      "Distance",
+      1
+    ],
+    [
+      "Raycast",
+      1,
+      "Hit Points",
+      0
+    ],
+    [
+      "Raycast",
+      2,
+      "Hit Distance",
+      0
+    ],
+    [
+      "Distance",
+      0,
+      "Surface Distance",
+      0
+    ],
+    [
+      "Box",
+      0,
+      "Reference Viewer",
+      0
+    ],
+    [
+      "Box",
+      1,
+      "Reference Viewer",
+      1
+    ]
+  ]
+}

@@ -74,6 +74,7 @@ class SvO3SolidVoxelizeNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNod
         origin.use_prop = True
         origin.default_property = (0,0,0)
         origin.nesting_level = 2
+        origin.pre_processing = 'ONE_ITEM'
         self.outputs.new('SvO3VoxelGridSocket','Grid')
 
     def draw_buttons_ext(self, context, layout):
