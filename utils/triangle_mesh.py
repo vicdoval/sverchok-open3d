@@ -24,10 +24,8 @@ def clean_doubled_faces2(faces):
 
 def normalize_v3(arr):
     ''' Normalize a numpy array of 3 component vectors shape=(n,3) '''
-    lens = np.sqrt( arr[:,0]**2 + arr[:,1]**2 + arr[:,2]**2 )
-    arr[:, 0] /= lens
-    arr[:, 1] /= lens
-    arr[:, 2] /= lens
+    lens = np.linalg.norm(arr, axis=1, keepdims=True)
+    np.divide(arr, lens, out=arr, where=lens > 0)
     return arr
 
 def calc_normals(triangle_mesh, v_normals=True, output_numpy=True, as_array=False):
@@ -68,5 +66,5 @@ def calc_mesh_tris_areas(mesh, output_numpy=True):
 
 
 def calc_tris_areas(v_pols):
-    perp = np.cross(v_pols[:, 1]- v_pols[:, 0], v_pols[:, 2]- v_pols[:,0])/2
+    perp = np.cross(v_pols[:, 1]- v_pols[:, 0], v_pols[:, 2]- v_pols[:,0])
     return np.linalg.norm(perp, axis=1)/2

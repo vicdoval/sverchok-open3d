@@ -1,0 +1,3 @@
+# Triangle mesh viewer benchmark
+
+Structured colored triangle grids with approximately 100k, 1M and 5M triangles. Measures CPU preparation of indexed faces, faces plus unique wire edges, and a 100k-triangle preview budget, followed by native mesh object allocation and same-topology updates. Repeated operations use the median of three warm runs, allocation is a single sample. Reports cumulative process peak RSS, not isolated allocation memory. Does not measure GPU uploads, frame rate, modifiers, rendering or arbitrary mesh topology. The native viewer also constructs Blender edges and writes attributes, so the two viewers perform different work.
