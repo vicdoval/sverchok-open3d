@@ -19,18 +19,45 @@ def slice_mesh(mesh, point, normal, offsets):
     if not np.isfinite(offsets).all():
         raise ValueError('Offsets must be finite')
     normal = normal / length
-    if not len(mesh.triangles):
-        return [(np.empty((0,3)), np.empty((0,2), dtype=np.int64)) for _ in offsets]
-    tensor = o3d.t.geometry.TriangleMesh.from_legacy(mesh)
-    p = o3d.core.Tensor(point.astype(np.float32))
-    n = o3d.core.Tensor(normal.astype(np.float32))
-    result = []
-    # Separate calls retain the identity of empty, repeated and unordered sections.
+    def empty():
+        return np.empty((0,3)), np.empty((0,2),dtype=np.int64)
+
+    if not len(offsets) or not len(mesh.triangles):
+        return [empty() for _ in offsets]
+    # Use the same Float32 plane and mesh precision as the backend.
+    # A conservative error margin keeps boundary/tangent cases on the native path.
+    p32 = point.astype(np.float32)
+    n32 = normal.astype(np.float32)
+    vertices = np.asarray(mesh.vertices,dtype=np.float32)
+    if not (np.isfinite(p32).all() and np.isfinite(n32).all() and np.isfinite(vertices).all()):
+        raise ValueError('Mesh and plane must be finite Float32 values')
+    lo,hi = vertices.min(axis=0).astype(np.float64),vertices.max(axis=0).astype(np.float64)
+    p64,n64 = p32.astype(np.float64),n32.astype(np.float64)
+    low = np.dot(np.where(n64>=0,lo,hi)-p64,n64)
+    high = np.dot(np.where(n64>=0,hi,lo)-p64,n64)
+    scale = max(1.,np.max(np.abs(lo)),np.max(np.abs(hi)),np.max(np.abs(p64)),abs(low),abs(high))
+    margin = 64*np.finfo(np.float32).eps*scale
+    result,cache = [],{}
+    tensor = p = n = None
     for offset in offsets:
-        lines = tensor.slice_plane(p, n, [float(offset)])
+        key = float(offset)
+        if key < low-margin or key > high+margin:
+            # Match the backend's empty-section dtypes.
+            result.append((np.empty((0,3),dtype=np.float32),np.empty((0,2),dtype=np.int64)))
+            continue
+        if key in cache:
+            v,e = cache[key]
+            result.append((v.copy(),e.copy()))
+            continue
+        if tensor is None:
+            tensor = o3d.t.geometry.TriangleMesh.from_legacy(mesh)
+            p,n = o3d.core.Tensor(p32),o3d.core.Tensor(n32)
+        lines = tensor.slice_plane(p,n,[key])
         verts = lines.point.positions.numpy() if 'positions' in lines.point else np.empty((0,3))
-        edges = lines.line.indices.numpy() if 'indices' in lines.line else np.empty((0,2), dtype=np.int64)
-        result.append((verts.reshape(-1,3), edges.reshape(-1,2)))
+        edges = lines.line.indices.numpy() if 'indices' in lines.line else np.empty((0,2),dtype=np.int64)
+        section = (verts.reshape(-1,3),edges.reshape(-1,2))
+        cache[key] = section
+        result.append(section)
     return result
 
 
