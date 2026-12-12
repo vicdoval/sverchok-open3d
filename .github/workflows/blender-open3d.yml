@@ -11,6 +11,10 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        open3d: ['0.19.0', '0.20.0']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -21,7 +25,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .ci/blender
-          key: blender-4.5.10-open3d-0.19-v1
+          key: blender-4.5.10-open3d-${{ matrix.open3d }}-v1
       - name: Install Blender and dependencies
         run: |
           sudo apt-get update
@@ -32,7 +36,7 @@ jobs:
           fi
           PY=.ci/blender/4.5/python/bin/python3.11
           "$PY" -m ensurepip
-          "$PY" -m pip install 'numpy<2.3' 'scipy<1.17' geomdl scikit-image 'open3d==0.19.0'
+          "$PY" -m pip install 'numpy<2.3' 'scipy<1.17' geomdl scikit-image 'open3d==${{ matrix.open3d }}'
       - name: Register addons and test geometry
         run: |
           mkdir -p "$RUNNER_TEMP/blender/scripts/addons"
@@ -41,13 +45,13 @@ jobs:
           export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
           .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_smoke.py
       - name: Benchmark CPU point cloud neighbor search
-        if: startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-kdtree')
+        if: matrix.open3d == '0.19.0' && startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-kdtree')
         env:
           OMP_NUM_THREADS: '4'
           OPENBLAS_NUM_THREADS: '4'
         run: .ci/blender/4.5/python/bin/python3.11 tests/benchmark_point_cloud_kdtree.py
       - name: Upload neighbor benchmark
-        if: startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-kdtree')
+        if: matrix.open3d == '0.19.0' && startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-kdtree')
         uses: actions/upload-artifact@v4
         with:
           name: point-cloud-kdtree-benchmark
