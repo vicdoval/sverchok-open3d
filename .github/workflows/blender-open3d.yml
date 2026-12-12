@@ -53,3 +53,15 @@ jobs:
           name: point-cloud-kdtree-benchmark
           path: benchmark_point_cloud_kdtree.json
           if-no-files-found: error
+      - name: Benchmark mesh viewers
+        if: startsWith(github.head_ref || github.ref_name, 'benchmark/mesh-viewers')
+        run: |
+          export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
+          .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/benchmark_mesh_viewers.py
+      - name: Upload mesh viewer benchmark
+        if: startsWith(github.head_ref || github.ref_name, 'benchmark/mesh-viewers')
+        uses: actions/upload-artifact@v4
+        with:
+          name: mesh-viewer-benchmark
+          path: benchmark_mesh_viewers.json
+          if-no-files-found: error
