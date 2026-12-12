@@ -12,6 +12,28 @@ from .triangle_mesh_object_viewer import flatten_meshes
 _active = set()
 
 
+def unique_triangle_edges(indices):
+    """Deduplicate nonnegative int32 endpoints using packed uint64 keys."""
+    if not len(indices):
+        return np.empty((0,2),dtype=np.int32)
+    keys = np.empty(3*len(indices),dtype=np.uint64)
+    for i,j in ((0,1),(1,2),(2,0)):
+        a,b = indices[:,i],indices[:,j]
+        part = keys[i*len(indices):(i+1)*len(indices)]
+        part[:] = np.minimum(a,b)
+        part <<= np.uint64(32)
+        part |= np.maximum(a,b).astype(np.uint64)
+    keys.sort()
+    keep = np.empty(len(keys),dtype=bool)
+    keep[0] = True
+    keep[1:] = keys[1:] != keys[:-1]
+    keys = keys[keep]
+    edges = np.empty((len(keys),2),dtype=np.int32)
+    edges[:,0] = keys >> np.uint64(32)
+    edges[:,1] = keys & np.uint64(0xffffffff)
+    return edges
+
+
 def prepare_meshes(meshes, color, use_colors=True, max_triangles=1000000, draw_edges=False):
     """Global deterministic triangle sampling, compact indexed buffers per mesh."""
     meshes = list(meshes)
@@ -53,9 +75,7 @@ def prepare_meshes(meshes, color, use_colors=True, max_triangles=1000000, draw_e
             raise ValueError('Preview vertices and colors must be finite Float32 values')
         np.clip(colors,0,1,out=colors)
         if draw_edges:
-            edges = np.concatenate((indices[:,[0,1]],indices[:,[1,2]],indices[:,[2,0]]))
-            edges.sort(axis=1)
-            edges = np.unique(edges,axis=0)
+            edges = unique_triangle_edges(indices)
         else:
             edges = None
         result.append((vertices,indices,colors,edges))
