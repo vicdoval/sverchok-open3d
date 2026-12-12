@@ -31,6 +31,7 @@ class SvO3MeshClipPlaneNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNod
             socket.use_prop = True
             socket.default_property = value
             socket.nesting_level = 2
+            socket.pre_processing = 'ONE_ITEM'
         self.outputs.new('SvO3TriangleMeshSocket', 'Positive')
         self.outputs.new('SvO3TriangleMeshSocket', 'Negative')
 

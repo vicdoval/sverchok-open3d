@@ -61,6 +61,7 @@ class SvO3PointCloudOrientNormalsNode(bpy.types.Node, SverchCustomTreeNode, SvRe
         ref.use_prop = True
         ref.default_property = (0,0,1)
         ref.nesting_level = 2
+        ref.pre_processing = 'ONE_ITEM'
         scalar_socket(self,'K','k')
         self.outputs.new('SvO3PointCloudSocket','Point Cloud')
         self.outputs.new('SvVerticesSocket','Normals')

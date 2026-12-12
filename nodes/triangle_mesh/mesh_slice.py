@@ -49,6 +49,7 @@ class SvO3MeshSliceNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
             socket.use_prop = True
             socket.default_property = value
             socket.nesting_level = 2
+            socket.pre_processing = 'ONE_ITEM'
         socket = self.inputs.new('SvStringsSocket', 'Offsets')
         socket.nesting_level = 2
         socket.use_prop = True
