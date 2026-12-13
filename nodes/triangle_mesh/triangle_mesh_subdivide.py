@@ -69,7 +69,12 @@ class SvO3TriangleMeshSubdivideNode(bpy.types.Node, SverchCustomTreeNode, SvRecu
     def process_data(self, params):
         meshes = []
         for mesh, iterations in zip(*params):
-            if self.method == 'loop':
+            if not np.isfinite(iterations) or iterations < 0 or iterations != int(iterations):
+                raise ValueError('Iterations must be a nonnegative integer')
+            iterations = int(iterations)
+            if iterations == 0 or not len(mesh.triangles):
+                meshes.append(o3d.geometry.TriangleMesh(mesh))
+            elif self.method == 'loop':
                 meshes.append(mesh.subdivide_loop(number_of_iterations=iterations))
             else:
                 meshes.append(mesh.subdivide_midpoint(number_of_iterations=iterations))
