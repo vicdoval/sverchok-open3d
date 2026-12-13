@@ -94,3 +94,10 @@ jobs:
           name: point-cloud-viewer-benchmark
           path: benchmark_point_cloud_viewers.json
           if-no-files-found: error
+      - name: Save and reopen native viewer graphs
+        if: startsWith(github.head_ref || github.ref_name, 'feature/viewer-save-reopen-tests')
+        run: |
+          export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
+          export OPEN3D_PERSISTENCE_FILE="$RUNNER_TEMP/open3d-persistence.blend"
+          .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_viewer_persistence.py -- save
+          .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_viewer_persistence.py -- reopen
