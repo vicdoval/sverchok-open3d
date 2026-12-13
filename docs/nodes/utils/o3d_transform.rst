@@ -44,6 +44,17 @@ Output
     A transformed copy of the input geometry. The output socket adapts to the
     input Open3D geometry type.
 
+Attributes and precision
+------------------------
+
+Coordinates are transformed on an independent geometry copy using Float64
+arithmetic. Existing triangle mesh normals are recomputed after displacement.
+For point clouds a full affine matrix updates normals by inverse transpose and
+covariances by the linear map. Uniform translations preserve these attributes.
+Masked or general nonuniform displacements invalidate point normals and
+covariances when a single affine map cannot be established; recalculate
+normals afterwards if needed. Colors and topology are retained.
+
 List Matching
 -------------
 
