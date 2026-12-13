@@ -3,6 +3,7 @@ import numpy as np
 from sverchok.utils.field.scalar import SvScalarField
 from sverchok.utils.field.vector import SvVectorField
 from sverchok_open3d.dependencies import open3d as o3d
+from sverchok_open3d.utils.spatial_validation import finite_float32
 
 
 def grid_points(xs, ys, zs):
@@ -30,7 +31,7 @@ class O3DScalarField(SvScalarField):
         points, shape = grid_points(xs, ys, zs)
         values = np.empty(len(points), dtype=np.float32)
         for sl in batches(points, self.batch_size):
-            query = o3d.core.Tensor(points[sl], dtype=o3d.core.Dtype.Float32)
+            query = o3d.core.Tensor(finite_float32(points[sl],'Field points'))
             if self.mode == 'SIGNED':
                 result = self.scene.compute_signed_distance(query, nsamples=self.samples)
             elif self.mode == 'OCCUPANCY':
@@ -52,7 +53,7 @@ class O3DClosestVectorField(SvVectorField):
         points, shape = grid_points(xs, ys, zs)
         values = np.empty((len(points), 3), dtype=np.float64)
         for sl in batches(points, self.batch_size):
-            query = o3d.core.Tensor(points[sl], dtype=o3d.core.Dtype.Float32)
+            query = o3d.core.Tensor(finite_float32(points[sl],'Field points'))
             result = self.scene.compute_closest_points(query)
             if self.mode == 'NORMAL':
                 values[sl] = result['primitive_normals'].numpy()

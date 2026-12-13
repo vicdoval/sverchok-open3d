@@ -7,6 +7,7 @@ from sverchok.data_structure import updateNode, list_match_func
 from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
 from sverchok_open3d.dependencies import open3d as o3d
 from .mesh_spatial_query import resolve_scene, update_geometry_input
+from sverchok_open3d.utils.spatial_validation import ray_tensor
 
 
 def measure_thickness(scene, origins, directions, epsilon):
@@ -16,7 +17,7 @@ def measure_thickness(scene, origins, directions, epsilon):
     if not np.isfinite(origins).all() or not np.isfinite(lengths).all() or np.any(lengths == 0):
         raise ValueError('Rays require finite origins and nonzero finite directions')
     unit = directions / lengths[:,None]
-    rays = o3d.core.Tensor(np.concatenate((origins,unit),axis=1).astype(np.float32))
+    rays = ray_tensor(origins,unit)
     result = scene.list_intersections(rays)
     splits = result['ray_splits'].numpy().astype(np.int64)
     t = result['t_hit'].numpy()

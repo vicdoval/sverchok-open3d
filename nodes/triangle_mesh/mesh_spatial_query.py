@@ -8,6 +8,9 @@ from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
 from sverchok_open3d.dependencies import open3d as o3d
 
 
+from sverchok_open3d.utils.spatial_validation import finite_float32
+
+
 def make_combined_scene(meshes):
     """Build a snapshot whose geometry IDs equal the input mesh indices."""
     scene = o3d.t.geometry.RaycastingScene()
@@ -16,6 +19,10 @@ def make_combined_scene(meshes):
             raise TypeError('Expected an Open3D triangle mesh')
         if not len(mesh.triangles):
             raise ValueError(f'Mesh {index} has no triangles')
+        vertices = finite_float32(np.asarray(mesh.vertices),'Mesh vertices')
+        triangles = np.asarray(mesh.triangles)
+        if triangles.min()<0 or triangles.max()>=len(vertices):
+            raise ValueError(f'Mesh {index} triangle index out of bounds')
         geometry_id = scene.add_triangles(o3d.t.geometry.TriangleMesh.from_legacy(mesh))
         if geometry_id != index:
             raise RuntimeError('Unexpected Open3D geometry ID')
@@ -51,7 +58,7 @@ def update_geometry_input(node, context):
 
 
 def as_tensor(vectors):
-    return o3d.core.Tensor(np.asarray(vectors, dtype=np.float32).reshape(-1, 3))
+    return o3d.core.Tensor(finite_float32(vectors,'Query points').reshape(-1,3))
 
 
 class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):

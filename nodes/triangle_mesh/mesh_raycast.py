@@ -9,6 +9,7 @@ from sverchok_open3d.dependencies import open3d as o3d
 
 
 from .mesh_spatial_query import resolve_scene, update_geometry_input
+from sverchok_open3d.utils.spatial_validation import finite_float32, ray_tensor
 
 class SvO3MeshRaycastNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Cast batches of rays; distances are ray parameters, not normalized."""
@@ -49,12 +50,11 @@ class SvO3MeshRaycastNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode)
                 continue
             from sverchok.data_structure import list_match_func
             origins, directions = list_match_func[self.list_match]([origins, directions])
-            origins = np.asarray(origins, dtype=np.float32).reshape(-1, 3)
-            directions = np.asarray(directions, dtype=np.float32).reshape(-1, 3)
-            if np.any(np.linalg.norm(directions, axis=1) == 0):
-                raise ValueError('Ray directions must be nonzero')
+            origins = finite_float32(origins,'Ray origins').reshape(-1,3)
+            directions = finite_float32(directions,'Ray directions').reshape(-1,3)
+            rays = ray_tensor(origins,directions)
             scene = resolve_scene(mesh, scenes)
-            result = scene.cast_rays(o3d.core.Tensor(np.concatenate((origins, directions), axis=1)))
+            result = scene.cast_rays(rays)
             t = result['t_hit'].numpy()
             hit = np.isfinite(t)
             pos = np.full_like(origins, np.nan)

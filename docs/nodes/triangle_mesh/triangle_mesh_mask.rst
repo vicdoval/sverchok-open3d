@@ -55,3 +55,7 @@ Open3D Reference
 * `TriangleMesh.remove_vertices_by_mask <https://www.open3d.org/docs/latest/python_api/open3d.geometry.TriangleMesh.html#open3d.geometry.TriangleMesh.remove_vertices_by_mask>`_
 * `TriangleMesh.remove_triangles_by_mask <https://www.open3d.org/docs/latest/python_api/open3d.geometry.TriangleMesh.html#open3d.geometry.TriangleMesh.remove_triangles_by_mask>`_
 * `TriangleMesh.remove_unreferenced_vertices <https://www.open3d.org/docs/latest/python_api/open3d.geometry.TriangleMesh.html#open3d.geometry.TriangleMesh.remove_unreferenced_vertices>`_
+
+Masks accept boolean or finite numeric values (zero is false). Short masks repeat their last value; long masks are truncated. An empty mask or index list selects nothing. Indices must be finite integers within bounds; negative indices count from the end. Duplicate indices select each element only once.
+
+By default selected elements are kept; Invert removes the selected elements instead.

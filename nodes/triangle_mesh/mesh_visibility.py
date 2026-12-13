@@ -7,6 +7,7 @@ from sverchok.data_structure import updateNode, list_match_func
 from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
 from sverchok_open3d.dependencies import open3d as o3d
 from .mesh_spatial_query import resolve_scene, update_geometry_input
+from sverchok_open3d.utils.spatial_validation import ray_tensor
 
 
 class SvO3MeshVisibilityNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
@@ -68,7 +69,7 @@ class SvO3MeshVisibilityNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNo
                 scene = resolve_scene(geometry,scenes)
                 direction = delta[active]/length[active,None]
                 start = origins[active]+eps*direction
-                rays = o3d.core.Tensor(np.concatenate((start,direction),axis=1).astype(np.float32))
+                rays = ray_tensor(start,direction)
                 hits = scene.cast_rays(rays)
                 t = hits['t_hit'].numpy().astype(np.float64)+eps
                 blocked = np.isfinite(t) & (t < length[active]-eps)

@@ -14,21 +14,16 @@ from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
 
 from sverchok_open3d.dependencies import open3d as o3d
 from sverchok_open3d.utils.triangle_mesh import triangle_mesh_viewer_map
+from sverchok_open3d.utils.geometry_selection import selection_indices, selection_mask
 
 def calc_full_mask(mask, index, filter_method, invert, length):
     if filter_method == 'INDEX':
-        if invert:
-            full_mask = np.zeros(length, dtype='bool')
-            full_mask[np.array(index)] = True
-        else:
-            full_mask = np.ones(length, dtype='bool')
-            full_mask[np.array(index)] = False
+        selected = np.zeros(length,dtype=bool)
+        selected[selection_indices(index,length)] = True
     else:
-        if invert:
-            full_mask = numpy_full_list(np.array(mask).astype(bool), length)
-        else:
-            full_mask = numpy_full_list(np.invert(np.array(mask).astype(bool)), length)
-    return full_mask
+        selected = selection_mask(mask,length)
+    # Open3D removes True elements; Sverchok normally keeps selected elements.
+    return selected if invert else ~selected
 
 
 class SvO3TriangleMeshMaskNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
