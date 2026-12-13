@@ -104,18 +104,30 @@ class SvO3TriangleMeshSimplifyNode(bpy.types.Node, SverchCustomTreeNode, SvRecur
         mesh_out = []
 
         for mesh, num_of_triangles, boundary_weight, voxel_size, distance in zip(*params):
-            mesh_new = copy.deepcopy(mesh)
+            if not len(mesh.triangles):
+                mesh_out.append(o3d.geometry.TriangleMesh(mesh))
+                continue
             if self.method == 'quadric_decimation':
-                mesh_new = mesh_new.simplify_quadric_decimation(num_of_triangles, boundary_weight=boundary_weight)
+                if not np.isfinite(num_of_triangles) or num_of_triangles < 1 or num_of_triangles != int(num_of_triangles):
+                    raise ValueError('Triangle Number must be a positive integer')
+                if not np.isfinite(boundary_weight) or boundary_weight < 0:
+                    raise ValueError('Boundary Weight must be finite and nonnegative')
+                mesh_new = mesh.simplify_quadric_decimation(int(num_of_triangles), boundary_weight=float(boundary_weight))
 
             elif self.method == 'vertex_clustering':
                 if self.contraction == 'Average':
                     contraction = o3d.geometry.SimplificationContraction.Average
                 else:
                     contraction = o3d.geometry.SimplificationContraction.Quadric
-                mesh_new = mesh_new.simplify_vertex_clustering(voxel_size, contraction=contraction)
+                if not np.isfinite(voxel_size) or voxel_size <= 0:
+                    raise ValueError('Voxel Size must be finite and positive')
+                mesh_new = mesh.simplify_vertex_clustering(float(voxel_size), contraction=contraction)
             else:
-                mesh_new = mesh_new.merge_close_vertices(distance)
+                if not np.isfinite(distance) or distance <= 0:
+                    raise ValueError('Distance must be finite and positive')
+                # Unlike the simplification operations above, merging mutates its mesh.
+                mesh_new = o3d.geometry.TriangleMesh(mesh)
+                mesh_new.merge_close_vertices(float(distance))
                 mesh_new = mesh_new.remove_degenerate_triangles()
                 mesh_new = mesh_new.remove_duplicated_triangles()
             mesh_out.append(mesh_new)
