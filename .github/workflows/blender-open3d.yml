@@ -45,27 +45,52 @@ jobs:
           export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
           .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_smoke.py
       - name: Benchmark CPU point cloud neighbor search
-        if: matrix.open3d == '0.19.0' && startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-kdtree')
+        if: matrix.open3d == '0.19.0' && (startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-kdtree') || startsWith(github.head_ref || github.ref_name, 'benchmark/consolidated-suite'))
         env:
           OMP_NUM_THREADS: '4'
           OPENBLAS_NUM_THREADS: '4'
         run: .ci/blender/4.5/python/bin/python3.11 tests/benchmark_point_cloud_kdtree.py
       - name: Upload neighbor benchmark
-        if: matrix.open3d == '0.19.0' && startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-kdtree')
+        if: matrix.open3d == '0.19.0' && (startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-kdtree') || startsWith(github.head_ref || github.ref_name, 'benchmark/consolidated-suite'))
         uses: actions/upload-artifact@v4
         with:
           name: point-cloud-kdtree-benchmark
           path: benchmark_point_cloud_kdtree.json
           if-no-files-found: error
       - name: Benchmark mesh viewers
-        if: matrix.open3d == '0.19.0' && startsWith(github.head_ref || github.ref_name, 'benchmark/mesh-viewers')
+        if: matrix.open3d == '0.19.0' && (startsWith(github.head_ref || github.ref_name, 'benchmark/mesh-viewers') || startsWith(github.head_ref || github.ref_name, 'benchmark/consolidated-suite'))
         run: |
           export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
           .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/benchmark_mesh_viewers.py
       - name: Upload mesh viewer benchmark
-        if: matrix.open3d == '0.19.0' && startsWith(github.head_ref || github.ref_name, 'benchmark/mesh-viewers')
+        if: matrix.open3d == '0.19.0' && (startsWith(github.head_ref || github.ref_name, 'benchmark/mesh-viewers') || startsWith(github.head_ref || github.ref_name, 'benchmark/consolidated-suite'))
         uses: actions/upload-artifact@v4
         with:
           name: mesh-viewer-benchmark
           path: benchmark_mesh_viewers.json
+          if-no-files-found: error
+      - name: Benchmark BVH queries
+        if: matrix.open3d == '0.19.0' && (startsWith(github.head_ref || github.ref_name, 'benchmark/open3d-performance') || startsWith(github.head_ref || github.ref_name, 'benchmark/consolidated-suite'))
+        env:
+          OMP_NUM_THREADS: '4'
+        run: |
+          .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/benchmark_spatial.py
+      - name: Upload benchmark results
+        if: matrix.open3d == '0.19.0' && (startsWith(github.head_ref || github.ref_name, 'benchmark/open3d-performance') || startsWith(github.head_ref || github.ref_name, 'benchmark/consolidated-suite'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: spatial-benchmark
+          path: benchmark_spatial.json
+          if-no-files-found: error
+      - name: Benchmark point cloud viewers
+        if: matrix.open3d == '0.19.0' && (startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-viewers') || startsWith(github.head_ref || github.ref_name, 'benchmark/consolidated-suite'))
+        run: |
+          export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
+          .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/benchmark_point_cloud_viewers.py
+      - name: Upload viewer benchmark
+        if: matrix.open3d == '0.19.0' && (startsWith(github.head_ref || github.ref_name, 'benchmark/point-cloud-viewers') || startsWith(github.head_ref || github.ref_name, 'benchmark/consolidated-suite'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: point-cloud-viewer-benchmark
+          path: benchmark_point_cloud_viewers.json
           if-no-files-found: error
