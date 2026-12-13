@@ -33,28 +33,24 @@ def update_sockets(self, context):
     updateNode(self, context)
 
 
+def _positive_integer(value,name):
+    if not np.isfinite(value) or value < 1 or value != int(value):
+        raise ValueError(f"{name} must be a positive integer")
+    return int(value)
+
+
+def _positive_float(value,name):
+    if not np.isfinite(value) or value <= 0:
+        raise ValueError(f"{name} must be finite and greater than 0")
+    return float(value)
+
+
 def _validate_statistical(nb_neighbors, std_ratio):
-    nb_neighbors = int(nb_neighbors)
-    std_ratio = float(std_ratio)
-
-    if nb_neighbors < 1:
-        raise ValueError("Neighbors must be greater than or equal to 1")
-    if std_ratio <= 0.0:
-        raise ValueError("Std Ratio must be greater than 0")
-
-    return nb_neighbors, std_ratio
+    return _positive_integer(nb_neighbors,"Neighbors"), _positive_float(std_ratio,"Std Ratio")
 
 
 def _validate_radius(nb_points, radius):
-    nb_points = int(nb_points)
-    radius = float(radius)
-
-    if nb_points < 1:
-        raise ValueError("Points must be greater than or equal to 1")
-    if radius <= 0.0:
-        raise ValueError("Radius must be greater than 0")
-
-    return nb_points, radius
+    return _positive_integer(nb_points,"Points"), _positive_float(radius,"Radius")
 
 
 def _is_sequence(value):
@@ -108,6 +104,16 @@ def _is_numeric_level(value):
 
 def _remove_outliers(point_cloud, value_1, value_2, method):
     """Apply one Open3D outlier-removal operation to one PointCloud."""
+    points = np.asarray(point_cloud.points)
+    if not np.isfinite(points).all():
+        raise ValueError("Point coordinates must be finite")
+    if not len(points):
+        if method == "STATISTICAL":
+            _validate_statistical(value_1,value_2)
+        else:
+            _validate_radius(value_1,value_2)
+        return o3d.geometry.PointCloud(),o3d.geometry.PointCloud(),[],[]
+
     if method == "STATISTICAL":
         nb_neighbors, std_ratio = _validate_statistical(
             value_1,

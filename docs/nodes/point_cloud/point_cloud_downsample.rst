@@ -65,3 +65,5 @@ Open3D Reference
 * `PointCloud.uniform_down_sample <https://www.open3d.org/docs/latest/python_api/open3d.geometry.PointCloud.html#open3d.geometry.PointCloud.uniform_down_sample>`_
 * `PointCloud.voxel_down_sample <https://www.open3d.org/docs/latest/python_api/open3d.geometry.PointCloud.html#open3d.geometry.PointCloud.voxel_down_sample>`_
 * `PointCloud.voxel_down_sample_and_trace <https://www.open3d.org/docs/latest/python_api/open3d.geometry.PointCloud.html#open3d.geometry.PointCloud.voxel_down_sample_and_trace>`_
+
+Every N must be a positive integer and Voxel Size must be finite and positive. Empty clouds produce empty results. The legacy Index output retains the native eight-column trace matrix (including -1 for unused entries); it is not the complete list of all contributing source points. Output groups remain aligned with input clouds.
