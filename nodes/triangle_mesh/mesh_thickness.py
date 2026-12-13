@@ -19,6 +19,11 @@ def measure_thickness(scene, origins, directions, epsilon):
     unit = directions / lengths[:,None]
     rays = ray_tensor(origins,unit)
     result = scene.list_intersections(rays)
+    return format_thickness(result,origins,unit,epsilon)
+
+
+def format_thickness(result, origins, unit, epsilon):
+    """Select the first distinct pair on the first hit mesh in one batch."""
     splits = result['ray_splits'].numpy().astype(np.int64)
     t = result['t_hit'].numpy()
     geom = result['geometry_ids'].numpy()
@@ -31,24 +36,38 @@ def measure_thickness(scene, origins, directions, epsilon):
     mesh_ids = np.full(n,-1,dtype=np.int64)
     entry_faces = mesh_ids.copy()
     exit_faces = mesh_ids.copy()
-    for i,(start,end) in enumerate(zip(splits[:-1],splits[1:])):
-        order = np.argsort(t[start:end],kind='stable') + start
-        order = order[np.isfinite(t[order]) & (t[order] > epsilon)]
-        if len(order) < 2:
-            continue
-        first = order[0]
-        same = order[(geom[order] == geom[first]) & (t[order] > t[first]+epsilon)]
-        if not len(same):
-            continue
-        second = same[0]
-        valid[i] = True
-        thickness[i] = float(t[second])-float(t[first])
-        entry[i] = origins[i]+float(t[first])*unit[i]
-        exit[i] = origins[i]+float(t[second])*unit[i]
-        mesh_ids[i] = geom[first]
-        entry_faces[i] = faces[first]
-        exit_faces[i] = faces[second]
+    counts = np.diff(splits)
+    ray_ids = np.repeat(np.arange(n,dtype=np.int64),counts)
+    eligible = np.flatnonzero(np.isfinite(t) & (t > epsilon))
+    if len(eligible):
+        order = eligible[np.lexsort((t[eligible],ray_ids[eligible]))]
+        sorted_rays = ray_ids[order]
+        first_mask = np.empty(len(order),dtype=bool)
+        first_mask[0] = True
+        first_mask[1:] = sorted_rays[1:] != sorted_rays[:-1]
+        first = order[first_mask]
+        first_for_ray = np.full(n,-1,dtype=np.int64)
+        first_for_ray[ray_ids[first]] = first
+        first_hit = first_for_ray[sorted_rays]
+        candidates = order[(geom[order]==geom[first_hit]) & (t[order]>t[first_hit]+epsilon)]
+        if len(candidates):
+            candidate_rays = ray_ids[candidates]
+            take = np.empty(len(candidates),dtype=bool)
+            take[0] = True
+            take[1:] = candidate_rays[1:] != candidate_rays[:-1]
+            second = candidates[take]
+            ids = ray_ids[second]
+            first = first_for_ray[ids]
+            a,b = t[first].astype(np.float64),t[second].astype(np.float64)
+            valid[ids] = True
+            thickness[ids] = b-a
+            entry[ids] = origins[ids]+a[:,None]*unit[ids]
+            exit[ids] = origins[ids]+b[:,None]*unit[ids]
+            mesh_ids[ids] = geom[first]
+            entry_faces[ids] = faces[first]
+            exit_faces[ids] = faces[second]
     return valid,thickness,entry,exit,mesh_ids,entry_faces,exit_faces
+
 
 
 class SvO3MeshThicknessNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
