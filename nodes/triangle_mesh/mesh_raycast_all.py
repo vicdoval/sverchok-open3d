@@ -11,6 +11,31 @@ from sverchok_open3d.utils.spatial_validation import finite_float32, ray_tensor
 from bpy.props import EnumProperty
 
 
+def format_intersections(result, origins, directions, output_numpy):
+    """Sort all intersections once, then split views by ray, including empty rays."""
+    splits = result['ray_splits'].numpy().astype(np.int64)
+    counts = np.diff(splits)
+    t = result['t_hit'].numpy()
+    faces = result['primitive_ids'].numpy().astype(np.int64)
+    meshes = result['geometry_ids'].numpy().astype(np.int64)
+    uv = result['primitive_uvs'].numpy()
+    # Open3D groups hits by ray. Lexsort preserves the original order at ties.
+    ray_ids = np.repeat(np.arange(len(counts),dtype=np.int64),counts)
+    order = np.lexsort((t,ray_ids))
+    t = t[order]
+    ids = ray_ids[order]
+    positions = origins[ids] + t[:,None]*directions[ids]
+    arrays = (positions,t,faces[order],meshes[order],uv[order])
+    if output_numpy:
+        return [counts,*[list(np.split(a,splits[1:-1])) if len(counts) else [] for a in arrays]]
+    # Convert whole buffers once; slice the outer Python lists without per-ray NumPy calls.
+    row = [counts.tolist()]
+    for a in arrays:
+        values = a.tolist()
+        row.append([values[start:end] for start,end in zip(splits[:-1],splits[1:])])
+    return row
+
+
 class SvO3MeshRaycastAllNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """All surface hits along each ray, sorted by ray parameter."""
     bl_idname = 'SvO3MeshRaycastAllNode'
@@ -60,18 +85,7 @@ class SvO3MeshRaycastAllNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNo
                     out.append([])
                 continue
             result = scene.list_intersections(rays)
-            splits = result['ray_splits'].numpy().astype(np.int64)
-            t = result['t_hit'].numpy()
-            faces = result['primitive_ids'].numpy().astype(np.int64)
-            meshes = result['geometry_ids'].numpy().astype(np.int64)
-            uv = result['primitive_uvs'].numpy()
-            row = [convert(np.diff(splits)), [], [], [], [], []]
-            for i, (start, end) in enumerate(zip(splits[:-1], splits[1:])):
-                order = np.argsort(t[start:end], kind='stable') + start
-                distances = t[order]
-                positions = origins[i] + distances[:,None] * directions[i]
-                for out, value in zip(row[1:], [positions, distances, faces[order], meshes[order], uv[order]]):
-                    out.append(convert(value))
+            row = format_intersections(result,origins,directions,self.output_numpy)
             for out, value in zip(outputs, row):
                 out.append(value)
         return outputs

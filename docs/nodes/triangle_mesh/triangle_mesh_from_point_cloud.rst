@@ -75,3 +75,5 @@ Open3D Reference
 * `TriangleMesh.create_from_point_cloud_ball_pivoting <https://www.open3d.org/docs/latest/python_api/open3d.geometry.TriangleMesh.html#open3d.geometry.TriangleMesh.create_from_point_cloud_ball_pivoting>`_
 * `TriangleMesh.create_from_point_cloud_poisson <https://www.open3d.org/docs/latest/python_api/open3d.geometry.TriangleMesh.html#open3d.geometry.TriangleMesh.create_from_point_cloud_poisson>`_
 * `Open3D surface reconstruction tutorial <https://www.open3d.org/docs/latest/tutorial/geometry/surface_reconstruction.html>`_
+
+Poisson Density values correspond to the retained vertices, including after Min Density filtering. Empty clouds return empty meshes and density lists. Missing normals are estimated on a private copy for Ball Pivoting and Poisson, preserving the input cloud. Estimated normals are not guaranteed consistently oriented; supply oriented normals for reliable reconstruction. Invalid active parameters are rejected before native reconstruction.

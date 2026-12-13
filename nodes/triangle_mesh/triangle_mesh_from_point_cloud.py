@@ -125,22 +125,54 @@ class SvO3TriangleMeshFromPointCloudNode(bpy.types.Node, SverchCustomTreeNode, S
         omesh, ovals = [], []
         for pcd, alpha, radius, depth, scale, density_filter in zip(*params):
             vals = []
+            points = np.asarray(pcd.points)
+            if not np.isfinite(points).all():
+                raise ValueError('Point coordinates must be finite')
+            if not len(points):
+                omesh.append(o3d.geometry.TriangleMesh())
+                ovals.append([])
+                continue
             if self.method == 'ALPHA':
-                mesh = o3d.geometry.TriangleMesh.create_from_point_cloud_alpha_shape(pcd, alpha)
-            elif self.method == 'BALL_PIVOTING':
-                radi = o3d.utility.DoubleVector(np.array([radius]))
-                if not pcd.has_normals():
-                    pcd.estimate_normals()
-                mesh = o3d.geometry.TriangleMesh.create_from_point_cloud_ball_pivoting(pcd, radi)
+                if not np.isfinite(alpha) or alpha <= 0:
+                    raise ValueError('Alpha must be finite and positive')
+                if len(points)<4:
+                    raise ValueError('Alpha Shape requires at least four points')
+                mesh = o3d.geometry.TriangleMesh.create_from_point_cloud_alpha_shape(pcd,float(alpha))
             else:
+                if len(points)<3:
+                    raise ValueError('Surface reconstruction requires at least three points')
+                # Estimation is mutating. Never alter another branch's input.
                 if not pcd.has_normals():
+                    pcd = o3d.geometry.PointCloud(pcd)
                     pcd.estimate_normals()
-                mesh, vals = o3d.geometry.TriangleMesh.create_from_point_cloud_poisson(pcd, depth=depth, scale=scale, n_threads=self.n_threads)
-                if density_filter > 0:
-                    vals = np.asarray(vals)
-                    mask = vals < density_filter
-                    mesh.remove_vertices_by_mask(mask)
-                    vals = vals[mask]
+                normals = np.asarray(pcd.normals)
+                lengths = np.linalg.norm(normals,axis=1)
+                if not np.isfinite(lengths).all() or np.any(lengths==0):
+                    raise ValueError('Reconstruction requires finite nonzero normals')
+                if self.method == 'BALL_PIVOTING':
+                    if not np.isfinite(radius) or radius <= 0:
+                        raise ValueError('Radius must be finite and positive')
+                    radi = o3d.utility.DoubleVector([float(radius)])
+                    mesh = o3d.geometry.TriangleMesh.create_from_point_cloud_ball_pivoting(pcd,radi)
+                else:
+                    if not np.isfinite(depth) or depth < 2 or depth != int(depth):
+                        raise ValueError('Poisson Depth must be an integer >= 2')
+                    if not np.isfinite(scale) or scale <= 0:
+                        raise ValueError('Poisson Scale must be finite and positive')
+                    if not np.isfinite(density_filter) or density_filter < 0:
+                        raise ValueError('Min Density must be finite and nonnegative')
+                    if self.n_threads != -1 and self.n_threads < 1:
+                        raise ValueError('Processing Threads must be -1 or positive')
+                    mesh, vals = o3d.geometry.TriangleMesh.create_from_point_cloud_poisson(
+                        pcd,depth=int(depth),scale=float(scale),n_threads=self.n_threads)
+                    vals = np.asarray(vals).copy()
+                    if density_filter > 0:
+                        mask = vals < density_filter
+                        mesh.remove_vertices_by_mask(mask)
+                        vals = vals[~mask]
+                    if len(vals)!=len(mesh.vertices):
+                        raise RuntimeError('Density values must match reconstructed vertices')
+                    vals = vals.tolist()
 
             omesh.append(mesh)
             ovals.append(vals)
