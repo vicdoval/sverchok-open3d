@@ -43,3 +43,5 @@ Open3D Reference
 ----------------
 
 * `PointCloud.select_by_index <https://www.open3d.org/docs/latest/python_api/open3d.geometry.PointCloud.html#open3d.geometry.PointCloud.select_by_index>`_
+
+Masks accept boolean or finite numeric values (zero is false). Short masks repeat their last value; long masks are truncated. An empty mask or index list selects nothing. Indices must be finite integers within bounds; negative indices count from the end. Duplicate indices select each element only once.
