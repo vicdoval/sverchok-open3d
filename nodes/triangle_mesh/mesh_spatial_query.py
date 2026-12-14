@@ -53,7 +53,7 @@ def update_geometry_input(node, context):
         if socket.bl_idname != kind:
             socket = socket.replace_socket(kind)
             socket.is_mandatory = True
-        socket.label = 'Scene' if node.geometry_mode == 'SCENE' else 'Mesh'
+        socket.label = 'O3D Scene' if node.geometry_mode == 'SCENE' else 'O3D Triangle Mesh'
     updateNode(node, context)
 
 

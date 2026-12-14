@@ -50,5 +50,5 @@ def update_index_input(node,context):
         if s.bl_idname != kind:
             s = s.replace_socket(kind)
             s.is_mandatory = True
-        s.label = 'Index' if node.geometry_mode == 'INDEX' else 'Point Cloud'
+        s.label = 'O3D Point Cloud Index' if node.geometry_mode == 'INDEX' else 'O3D Point Cloud'
     updateNode(node,context)
