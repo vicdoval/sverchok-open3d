@@ -28,7 +28,7 @@ NODE_ICONS = {
     'SvO3PointCloudSegmentPlaneNode': "MESH_PLANE",
     'SvO3PointCloudDistanceNode': "DRIVER_DISTANCE",
     'SvO3PointCloudSpatialIndexNode': "SORTSIZE",
-    'SvO3PointCloudNeighborsNode': "PROPORTIONAL_EDITING",
+    'SvO3PointCloudNeighborsNode': "PROP_ON",
     'SvO3PointCloudLocalFeaturesNode': "EMPTY_AXIS",
     'SvO3PointCloudDensityNode': "MESH_GRID",
     'SvO3PointCloudFPFHNode': "GROUP_VERTEX",
