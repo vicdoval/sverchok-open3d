@@ -6,10 +6,12 @@ from sverchok.nodes.viz import viewer_draw_mk5 as vd
 from sverchok_open3d.utils import draw_viewer as dv
 
 class Shader:
+    def __init__(self): self.tinted=False
     def bind(self): pass
     def uniform_float(self,*args): pass
     def uniform_int(self,*args): pass
-    def uniform_bool(self,*args): pass
+    def uniform_bool(self,name,value):
+        if name=='tintBackFaces': self.tinted=True
 
 class Batch:
     def draw(self,shader): pass
