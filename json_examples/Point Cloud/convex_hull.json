@@ -1,0 +1,145 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Vector P Field": "Frame",
+    "Point Cloud In": "Frame",
+    "Point Cloud Convex Hull": "Frame.001",
+    "Triangle Mesh Draw Viewer": "Frame.001",
+    "Point Cloud Draw Viewer": "Frame.001"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Synthetic input — change grid dimensions, noise and seed",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector P Field": {
+      "bl_idname": "SvHomogenousVectorField",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "xdim__": 7,
+        "ydim__": 7,
+        "zdim__": 5,
+        "sizex__": 3,
+        "sizey__": 3,
+        "sizez__": 3,
+        "randomize_factor": 0.3,
+        "seed": 42
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud In": {
+      "bl_idname": "SvO3PointCloudInNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "normal_method": "NONE"
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Convex hull — compare the enclosing mesh and original points",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Convex Hull": {
+      "bl_idname": "SvO3PointCloudConvexHullNode",
+      "label": "",
+      "location": [
+        1000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "show_edges": true
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        1260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "activate": false
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Vector P Field",
+      0,
+      "Point Cloud In",
+      0
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "Point Cloud Convex Hull",
+      0
+    ],
+    [
+      "Point Cloud Convex Hull",
+      0,
+      "Triangle Mesh Draw Viewer",
+      0
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "Point Cloud Draw Viewer",
+      0
+    ]
+  ]
+}

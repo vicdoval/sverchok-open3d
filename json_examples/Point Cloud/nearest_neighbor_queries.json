@@ -1,0 +1,251 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Vector P Field": "Frame",
+    "Point Cloud In": "Frame",
+    "Point Cloud Spatial Index": "Frame.001",
+    "Vector P Field.001": "Frame.001",
+    "Point Cloud Nearest Neighbors": "Frame.001",
+    "Stethoscope MK2": "Frame.001",
+    "Stethoscope MK2.001": "Frame.001",
+    "Point Cloud Draw Viewer": "Frame.002",
+    "Viewer Draw+": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Synthetic input — change grid dimensions, noise and seed",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector P Field": {
+      "bl_idname": "SvHomogenousVectorField",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "xdim__": 12,
+        "ydim__": 12,
+        "zdim__": 3,
+        "sizex__": 4,
+        "sizey__": 4,
+        "sizez__": 0.35,
+        "randomize_factor": 0.15,
+        "seed": 42
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud In": {
+      "bl_idname": "SvO3PointCloudInNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "normal_method": "NONE"
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Shared index and independent query locations",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Spatial Index": {
+      "bl_idname": "SvO3PointCloudSpatialIndexNode",
+      "label": "",
+      "location": [
+        1000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector P Field.001": {
+      "bl_idname": "SvHomogenousVectorField",
+      "label": "",
+      "location": [
+        1000,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "xdim__": 3,
+        "ydim__": 3,
+        "zdim__": 1,
+        "sizex__": 2,
+        "sizey__": 2,
+        "sizez__": 0,
+        "randomize_factor": 0
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Nearest Neighbors": {
+      "bl_idname": "SvO3PointCloudNeighborsNode",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "geometry_mode": "INDEX",
+        "mode": "KNN",
+        "k": 5
+      },
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        1520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2.001": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        1520,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Reference cloud and query points",
+      "location": [
+        1965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        2000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Viewer Draw+": {
+      "bl_idname": "SvViewerDrawMk5",
+      "label": "",
+      "location": [
+        2260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "display_verts": true,
+        "display_edges": false,
+        "display_faces": false,
+        "point_size": 8
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Vector P Field",
+      0,
+      "Point Cloud In",
+      0
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "Point Cloud Spatial Index",
+      0
+    ],
+    [
+      "Point Cloud Spatial Index",
+      0,
+      "Point Cloud Nearest Neighbors",
+      0
+    ],
+    [
+      "Vector P Field.001",
+      0,
+      "Point Cloud Nearest Neighbors",
+      1
+    ],
+    [
+      "Point Cloud Nearest Neighbors",
+      0,
+      "Stethoscope MK2",
+      0
+    ],
+    [
+      "Point Cloud Nearest Neighbors",
+      1,
+      "Stethoscope MK2.001",
+      0
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "Point Cloud Draw Viewer",
+      0
+    ],
+    [
+      "Vector P Field.001",
+      0,
+      "Viewer Draw+",
+      0
+    ]
+  ]
+}

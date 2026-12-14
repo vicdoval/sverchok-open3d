@@ -1,0 +1,245 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Vector P Field": "Frame",
+    "Point Cloud In": "Frame",
+    "Vector in": "Frame.001",
+    "Open3d Transform": "Frame.001",
+    "List Join": "Frame.001",
+    "Point Cloud Join": "Frame.001",
+    "Point Cloud DBSCAN": "Frame.002",
+    "Point Cloud Draw Viewer": "Frame.002",
+    "Stethoscope MK2": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Synthetic input — change grid dimensions, noise and seed",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector P Field": {
+      "bl_idname": "SvHomogenousVectorField",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "xdim__": 8,
+        "ydim__": 8,
+        "zdim__": 2,
+        "sizex__": 2,
+        "sizey__": 2,
+        "sizez__": 0.2,
+        "randomize_factor": 0.05,
+        "seed": 42
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud In": {
+      "bl_idname": "SvO3PointCloudInNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "normal_method": "NONE"
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Duplicate a cloud and translate it to create two separated clusters",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector in": {
+      "bl_idname": "GenVectorsNode",
+      "label": "",
+      "location": [
+        1000,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "x_": 4
+      },
+      "custom_socket_props": {}
+    },
+    "Open3d Transform": {
+      "bl_idname": "SvO3Transform",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "List Join": {
+      "bl_idname": "ListJoinNode",
+      "label": "",
+      "location": [
+        1520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Join": {
+      "bl_idname": "SvO3PointCloudJoinNode",
+      "label": "",
+      "location": [
+        1780,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · DBSCAN — inspect labels and preview the separated groups",
+      "location": [
+        1965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud DBSCAN": {
+      "bl_idname": "SvO3PointCloudDBSCANNode",
+      "label": "",
+      "location": [
+        2000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "eps": 0.45,
+        "min_points": 4
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        2260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        2260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Vector P Field",
+      0,
+      "Point Cloud In",
+      0
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "Open3d Transform",
+      0
+    ],
+    [
+      "Vector in",
+      0,
+      "Open3d Transform",
+      1
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "List Join",
+      0
+    ],
+    [
+      "Open3d Transform",
+      0,
+      "List Join",
+      1
+    ],
+    [
+      "List Join",
+      0,
+      "Point Cloud Join",
+      0
+    ],
+    [
+      "Point Cloud Join",
+      0,
+      "Point Cloud DBSCAN",
+      0
+    ],
+    [
+      "Point Cloud DBSCAN",
+      1,
+      "Point Cloud Draw Viewer",
+      0
+    ],
+    [
+      "Point Cloud DBSCAN",
+      0,
+      "Stethoscope MK2",
+      0
+    ]
+  ]
+}

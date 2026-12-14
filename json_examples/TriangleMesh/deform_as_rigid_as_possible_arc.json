@@ -1,0 +1,855 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Number Range.003": "Frame",
+    "Vector in.001": "Frame",
+    "Matrix In.003": "Frame",
+    "Box": "Frame",
+    "Triangulate mesh": "Frame",
+    "List Length": "Frame",
+    "A Number": "Frame",
+    "Number Range.001": "Frame",
+    "Number Range.002": "Frame",
+    "Number Range": "Frame",
+    "Line.001": "Frame",
+    "Line.002": "Frame",
+    "Vector in": "Frame",
+    "Line": "Frame",
+    "Matrix In.002": "Frame",
+    "Matrix In.001": "Frame",
+    "List Item": "Frame.001",
+    "List Item.002": "Frame.001",
+    "List Join.001": "Frame.001",
+    "Matrix Apply (verts)": "Frame.001",
+    "Matrix Apply (verts).001": "Frame.001",
+    "List Join": "Frame.001",
+    "Viewer Draw": "Frame.002",
+    "Triangle Mesh In": "Frame.002",
+    "Triangle Mesh Deform as Rigid": "Frame.002",
+    "Triangle Mesh Out": "Frame.002",
+    "Viewer Draw.001": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Build reference and constraint data",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Number Range.003": {
+      "bl_idname": "SvGenNumberRange",
+      "custom_socket_props": {
+        "1": {
+          "label": "stop"
+        },
+        "2": {
+          "label": "count"
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "params": {
+        "count_": 5,
+        "current_mode": "RANGE_COUNT",
+        "range_mode": "RANGE_COUNT",
+        "start_float": 40,
+        "stop_float": 30
+      },
+      "width": 140
+    },
+    "Vector in.001": {
+      "bl_idname": "GenVectorsNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        250,
+        0
+      ],
+      "params": {
+        "x_": 1,
+        "y_": 2.700000047683716,
+        "z_": 30
+      },
+      "width": 100
+    },
+    "Matrix In.003": {
+      "bl_idname": "SvMatrixInNodeMK4",
+      "custom_socket_props": {
+        "1": {
+          "expanded": true
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        500,
+        0
+      ],
+      "params": {
+        "scale": [
+          0.9000000953674316,
+          2.7300000190734863,
+          20
+        ]
+      },
+      "width": 140
+    },
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "color": [
+        0,
+        0.5,
+        0.5
+      ],
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        750,
+        0
+      ],
+      "params": {
+        "Divz": 20,
+        "origin": "BOTTOM"
+      },
+      "use_custom_color": true,
+      "width": 140
+    },
+    "Triangulate mesh": {
+      "bl_idname": "SvTriangulateNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        0,
+        -340
+      ],
+      "params": {},
+      "width": 140
+    },
+    "List Length": {
+      "bl_idname": "ListLengthNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        250,
+        -340
+      ],
+      "params": {},
+      "width": 140
+    },
+    "A Number": {
+      "bl_idname": "SvNumberNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        500,
+        -340
+      ],
+      "params": {
+        "int_": 6,
+        "selected_mode": "int"
+      },
+      "width": 140
+    },
+    "Number Range.001": {
+      "bl_idname": "SvGenNumberRange",
+      "custom_socket_props": {
+        "1": {
+          "label": "step"
+        },
+        "2": {
+          "label": "count"
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        750,
+        -340
+      ],
+      "params": {
+        "count_": 4,
+        "current_mode": "RANGE_STEP",
+        "number_mode": "int",
+        "range_mode": "RANGE_STEP",
+        "start_int": -4,
+        "stop_int": 0
+      },
+      "width": 140
+    },
+    "Number Range.002": {
+      "bl_idname": "SvGenNumberRange",
+      "custom_socket_props": {
+        "1": {
+          "label": "stop"
+        },
+        "2": {
+          "label": "step"
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        0,
+        -680
+      ],
+      "params": {
+        "current_mode": "RANGE",
+        "number_mode": "int",
+        "stop_int": 4
+      },
+      "width": 140
+    },
+    "Number Range": {
+      "bl_idname": "SvGenNumberRange",
+      "custom_socket_props": {
+        "1": {
+          "label": "stop"
+        },
+        "2": {
+          "label": "step"
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        250,
+        -680
+      ],
+      "params": {
+        "current_mode": "RANGE",
+        "number_mode": "int"
+      },
+      "width": 140
+    },
+    "Line.001": {
+      "bl_idname": "SvLineNodeMK4",
+      "color": [
+        0,
+        0.5,
+        0.5
+      ],
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        500,
+        -680
+      ],
+      "params": {
+        "center": true,
+        "direction": "Y",
+        "num": 4,
+        "size": 24.559999465942383
+      },
+      "use_custom_color": true,
+      "width": 140
+    },
+    "Line.002": {
+      "bl_idname": "SvLineNodeMK4",
+      "color": [
+        0,
+        0.5,
+        0.5
+      ],
+      "custom_socket_props": {
+        "3": {
+          "expanded": true
+        },
+        "4": {
+          "expanded": true
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        750,
+        -680
+      ],
+      "params": {
+        "center": true,
+        "direction": "OD",
+        "num": 4,
+        "size": 36.939998626708984,
+        "v3_dir": [
+          0.44999998807907104,
+          1,
+          0
+        ],
+        "v3_origin": [
+          13.149999618530273,
+          0,
+          0
+        ]
+      },
+      "use_custom_color": true,
+      "width": 140
+    },
+    "Vector in": {
+      "bl_idname": "GenVectorsNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        0,
+        -1020
+      ],
+      "params": {
+        "x_": 3,
+        "y_": 1.5,
+        "z_": 1
+      },
+      "width": 100
+    },
+    "Line": {
+      "bl_idname": "SvLineNodeMK4",
+      "color": [
+        0,
+        0.5,
+        0.5
+      ],
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        250,
+        -1020
+      ],
+      "params": {},
+      "use_custom_color": true,
+      "width": 140
+    },
+    "Matrix In.002": {
+      "bl_idname": "SvMatrixInNodeMK4",
+      "custom_socket_props": {
+        "0": {
+          "expanded": true
+        },
+        "1": {
+          "expanded": true
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        500,
+        -1020
+      ],
+      "params": {
+        "rotation_mode": "EULER",
+        "scale": [
+          3,
+          1.5,
+          1
+        ]
+      },
+      "width": 140
+    },
+    "Matrix In.001": {
+      "bl_idname": "SvMatrixInNodeMK4",
+      "custom_socket_props": {
+        "0": {
+          "expanded": true
+        },
+        "1": {
+          "expanded": true
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        750,
+        -1020
+      ],
+      "params": {
+        "angle_y": 180,
+        "location_": [
+          10.619999885559082,
+          -8.760000228881836,
+          0
+        ],
+        "rotation_mode": "EULER",
+        "scale": [
+          2.919999837875366,
+          1.5099999904632568,
+          1
+        ]
+      },
+      "width": 140
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Prepare deformation constraints",
+      "location": [
+        1065,
+        65
+      ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "List Item": {
+      "bl_idname": "SvListItemNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1100,
+        0
+      ],
+      "params": {},
+      "width": 140
+    },
+    "List Item.002": {
+      "bl_idname": "SvListItemNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1350,
+        0
+      ],
+      "params": {},
+      "width": 140
+    },
+    "List Join.001": {
+      "bl_idname": "ListJoinNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1600,
+        0
+      ],
+      "params": {
+        "JoinLevel": 2
+      },
+      "width": 140
+    },
+    "Matrix Apply (verts)": {
+      "bl_idname": "MatrixApplyNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1850,
+        0
+      ],
+      "params": {},
+      "width": 140
+    },
+    "Matrix Apply (verts).001": {
+      "bl_idname": "MatrixApplyNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1100,
+        -340
+      ],
+      "params": {},
+      "width": 140
+    },
+    "List Join": {
+      "bl_idname": "ListJoinNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1350,
+        -340
+      ],
+      "params": {
+        "JoinLevel": 2,
+        "match_and_join": true
+      },
+      "width": 140
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Deform and compare geometry",
+      "location": [
+        2165,
+        65
+      ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Viewer Draw": {
+      "bl_idname": "SvViewerDrawMk4",
+      "color": [
+        1,
+        0.5889999866485596,
+        0.21400000154972076
+      ],
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2200,
+        0
+      ],
+      "params": {
+        "activate": false
+      },
+      "use_custom_color": true,
+      "width": 140
+    },
+    "Triangle Mesh In": {
+      "bl_idname": "SvO3TriangleMeshInNode",
+      "custom_socket_props": {
+        "3": {
+          "nesting_level": 3
+        },
+        "4": {
+          "nesting_level": 3
+        },
+        "7": {
+          "nesting_level": 3
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2450,
+        0
+      ],
+      "params": {},
+      "width": 145.47763061523438
+    },
+    "Triangle Mesh Deform as Rigid": {
+      "bl_idname": "SvO3TriangleMeshDeformAsRigidNode",
+      "custom_socket_props": {
+        "0": {
+          "is_mandatory": true
+        },
+        "1": {
+          "is_mandatory": true
+        },
+        "2": {
+          "is_mandatory": true
+        },
+        "3": {
+          "nesting_level": 1,
+          "pre_processing": "ONE_ITEM"
+        },
+        "4": {
+          "nesting_level": 1,
+          "pre_processing": "ONE_ITEM"
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2700,
+        0
+      ],
+      "params": {
+        "energy_mode": "SMOOTHED",
+        "max_iterations": 500,
+        "smoothed_alpha": 0.0010000000474974513
+      },
+      "width": 200
+    },
+    "Triangle Mesh Out": {
+      "bl_idname": "SvO3TriangleMeshOutNode",
+      "custom_socket_props": {
+        "0": {
+          "is_mandatory": true
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2950,
+        0
+      ],
+      "params": {},
+      "width": 140
+    },
+    "Viewer Draw.001": {
+      "bl_idname": "SvViewerDrawMk4",
+      "color": [
+        1,
+        0.5889999866485596,
+        0.21400000154972076
+      ],
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2200,
+        -340
+      ],
+      "params": {},
+      "use_custom_color": true,
+      "width": 140
+    }
+  },
+  "update_lists": [
+    [
+      "Line.001",
+      0,
+      "Matrix In.002",
+      0
+    ],
+    [
+      "A Number",
+      0,
+      "Line.001",
+      0
+    ],
+    [
+      "A Number",
+      0,
+      "Line.002",
+      0
+    ],
+    [
+      "Line.002",
+      0,
+      "Matrix In.001",
+      0
+    ],
+    [
+      "Vector in",
+      0,
+      "Matrix In.001",
+      1
+    ],
+    [
+      "Box",
+      0,
+      "Viewer Draw",
+      0
+    ],
+    [
+      "Box",
+      1,
+      "Viewer Draw",
+      1
+    ],
+    [
+      "Box",
+      2,
+      "Viewer Draw",
+      2
+    ],
+    [
+      "Matrix In.003",
+      0,
+      "Box",
+      4
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Triangle Mesh Deform as Rigid",
+      0
+    ],
+    [
+      "List Join.001",
+      0,
+      "Triangle Mesh Deform as Rigid",
+      1
+    ],
+    [
+      "List Join",
+      0,
+      "Triangle Mesh Deform as Rigid",
+      2
+    ],
+    [
+      "Box",
+      0,
+      "Triangulate mesh",
+      0
+    ],
+    [
+      "Box",
+      1,
+      "Triangulate mesh",
+      1
+    ],
+    [
+      "Box",
+      2,
+      "Triangulate mesh",
+      2
+    ],
+    [
+      "List Length",
+      0,
+      "Number Range",
+      1
+    ],
+    [
+      "Triangulate mesh",
+      0,
+      "List Length",
+      0
+    ],
+    [
+      "Number Range",
+      0,
+      "List Item",
+      0
+    ],
+    [
+      "Number Range.001",
+      0,
+      "List Item",
+      1
+    ],
+    [
+      "Matrix Apply (verts).001",
+      0,
+      "List Join",
+      0
+    ],
+    [
+      "Matrix Apply (verts)",
+      0,
+      "List Join",
+      1
+    ],
+    [
+      "Triangulate mesh",
+      0,
+      "List Item.002",
+      0
+    ],
+    [
+      "Number Range.002",
+      0,
+      "List Item.002",
+      1
+    ],
+    [
+      "Triangulate mesh",
+      0,
+      "Triangle Mesh In",
+      1
+    ],
+    [
+      "Triangulate mesh",
+      2,
+      "Triangle Mesh In",
+      4
+    ],
+    [
+      "Triangle Mesh Out",
+      0,
+      "Viewer Draw.001",
+      0
+    ],
+    [
+      "Triangle Mesh Out",
+      2,
+      "Viewer Draw.001",
+      2
+    ],
+    [
+      "Triangle Mesh Deform as Rigid",
+      0,
+      "Triangle Mesh Out",
+      0
+    ],
+    [
+      "List Item.002",
+      0,
+      "Matrix Apply (verts).001",
+      0
+    ],
+    [
+      "Matrix In.002",
+      0,
+      "Matrix Apply (verts).001",
+      1
+    ],
+    [
+      "List Item.002",
+      0,
+      "Matrix Apply (verts)",
+      0
+    ],
+    [
+      "Matrix In.001",
+      0,
+      "Matrix Apply (verts)",
+      1
+    ],
+    [
+      "Number Range.002",
+      0,
+      "List Join.001",
+      0
+    ],
+    [
+      "List Item",
+      0,
+      "List Join.001",
+      1
+    ],
+    [
+      "Vector in.001",
+      0,
+      "Matrix In.003",
+      1
+    ],
+    [
+      "Number Range.003",
+      0,
+      "Vector in.001",
+      2
+    ]
+  ]
+}
