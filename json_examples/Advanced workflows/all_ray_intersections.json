@@ -1,0 +1,291 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Box": "Frame",
+    "Triangulate Mesh": "Frame",
+    "Triangle Mesh In": "Frame",
+    "Mesh Raycasting Scene": "Frame.001",
+    "Vector P Field": "Frame.001",
+    "Vector in": "Frame.001",
+    "Mesh Raycast All Intersections": "Frame.002",
+    "Stethoscope MK2": "Frame.002",
+    "Stethoscope MK2.001": "Frame.002",
+    "Stethoscope MK2.002": "Frame.002",
+    "Triangle Mesh Draw Viewer": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Reference geometry — editable triangulated box",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "Size": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Triangulate Mesh": {
+      "bl_idname": "SvTriangulateNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh In": {
+      "bl_idname": "SvO3TriangleMeshInNode",
+      "label": "",
+      "location": [
+        520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · One reusable scene and an editable array of upward rays",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Mesh Raycasting Scene": {
+      "bl_idname": "SvO3MeshRaycastingSceneNode",
+      "label": "",
+      "location": [
+        1000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector P Field": {
+      "bl_idname": "SvHomogenousVectorField",
+      "label": "",
+      "location": [
+        1000,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "xdim__": 9,
+        "ydim__": 9,
+        "zdim__": 1,
+        "sizex__": 1.5,
+        "sizey__": 1.5,
+        "sizez__": 6
+      },
+      "custom_socket_props": {}
+    },
+    "Vector in": {
+      "bl_idname": "GenVectorsNode",
+      "label": "",
+      "location": [
+        1260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "z_": 1
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · All intersections — inspect counts, sorted distances and face IDs",
+      "location": [
+        1965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Mesh Raycast All Intersections": {
+      "bl_idname": "SvO3MeshRaycastAllNode",
+      "label": "",
+      "location": [
+        2000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "geometry_mode": "SCENE"
+      },
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        2260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2.001": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        2260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2.002": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        2520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        2520,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "show_edges": true,
+        "show_faces": false
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Box",
+      0,
+      "Triangulate Mesh",
+      0
+    ],
+    [
+      "Box",
+      2,
+      "Triangulate Mesh",
+      2
+    ],
+    [
+      "Triangulate Mesh",
+      0,
+      "Triangle Mesh In",
+      1
+    ],
+    [
+      "Triangulate Mesh",
+      2,
+      "Triangle Mesh In",
+      4
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Mesh Raycasting Scene",
+      0
+    ],
+    [
+      "Mesh Raycasting Scene",
+      0,
+      "Mesh Raycast All Intersections",
+      0
+    ],
+    [
+      "Vector P Field",
+      0,
+      "Mesh Raycast All Intersections",
+      1
+    ],
+    [
+      "Vector in",
+      0,
+      "Mesh Raycast All Intersections",
+      2
+    ],
+    [
+      "Mesh Raycast All Intersections",
+      0,
+      "Stethoscope MK2",
+      0
+    ],
+    [
+      "Mesh Raycast All Intersections",
+      2,
+      "Stethoscope MK2.001",
+      0
+    ],
+    [
+      "Mesh Raycast All Intersections",
+      3,
+      "Stethoscope MK2.002",
+      0
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Triangle Mesh Draw Viewer",
+      0
+    ]
+  ]
+}

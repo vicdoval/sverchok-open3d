@@ -1,0 +1,175 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Box": "Frame",
+    "Triangulate Mesh": "Frame",
+    "Triangle Mesh In": "Frame",
+    "Number Range": "Frame.001",
+    "Triangle Mesh Mask": "Frame.001",
+    "Triangle Mesh Draw Viewer": "Frame.001"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Reference geometry — editable triangulated box",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "Size": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Triangulate Mesh": {
+      "bl_idname": "SvTriangulateNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh In": {
+      "bl_idname": "SvO3TriangleMeshInNode",
+      "label": "",
+      "location": [
+        520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Select faces by index — change the range or Invert",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Number Range": {
+      "bl_idname": "SvGenNumberRange",
+      "label": "",
+      "location": [
+        1000,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "number_mode": "int",
+        "range_mode": "RANGE",
+        "start_int": 0,
+        "stop_int": 6,
+        "step_int": 1
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Mask": {
+      "bl_idname": "SvO3TriangleMeshMaskNode",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "method": "TRIANGLES",
+        "filter_method": "INDEX"
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        1520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "show_edges": true
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Box",
+      0,
+      "Triangulate Mesh",
+      0
+    ],
+    [
+      "Box",
+      2,
+      "Triangulate Mesh",
+      2
+    ],
+    [
+      "Triangulate Mesh",
+      0,
+      "Triangle Mesh In",
+      1
+    ],
+    [
+      "Triangulate Mesh",
+      2,
+      "Triangle Mesh In",
+      4
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Triangle Mesh Mask",
+      0
+    ],
+    [
+      "Number Range",
+      0,
+      "Triangle Mesh Mask",
+      1
+    ],
+    [
+      "Triangle Mesh Mask",
+      0,
+      "Triangle Mesh Draw Viewer",
+      0
+    ]
+  ]
+}

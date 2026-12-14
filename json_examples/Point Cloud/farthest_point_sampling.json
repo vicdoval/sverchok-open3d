@@ -1,0 +1,147 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Vector P Field": "Frame",
+    "Point Cloud In": "Frame",
+    "Point Cloud Farthest Sampling": "Frame.001",
+    "Point Cloud Draw Viewer": "Frame.001",
+    "Point Cloud Draw Viewer.001": "Frame.001"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Synthetic input — change grid dimensions, noise and seed",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector P Field": {
+      "bl_idname": "SvHomogenousVectorField",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "xdim__": 12,
+        "ydim__": 12,
+        "zdim__": 3,
+        "sizex__": 4,
+        "sizey__": 4,
+        "sizez__": 0.35,
+        "randomize_factor": 0.15,
+        "seed": 42
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud In": {
+      "bl_idname": "SvO3PointCloudInNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "normal_method": "NONE"
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Farthest sampling — choose a well-distributed count",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Farthest Sampling": {
+      "bl_idname": "SvO3PointCloudFarthestSamplingNode",
+      "label": "",
+      "location": [
+        1000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "count": 60
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "point_size": 6
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer.001": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        1260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "activate": false
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Vector P Field",
+      0,
+      "Point Cloud In",
+      0
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "Point Cloud Farthest Sampling",
+      0
+    ],
+    [
+      "Point Cloud Farthest Sampling",
+      0,
+      "Point Cloud Draw Viewer",
+      0
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "Point Cloud Draw Viewer.001",
+      0
+    ]
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Box": "Frame",
+    "Triangulate Mesh": "Frame",
+    "Triangle Mesh In": "Frame",
+    "Number Range": "Frame.001",
+    "Mesh Slice Planes": "Frame.001",
+    "Stethoscope MK2": "Frame.001",
+    "Stethoscope MK2.001": "Frame.001"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Reference geometry — editable triangulated box",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "Size": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Triangulate Mesh": {
+      "bl_idname": "SvTriangulateNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh In": {
+      "bl_idname": "SvO3TriangleMeshInNode",
+      "label": "",
+      "location": [
+        520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Sections — edit the parallel plane offsets",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Number Range": {
+      "bl_idname": "SvGenNumberRange",
+      "label": "",
+      "location": [
+        1000,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "number_mode": "float",
+        "range_mode": "RANGE_COUNT",
+        "start_float": -0.75,
+        "stop_float": 0.75,
+        "count_": 7
+      },
+      "custom_socket_props": {}
+    },
+    "Mesh Slice Planes": {
+      "bl_idname": "SvO3MeshSliceNode",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        1520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2.001": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        1520,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Box",
+      0,
+      "Triangulate Mesh",
+      0
+    ],
+    [
+      "Box",
+      2,
+      "Triangulate Mesh",
+      2
+    ],
+    [
+      "Triangulate Mesh",
+      0,
+      "Triangle Mesh In",
+      1
+    ],
+    [
+      "Triangulate Mesh",
+      2,
+      "Triangle Mesh In",
+      4
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Mesh Slice Planes",
+      0
+    ],
+    [
+      "Number Range",
+      0,
+      "Mesh Slice Planes",
+      3
+    ],
+    [
+      "Mesh Slice Planes",
+      0,
+      "Stethoscope MK2",
+      0
+    ],
+    [
+      "Mesh Slice Planes",
+      1,
+      "Stethoscope MK2.001",
+      0
+    ]
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Vector P Field": "Frame",
+    "Point Cloud In": "Frame",
+    "Vector in": "Frame.001",
+    "Open3d Transform": "Frame.001",
+    "Point Cloud ICP": "Frame.001",
+    "Point Cloud Draw Viewer": "Frame.002",
+    "Point Cloud Draw Viewer.001": "Frame.002",
+    "Point Cloud Draw Viewer.002": "Frame.002",
+    "Stethoscope MK2": "Frame.002",
+    "Stethoscope MK2.001": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Synthetic input — change grid dimensions, noise and seed",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector P Field": {
+      "bl_idname": "SvHomogenousVectorField",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "xdim__": 8,
+        "ydim__": 8,
+        "zdim__": 3,
+        "sizex__": 4,
+        "sizey__": 4,
+        "sizez__": 0.35,
+        "randomize_factor": 0.3,
+        "seed": 42
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud In": {
+      "bl_idname": "SvO3PointCloudInNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "normal_method": "NONE"
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Generate a known translation and align the source to the target",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector in": {
+      "bl_idname": "GenVectorsNode",
+      "label": "",
+      "location": [
+        1000,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "x_": 0.12,
+        "y_": 0.06,
+        "z_": 0.03
+      },
+      "custom_socket_props": {}
+    },
+    "Open3d Transform": {
+      "bl_idname": "SvO3Transform",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud ICP": {
+      "bl_idname": "SvO3PointCloudICPNode",
+      "label": "",
+      "location": [
+        1520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "method": "POINT",
+        "max_distance": 0.6,
+        "iterations": 40
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Inspect alignment and metrics — compare source, target and aligned cloud",
+      "location": [
+        1965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        2000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer.001": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        2000,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "activate": false
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer.002": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        2260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "activate": false
+      },
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        2260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2.001": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        2520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Vector P Field",
+      0,
+      "Point Cloud In",
+      0
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "Open3d Transform",
+      0
+    ],
+    [
+      "Vector in",
+      0,
+      "Open3d Transform",
+      1
+    ],
+    [
+      "Open3d Transform",
+      0,
+      "Point Cloud ICP",
+      0
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "Point Cloud ICP",
+      1
+    ],
+    [
+      "Point Cloud ICP",
+      1,
+      "Point Cloud Draw Viewer",
+      0
+    ],
+    [
+      "Open3d Transform",
+      0,
+      "Point Cloud Draw Viewer.001",
+      0
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "Point Cloud Draw Viewer.002",
+      0
+    ],
+    [
+      "Point Cloud ICP",
+      2,
+      "Stethoscope MK2",
+      0
+    ],
+    [
+      "Point Cloud ICP",
+      3,
+      "Stethoscope MK2.001",
+      0
+    ]
+  ]
+}

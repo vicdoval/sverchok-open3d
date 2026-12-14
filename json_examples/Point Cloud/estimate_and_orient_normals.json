@@ -1,0 +1,149 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Vector P Field": "Frame",
+    "Point Cloud In": "Frame",
+    "Point Cloud Calc Normals": "Frame.001",
+    "Point Cloud Orient Normals": "Frame.001",
+    "Point Cloud Draw Viewer": "Frame.001"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Synthetic input — change grid dimensions, noise and seed",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector P Field": {
+      "bl_idname": "SvHomogenousVectorField",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "xdim__": 12,
+        "ydim__": 12,
+        "zdim__": 1,
+        "sizex__": 4,
+        "sizey__": 4,
+        "sizez__": 0.1,
+        "randomize_factor": 0.15,
+        "seed": 42
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud In": {
+      "bl_idname": "SvO3PointCloudInNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "normal_method": "NONE"
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Estimate normals, then orient consistently toward +Z",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Calc Normals": {
+      "bl_idname": "SvO3PointCloudCalcNormalsNode",
+      "label": "",
+      "location": [
+        1000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "normal_method": "STANDARD",
+        "normal_quality": 20
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Orient Normals": {
+      "bl_idname": "SvO3PointCloudOrientNormalsNode",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "mode": "DIRECTION"
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        1520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "show_normals": true,
+        "normal_length": 0.15
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Vector P Field",
+      0,
+      "Point Cloud In",
+      0
+    ],
+    [
+      "Point Cloud In",
+      0,
+      "Point Cloud Calc Normals",
+      0
+    ],
+    [
+      "Point Cloud Calc Normals",
+      0,
+      "Point Cloud Orient Normals",
+      0
+    ],
+    [
+      "Point Cloud Orient Normals",
+      0,
+      "Point Cloud Draw Viewer",
+      0
+    ]
+  ]
+}

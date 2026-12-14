@@ -1,49 +1,52 @@
 {
   "export_version": "0.10",
-  "framed_nodes": {},
+  "framed_nodes": {
+    "Vector P Field": "Frame",
+    "Point Cloud In": "Frame",
+    "Triangle Mesh from Point Cloud": "Frame",
+    "Triangle Mesh Smooth": "Frame.001",
+    "Triangle Mesh Subdivide": "Frame.001",
+    "Noise Vector Field": "Frame.001",
+    "Open3d Transform": "Frame.001",
+    "Triangle Mesh Out": "Frame.002",
+    "Viewer Draw": "Frame.002"
+  },
   "groups": {},
   "nodes": {
-    "Noise Vector Field": {
-      "bl_idname": "SvExNoiseVectorFieldNode",
-      "custom_socket_props": {},
-      "height": 100.0,
-      "hide": false,
-      "label": "",
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Generate sample points and reconstruct",
       "location": [
-        2768.82568359375,
-        -321.1573181152344
+        -35,
+        65
       ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
       "params": {},
-      "width": 140.0
+      "custom_socket_props": {}
     },
-    "Open3d Transform": {
-      "bl_idname": "SvO3Transform",
-      "custom_socket_props": {
-        "0": {
-          "is_mandatory": true,
-          "nesting_level": 1
-        },
-        "1": {
-          "is_mandatory": true,
-          "nesting_level": 1
-        },
-        "3": {
-          "nesting_level": 1,
-          "pre_processing": "ONE_ITEM"
-        }
-      },
-      "height": 100.0,
+    "Vector P Field": {
+      "bl_idname": "SvHomogenousVectorField",
+      "custom_socket_props": {},
+      "height": 100,
       "hide": false,
       "label": "",
       "location": [
-        2943.229248046875,
-        -144.7241973876953
+        0,
+        0
       ],
       "params": {
-        "coefficient": 0.30000001192092896,
-        "method": "VECTOR_FIELD"
+        "randomize_factor": 10,
+        "seed": 2,
+        "sizex__": 10,
+        "sizey__": 10,
+        "sizez__": 10,
+        "xdim__": 10,
+        "ydim__": 10,
+        "zdim__": 10
       },
-      "width": 200.0
+      "width": 140
     },
     "Point Cloud In": {
       "bl_idname": "SvO3PointCloudInNode",
@@ -55,91 +58,18 @@
           "nesting_level": 3
         }
       },
-      "height": 100.0,
+      "height": 100,
       "hide": false,
       "label": "",
       "location": [
-        2023.4951171875,
-        -144.7241973876953
+        250,
+        0
       ],
       "params": {
         "normal_method": "TANGENT",
         "normal_quality": 3
       },
-      "width": 200.0
-    },
-    "Triangle Mesh Out": {
-      "bl_idname": "SvO3TriangleMeshOutNode",
-      "custom_socket_props": {
-        "0": {
-          "is_mandatory": true
-        }
-      },
-      "height": 100.0,
-      "hide": false,
-      "label": "",
-      "location": [
-        3170.801513671875,
-        -144.7241973876953
-      ],
-      "params": {},
-      "width": 140.0
-    },
-    "Triangle Mesh Smooth": {
-      "bl_idname": "SvO3TriangleMeshSmoothNode",
-      "custom_socket_props": {
-        "0": {
-          "is_mandatory": true
-        },
-        "1": {
-          "nesting_level": 1,
-          "pre_processing": "ONE_ITEM"
-        },
-        "2": {
-          "nesting_level": 1,
-          "pre_processing": "ONE_ITEM"
-        },
-        "3": {
-          "nesting_level": 1,
-          "pre_processing": "ONE_ITEM"
-        }
-      },
-      "height": 100.0,
-      "hide": false,
-      "label": "",
-      "location": [
-        2460.773681640625,
-        -144.7241973876953
-      ],
-      "params": {
-        "iterations": 2,
-        "method": "laplacian"
-      },
-      "width": 200.0
-    },
-    "Triangle Mesh Subdivide": {
-      "bl_idname": "SvO3TriangleMeshSubdivideNode",
-      "custom_socket_props": {
-        "0": {
-          "default_mode": "NONE",
-          "is_mandatory": true
-        },
-        "1": {
-          "nesting_level": 1,
-          "pre_processing": "ONE_ITEM"
-        }
-      },
-      "height": 100.0,
-      "hide": false,
-      "label": "",
-      "location": [
-        2713.61376953125,
-        -144.7241973876953
-      ],
-      "params": {
-        "iterations": 2
-      },
-      "width": 200.0
+      "width": 200
     },
     "Triangle Mesh from Point Cloud": {
       "bl_idname": "SvO3TriangleMeshFromPointCloudNode",
@@ -168,55 +98,174 @@
           "pre_processing": "ONE_ITEM"
         }
       },
-      "height": 100.0,
+      "height": 100,
       "hide": false,
       "label": "",
       "location": [
-        2282.16015625,
-        -144.7241973876953
+        500,
+        0
       ],
       "params": {
         "density_filter": 2.5,
         "depth": 10
       },
-      "width": 140.0
+      "width": 140
     },
-    "Vector P Field": {
-      "bl_idname": "SvHomogenousVectorField",
-      "custom_socket_props": {},
-      "height": 100.0,
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Refine and deform the surface",
+      "location": [
+        1065,
+        65
+      ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Smooth": {
+      "bl_idname": "SvO3TriangleMeshSmoothNode",
+      "custom_socket_props": {
+        "0": {
+          "is_mandatory": true
+        },
+        "1": {
+          "nesting_level": 1,
+          "pre_processing": "ONE_ITEM"
+        },
+        "2": {
+          "nesting_level": 1,
+          "pre_processing": "ONE_ITEM"
+        },
+        "3": {
+          "nesting_level": 1,
+          "pre_processing": "ONE_ITEM"
+        }
+      },
+      "height": 100,
       "hide": false,
       "label": "",
       "location": [
-        1838.3050537109375,
-        -144.7241973876953
+        1100,
+        0
       ],
       "params": {
-        "randomize_factor": 10.0,
-        "seed": 2,
-        "sizex__": 10.0,
-        "sizey__": 10.0,
-        "sizez__": 10.0,
-        "xdim__": 10,
-        "ydim__": 10,
-        "zdim__": 10
+        "iterations": 2,
+        "method": "laplacian"
       },
-      "width": 140.0
+      "width": 200
+    },
+    "Triangle Mesh Subdivide": {
+      "bl_idname": "SvO3TriangleMeshSubdivideNode",
+      "custom_socket_props": {
+        "0": {
+          "default_mode": "NONE",
+          "is_mandatory": true
+        },
+        "1": {
+          "nesting_level": 1,
+          "pre_processing": "ONE_ITEM"
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1350,
+        0
+      ],
+      "params": {
+        "iterations": 2
+      },
+      "width": 200
+    },
+    "Noise Vector Field": {
+      "bl_idname": "SvExNoiseVectorFieldNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1600,
+        0
+      ],
+      "params": {},
+      "width": 140
+    },
+    "Open3d Transform": {
+      "bl_idname": "SvO3Transform",
+      "custom_socket_props": {
+        "0": {
+          "is_mandatory": true,
+          "nesting_level": 1
+        },
+        "1": {
+          "is_mandatory": true,
+          "nesting_level": 1
+        },
+        "3": {
+          "nesting_level": 1,
+          "pre_processing": "ONE_ITEM"
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1850,
+        0
+      ],
+      "params": {
+        "coefficient": 0.30000001192092896,
+        "method": "VECTOR_FIELD"
+      },
+      "width": 200
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Extract and preview",
+      "location": [
+        2165,
+        65
+      ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Out": {
+      "bl_idname": "SvO3TriangleMeshOutNode",
+      "custom_socket_props": {
+        "0": {
+          "is_mandatory": true
+        }
+      },
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2200,
+        0
+      ],
+      "params": {},
+      "width": 140
     },
     "Viewer Draw": {
       "bl_idname": "SvViewerDrawMk4",
       "color": [
-        1.0,
+        1,
         0.5889999866485596,
         0.21400000154972076
       ],
       "custom_socket_props": {},
-      "height": 100.0,
+      "height": 100,
       "hide": false,
       "label": "",
       "location": [
-        3348.814697265625,
-        -144.7241973876953
+        2450,
+        0
       ],
       "params": {
         "color_per_point": true,
@@ -226,7 +275,7 @@
         "selected_draw_mode": "facet"
       },
       "use_custom_color": true,
-      "width": 140.0
+      "width": 140
     }
   },
   "update_lists": [
