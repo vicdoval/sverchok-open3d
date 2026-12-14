@@ -1,18 +1,17 @@
 {
   "export_version": "0.10",
   "framed_nodes": {
-    "Vector P Field": "Frame",
-    "Point Cloud In": "Frame",
     "Point Cloud Segment Plane": "Frame.001",
     "Point Cloud Draw Viewer": "Frame.001",
     "Point Cloud Draw Viewer.001": "Frame.001",
-    "Stethoscope MK2": "Frame.001"
+    "Stethoscope MK2": "Frame.001",
+    "Open3D Import": "Frame"
   },
   "groups": {},
   "nodes": {
     "Frame": {
       "bl_idname": "NodeFrame",
-      "label": "01 · Synthetic input — change grid dimensions, noise and seed",
+      "label": "01 \u00b7 Pittsburgh Bridge \u2014 bundled real RGB scan (CC0), centered and reduced",
       "location": [
         -35,
         65
@@ -23,46 +22,9 @@
       "params": {},
       "custom_socket_props": {}
     },
-    "Vector P Field": {
-      "bl_idname": "SvHomogenousVectorField",
-      "label": "",
-      "location": [
-        0,
-        0
-      ],
-      "width": 205,
-      "height": 100,
-      "hide": false,
-      "params": {
-        "xdim__": 12,
-        "ydim__": 12,
-        "zdim__": 1,
-        "sizex__": 4,
-        "sizey__": 4,
-        "sizez__": 0.1,
-        "randomize_factor": 0.12,
-        "seed": 42
-      },
-      "custom_socket_props": {}
-    },
-    "Point Cloud In": {
-      "bl_idname": "SvO3PointCloudInNode",
-      "label": "",
-      "location": [
-        260,
-        0
-      ],
-      "width": 205,
-      "height": 100,
-      "hide": false,
-      "params": {
-        "normal_method": "NONE"
-      },
-      "custom_socket_props": {}
-    },
     "Frame.001": {
       "bl_idname": "NodeFrame",
-      "label": "02 · Fit a plane with RANSAC — compare inliers and rejected samples",
+      "label": "02 \u00b7 Fit a plane with RANSAC \u2014 compare inliers and rejected samples",
       "location": [
         965,
         65
@@ -84,8 +46,8 @@
       "height": 100,
       "hide": false,
       "params": {
-        "threshold": 0.05,
-        "iterations": 200
+        "threshold": 0.035,
+        "iterations": 400
       },
       "custom_socket_props": {}
     },
@@ -113,7 +75,14 @@
       "height": 100,
       "hide": false,
       "params": {
-        "activate": false
+        "activate": false,
+        "use_colors": false,
+        "point_color": [
+          1.0,
+          0.3,
+          0.1,
+          1.0
+        ]
       },
       "custom_socket_props": {}
     },
@@ -129,17 +98,26 @@
       "hide": false,
       "params": {},
       "custom_socket_props": {}
+    },
+    "Open3D Import": {
+      "bl_idname": "SvO3ImportNode",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "source": "PITTSBURGH_BRIDGE"
+      },
+      "custom_socket_props": {}
     }
   },
   "update_lists": [
     [
-      "Vector P Field",
-      0,
-      "Point Cloud In",
-      0
-    ],
-    [
-      "Point Cloud In",
+      "Open3D Import",
       0,
       "Point Cloud Segment Plane",
       0
