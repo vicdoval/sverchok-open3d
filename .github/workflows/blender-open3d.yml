@@ -95,9 +95,37 @@ jobs:
           path: benchmark_point_cloud_viewers.json
           if-no-files-found: error
       - name: Save and reopen native viewer graphs
-        if: startsWith(github.head_ref || github.ref_name, 'feature/viewer-save-reopen-tests')
+        if: startsWith(github.head_ref || github.ref_name, 'feature/viewer-save-reopen-tests') || startsWith(github.head_ref || github.ref_name, 'integration/') || startsWith(github.head_ref || github.ref_name, 'feature/candidate-package')
         run: |
           export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
           export OPEN3D_PERSISTENCE_FILE="$RUNNER_TEMP/open3d-persistence.blend"
           .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_viewer_persistence.py -- save
           .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_viewer_persistence.py -- reopen
+      - name: Build candidate addon archive
+        if: matrix.open3d == '0.20.0' && startsWith(github.head_ref || github.ref_name, 'feature/candidate-package')
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix=sverchok_open3d/ HEAD > dist/sverchok_open3d-candidate.zip
+          git rev-parse HEAD > dist/COMMIT.txt
+          (cd dist && sha256sum sverchok_open3d-candidate.zip > SHA256SUMS)
+          unzip -t dist/sverchok_open3d-candidate.zip
+      - name: Test candidate archive in isolated addon directory
+        if: matrix.open3d == '0.20.0' && startsWith(github.head_ref || github.ref_name, 'feature/candidate-package')
+        run: |
+          export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/candidate/scripts"
+          export OPEN3D_ARCHIVE_ADDON="$BLENDER_USER_SCRIPTS/addons/sverchok_open3d"
+          mkdir -p "$BLENDER_USER_SCRIPTS/addons"
+          unzip -q dist/sverchok_open3d-candidate.zip -d "$BLENDER_USER_SCRIPTS/addons"
+          ln -s "$GITHUB_WORKSPACE/.ci/sverchok" "$BLENDER_USER_SCRIPTS/addons/sverchok"
+          .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_candidate_archive.py
+      - name: Upload validated candidate archive
+        if: matrix.open3d == '0.20.0' && startsWith(github.head_ref || github.ref_name, 'feature/candidate-package')
+        uses: actions/upload-artifact@v4
+        with:
+          name: sverchok-open3d-candidate
+          path: |
+            dist/sverchok_open3d-candidate.zip
+            dist/COMMIT.txt
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30

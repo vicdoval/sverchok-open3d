@@ -1,0 +1,64 @@
+name: Experimental Blender compatibility
+on:
+  push:
+    branches: ['ci/blender-version-matrix']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - blender: '5.0.1'
+            series: '5.0'
+            open3d: '0.19.0'
+          - blender: '5.0.1'
+            series: '5.0'
+            open3d: '0.20.0'
+          - blender: '5.2.1'
+            series: '5.2'
+            open3d: '0.20.0'
+          - blender: '5.3.0'
+            series: '5.3'
+            open3d: '0.20.0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: vicdoval/sverchok
+          ref: a5a37993533c635f194a28b90698b04f579ed659
+          path: .ci/sverchok
+      - uses: actions/cache@v4
+        with:
+          path: .ci/blender
+          key: blender-${{ matrix.blender }}-open3d-${{ matrix.open3d }}-compat-v1
+      - name: Install Blender and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libxfixes3 libegl1 libgomp1
+          if [ ! -x .ci/blender/blender ]; then
+            mkdir -p .ci/blender
+            curl -fL --retry 3 "https://download.blender.org/release/Blender${{ matrix.series }}/blender-${{ matrix.blender }}-linux-x64.tar.xz" | tar -xJ -C .ci/blender --strip-components=1
+          fi
+          PY=$(find ".ci/blender/${{ matrix.series }}/python/bin" -maxdepth 1 -type f -executable -name 'python3.*' | head -n 1)
+          test -n "$PY"
+          "$PY" --version
+          "$PY" -m ensurepip
+          "$PY" -m pip install 'numpy<2.3' 'scipy<1.17' geomdl scikit-image 'open3d==${{ matrix.open3d }}'
+      - name: Register addons and test geometry
+        run: |
+          mkdir -p "$RUNNER_TEMP/blender/scripts/addons"
+          ln -s "$GITHUB_WORKSPACE/.ci/sverchok" "$RUNNER_TEMP/blender/scripts/addons/sverchok"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/blender/scripts/addons/sverchok_open3d"
+          export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
+          .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_smoke.py
+      - name: Save and reopen native viewer graphs
+        run: |
+          export BLENDER_USER_SCRIPTS="$RUNNER_TEMP/blender/scripts"
+          export OPEN3D_PERSISTENCE_FILE="$RUNNER_TEMP/open3d-persistence.blend"
+          .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_viewer_persistence.py -- save
+          .ci/blender/blender -b --factory-startup --python-exit-code 1 --python tests/ci_viewer_persistence.py -- reopen
