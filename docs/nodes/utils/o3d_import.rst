@@ -14,6 +14,9 @@ Input
 Parameters
 ----------
 
+**Source**
+    File reads the linked file paths. Pittsburgh Bridge reads the bundled CC0 example scan from the installed add-on directory, without external paths or a network connection.
+
 **Import**
     Selects **Point Cloud** or **Triangle Mesh**.
 

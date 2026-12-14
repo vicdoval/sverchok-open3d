@@ -1,4 +1,5 @@
 
+from pathlib import Path
 import numpy as np
 
 import bpy
@@ -28,8 +29,18 @@ class SvO3ImportNode(bpy.types.Node, SverchCustomTreeNode):
         ('point_cloud', "Point Cloud", "Point Cloud", 1),
     ]
     def update_sockets(self, context):
-        self.outputs["O3D Point Cloud"].hide_safe = self.import_type == 'triangle_mesh'
-        self.outputs["O3D Triangle Mesh"].hide_safe = self.import_type == 'point_cloud'
+        if not self.inputs or not self.outputs:
+            return
+        example = self.source == 'PITTSBURGH_BRIDGE'
+        self.inputs['File Path'].hide_safe = example
+        self.outputs['O3D Point Cloud'].hide_safe = not example and self.import_type == 'triangle_mesh'
+        self.outputs['O3D Triangle Mesh'].hide_safe = example or self.import_type == 'point_cloud'
+        updateNode(self, context)
+
+    source: EnumProperty(name='Source', items=[
+        ('FILE', 'File', 'Read paths from the File Path socket'),
+        ('PITTSBURGH_BRIDGE', 'Pittsburgh Bridge', 'Bundled CC0 colored scan, no external file required')],
+        default='FILE', update=update_sockets)
     import_type: EnumProperty(
         name="Import",
         items=import_types,
@@ -60,8 +71,10 @@ class SvO3ImportNode(bpy.types.Node, SverchCustomTreeNode):
 
     def draw_buttons(self, context, layout):
 
-        layout.prop(self, 'import_type')
-        if self.import_type == 'point_cloud':
+        layout.prop(self, 'source')
+        if self.source == 'FILE':
+            layout.prop(self, 'import_type')
+        if self.source == 'PITTSBURGH_BRIDGE' or self.import_type == 'point_cloud':
             layout.prop(self, 'remove_nan_points')
             layout.prop(self, 'remove_infinite_points')
         else:
@@ -70,20 +83,27 @@ class SvO3ImportNode(bpy.types.Node, SverchCustomTreeNode):
 
     def process(self):
 
-        if not self.inputs['File Path'].is_linked:
+        if self.source == 'FILE' and not self.inputs['File Path'].is_linked:
             return
 
         if not any([s.is_linked for s in self.outputs]):
             return
 
-        files_s = self.inputs['File Path'].sv_get()
+        example = self.source == 'PITTSBURGH_BRIDGE'
+        if example:
+            path = Path(__file__).resolve().parents[2] / 'example_data' / 'pittsburgh_bridge.ply'
+            if not path.is_file():
+                raise FileNotFoundError(f'Bundled example data not found: {path}')
+            files_s = [[str(path)]]
+        else:
+            files_s = self.inputs['File Path'].sv_get()
 
         point_clouds_out, mesh_out = [], []
         for files in files_s:
             for file in files:
-                if self.import_type == 'point_cloud':
+                if example or self.import_type == 'point_cloud':
                     pcd = o3d.io.read_point_cloud(
-                        file,
+                        str(bpy.path.abspath(file)),
                         remove_nan_points=self.remove_nan_points,
                         remove_infinite_points=self.remove_infinite_points,
                         print_progress=self.print_progress)
