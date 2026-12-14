@@ -4,7 +4,7 @@ import bpy
 import numpy as np
 from sverchok.utils.sv_json_import import JSONImporter
 from sverchok.core.update_system import prepare_input_data
-root=Path(__file__).resolve().parents[1]/'json_examples'/'Advanced workflows'
+root=Path(__file__).resolve().parents[1]/'json_examples'/'Sverchok-Open3d'/'Advanced workflows'
 for name in ('mesh_raycasting_and_distance','solid_voxel_surface'):
     tree=bpy.data.node_groups.new('Reference '+name,'SverchCustomTreeType')
     tree.sv_process=False
