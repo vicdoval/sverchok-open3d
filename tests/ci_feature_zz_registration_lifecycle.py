@@ -23,12 +23,12 @@ def categories():
 
 for _ in range(2):
     assert len(categories())==1
-    assert 'Open3d' in extra_examples
+    assert 'Sverchok-Open3d' in extra_examples
     assert 'sverchok_open3d' in sv_icons._icon_providers
     bpy.ops.preferences.addon_disable(module='sverchok_open3d')
     assert 'sverchok_open3d' not in bpy.context.preferences.addons
     assert not categories()
-    assert 'Open3d' not in extra_examples
+    assert 'Sverchok-Open3d' not in extra_examples
     assert 'sverchok_open3d' not in sv_icons._icon_providers
     assert all(bpy.types.Node.bl_rna_get_subclass_py(i) is None for i in node_ids)
     bpy.ops.preferences.addon_enable(module='sverchok_open3d')

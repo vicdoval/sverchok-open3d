@@ -6,7 +6,7 @@ import numpy as np
 from sverchok.utils.sv_json_import import JSONImporter
 from sverchok.core.update_system import prepare_input_data
 
-root=Path(__file__).resolve().parents[1]/'json_examples'
+root=Path(__file__).resolve().parents[1]/'json_examples'/'Sverchok-Open3d'
 legacy={'deform_as_rigid_as_possible_arc','random_surface','smooth_remesh'}
 skip={'SvStethoscopeNodeMK2','SvViewerDrawMk5','SvViewerDrawMk4',
       'SvO3PointCloudDrawViewerNode','SvO3TriangleMeshDrawViewerNode'}

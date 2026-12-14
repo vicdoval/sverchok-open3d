@@ -5,6 +5,7 @@ point, line and face shaders. GPU objects are created only on viewport redraw.
 """
 from types import SimpleNamespace
 import uuid
+from inspect import signature
 import bpy
 import gpu
 import numpy as np
@@ -16,14 +17,21 @@ from sverchok_open3d.utils.point_cloud_viewer import attribute_group, match_valu
 from sverchok_open3d.utils.viewer_conventions import new_object_name, slot_name, detach_objects, viewer_color
 
 
+_INSTANCED_SHADER_API = 'instanced' in signature(get_shader).parameters
+
+
 def geometry():
-    return SimpleNamespace(points=None, lines=None, faces=None, batches={}, custom_shader=None)
+    # Viewer Draw+ gained instanced rendering; Open3D previews already contain
+    # world-space vertices and deliberately use the non-instanced shader path.
+    return SimpleNamespace(points=None, lines=None, faces=None, batches={},
+                           custom_shader=None, instances=None, instance_texture=None)
 
 
 def config(**kwargs):
     values = dict(point_size=3,line_width=1,shade_mode='flat',
                   light=(.2,.6,.4),face_culling='NONE',dashed=False,dash=(0.,0.),
-                  depth_offset=.002,see_through_edges=True,custom_ns=None,xray=False)
+                  depth_offset=.002,see_through_edges=True,tint_back_faces=False,
+                  custom_ns=None,xray=False)
     values.update(kwargs)
     return SimpleNamespace(**values)
 
@@ -53,6 +61,8 @@ def draw_preview(context,args):
             shader.uniform_float('lightDir',(*cfg.light,0.))
             shader.uniform_float('viewInfo',view_info(rd))
             shader.uniform_int('shadeMode',SHADE_MODES[cfg.shade_mode])
+            if _INSTANCED_SHADER_API:
+                shader.uniform_bool('tintBackFaces',cfg.tint_back_faces)
             batch.draw(shader)
         if geom.lines is not None:
             _draw_lines(geom,cfg,vp,viewport,0.)
