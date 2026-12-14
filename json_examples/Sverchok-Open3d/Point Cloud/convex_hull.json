@@ -1,17 +1,16 @@
 {
   "export_version": "0.10",
   "framed_nodes": {
-    "Vector P Field": "Frame",
-    "Point Cloud In": "Frame",
     "Point Cloud Convex Hull": "Frame.001",
     "Triangle Mesh Draw Viewer": "Frame.001",
-    "Point Cloud Draw Viewer": "Frame.001"
+    "Point Cloud Draw Viewer": "Frame.001",
+    "Open3D Import": "Frame"
   },
   "groups": {},
   "nodes": {
     "Frame": {
       "bl_idname": "NodeFrame",
-      "label": "01 · Synthetic input — change grid dimensions, noise and seed",
+      "label": "01 \u00b7 Pittsburgh Bridge \u2014 bundled real RGB scan (CC0), centered and reduced",
       "location": [
         -35,
         65
@@ -22,46 +21,9 @@
       "params": {},
       "custom_socket_props": {}
     },
-    "Vector P Field": {
-      "bl_idname": "SvHomogenousVectorField",
-      "label": "",
-      "location": [
-        0,
-        0
-      ],
-      "width": 205,
-      "height": 100,
-      "hide": false,
-      "params": {
-        "xdim__": 7,
-        "ydim__": 7,
-        "zdim__": 5,
-        "sizex__": 3,
-        "sizey__": 3,
-        "sizez__": 3,
-        "randomize_factor": 0.3,
-        "seed": 42
-      },
-      "custom_socket_props": {}
-    },
-    "Point Cloud In": {
-      "bl_idname": "SvO3PointCloudInNode",
-      "label": "",
-      "location": [
-        260,
-        0
-      ],
-      "width": 205,
-      "height": 100,
-      "hide": false,
-      "params": {
-        "normal_method": "NONE"
-      },
-      "custom_socket_props": {}
-    },
     "Frame.001": {
       "bl_idname": "NodeFrame",
-      "label": "02 · Convex hull — compare the enclosing mesh and original points",
+      "label": "02 \u00b7 Convex hull \u2014 compare the enclosing mesh and original points",
       "location": [
         965,
         65
@@ -96,7 +58,8 @@
       "height": 100,
       "hide": false,
       "params": {
-        "show_edges": true
+        "show_edges": true,
+        "show_faces": false
       },
       "custom_socket_props": {}
     },
@@ -111,20 +74,30 @@
       "height": 100,
       "hide": false,
       "params": {
-        "activate": false
+        "activate": true,
+        "point_size": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Open3D Import": {
+      "bl_idname": "SvO3ImportNode",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "source": "PITTSBURGH_BRIDGE"
       },
       "custom_socket_props": {}
     }
   },
   "update_lists": [
     [
-      "Vector P Field",
-      0,
-      "Point Cloud In",
-      0
-    ],
-    [
-      "Point Cloud In",
+      "Open3D Import",
       0,
       "Point Cloud Convex Hull",
       0
@@ -136,7 +109,7 @@
       0
     ],
     [
-      "Point Cloud In",
+      "Open3D Import",
       0,
       "Point Cloud Draw Viewer",
       0
