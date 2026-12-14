@@ -61,7 +61,7 @@ class SvO3PointCloudDensityNode(bpy.types.Node,SverchCustomTreeNode,SvRecursiveN
     output_numpy: BoolProperty(name='Output NumPy',default=False,update=updateNode)
 
     def sv_init(self,context):
-        self.inputs.new('SvO3PointCloudSocket','Point Cloud').is_mandatory = True
+        self.inputs.new('SvO3PointCloudSocket','O3D Point Cloud').is_mandatory = True
         scalar_socket(self,'K','k')
         for name in ('Density','Radius','Count','Valid'):
             self.outputs.new('SvStringsSocket',name)

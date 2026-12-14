@@ -119,6 +119,9 @@ def write_cloud(obj, cloud, radius, fallback, owner, context, material=None, rad
     data.update_tag()
 
 
+from sverchok_open3d.utils.viewer_conventions import viewer_color, new_object_name, slot_name, detach_objects
+
+
 class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
     """Create persistent native PointCloud objects (not vertex-only meshes)."""
     bl_idname = 'SvO3PointCloudObjectViewerNode'
@@ -129,19 +132,25 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
     object_name: StringProperty(name='Name',default='Open3D Points',update=updateNode)
     activate: BoolProperty(name='Active',default=True,update=updateNode)
     radius: FloatProperty(name='Radius',default=.02,min=0,precision=4,update=updateNode)
-    color: FloatVectorProperty(name='Default Color',subtype='COLOR',size=3,min=0,max=1,default=(.7,.7,.7),update=updateNode)
+    point_color: FloatVectorProperty(name='Default Color',subtype='COLOR',size=3,min=0,max=1,default=(.7,.7,.7),update=updateNode)
     collection: PointerProperty(name='Collection',type=bpy.types.Collection,update=updateNode)
     material: PointerProperty(name='Material',type=bpy.types.Material,update=updateNode)
 
+    @property
+    def sv_default_color(self):
+        return viewer_color()
+
     def sv_init(self,context):
         self.owner = uuid.uuid4().hex
-        self.inputs.new('SvO3PointCloudSocket','Point Cloud')
+        self.object_name = new_object_name()
+        self.inputs.new('SvO3PointCloudSocket','O3D Point Cloud')
         self.inputs.new('SvStringsSocket','Radius')
         self.inputs.new('SvColorSocket','Colors')
         self.outputs.new('SvObjectSocket','Objects')
 
     def sv_copy(self,node):
         self.owner = uuid.uuid4().hex
+        self.object_name = new_object_name()
 
     def owned_objects(self):
         if not self.owner:
@@ -154,8 +163,7 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
         remove_owned_data(data,self.owner)
 
     def sv_free(self):
-        for obj in self.owned_objects():
-            self.remove_object(obj)
+        detach_objects(self.owned_objects(),OWNER,SLOT,self.owner)
 
     def show_viewport(self,is_show):
         for obj in self.owned_objects():
@@ -167,7 +175,7 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
         if not self.inputs['Radius'].is_linked:
             layout.prop(self,'radius')
         if not self.inputs['Colors'].is_linked:
-            layout.prop(self,'color')
+            layout.prop(self,'point_color')
 
     def draw_buttons_ext(self,context,layout):
         layout.prop(self,'collection')
@@ -193,11 +201,13 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
                 obj[OWNER] = self.owner
                 obj[SLOT] = i
             try:
-                write_cloud(obj,cloud,self.radius,self.color,self.owner,context,self.material,
+                write_cloud(obj,cloud,self.radius,self.point_color,self.owner,context,self.material,
                             attribute_group(radii,i),attribute_group(colors,i))
                 if obj.name not in collection.objects:
                     collection.objects.link(obj)
-                obj.name = f'{self.object_name}.{i:03d}'
+                desired = slot_name(self.object_name,i)
+                if obj.name != desired:
+                    obj.name = desired
                 obj.hide_viewport = not self.id_data.sv_show
             except Exception:
                 if created:

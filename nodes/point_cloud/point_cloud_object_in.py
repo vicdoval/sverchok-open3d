@@ -70,7 +70,7 @@ class SvO3PointCloudObjectInNode(bpy.types.Node,SverchCustomTreeNode):
 
     def sv_init(self,context):
         self.inputs.new('SvObjectSocket','Objects').object_kinds = 'POINTCLOUD'
-        self.outputs.new('SvO3PointCloudSocket','Point Cloud')
+        self.outputs.new('SvO3PointCloudSocket','O3D Point Cloud')
         self.outputs.new('SvStringsSocket','Radius')
         self.outputs.new('SvMatrixSocket','Matrix')
 

@@ -44,11 +44,10 @@ def resolve_index(cloud,cache):
 
 def update_index_input(node,context):
     from sverchok.data_structure import updateNode
-    s = node.inputs.get('Point Cloud')
+    s = node.inputs.get('O3D Point Cloud') or node.inputs.get('O3D Point Cloud Index')
     if s is not None:
         kind = 'SvO3PointCloudIndexSocket' if node.geometry_mode == 'INDEX' else 'SvO3PointCloudSocket'
         if s.bl_idname != kind:
-            s = s.replace_socket(kind)
+            s = s.replace_socket(kind, 'O3D Point Cloud Index' if node.geometry_mode == 'INDEX' else 'O3D Point Cloud')
             s.is_mandatory = True
-        s.label = 'Index' if node.geometry_mode == 'INDEX' else 'Point Cloud'
     updateNode(node,context)

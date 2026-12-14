@@ -19,7 +19,7 @@ else:
 class SvO3PointCloudSocket(NodeSocket, SvSocketCommon):
     '''For Opend 3d Point Cloud data'''
     bl_idname = "SvO3PointCloudSocket"
-    bl_label = "Opend3d Point Cloud Socket"
+    bl_label = "O3D Point Cloud"
     nesting_level: bpy.props.IntProperty(default=1)
     color = (0.9583199126725049, 0.8853214990457389, 0.5110029362033784, 1.0)
     def do_flatten(self, data):
@@ -31,7 +31,7 @@ class SvO3PointCloudSocket(NodeSocket, SvSocketCommon):
 class SvO3TriangleMeshSocket(NodeSocket, SvSocketCommon):
     '''For Opend 3d Triangle Mesh data'''
     bl_idname = "SvO3TriangleMeshSocket"
-    bl_label = "Opend3d Triangle Mesh Socket"
+    bl_label = "O3D Triangle Mesh"
     nesting_level: bpy.props.IntProperty(default=1)
     color = (0.7932965189126601, 0.6152367870411551, 0.8604365081694361, 1.0)
     def do_flatten(self, data):
@@ -43,7 +43,7 @@ class SvO3TriangleMeshSocket(NodeSocket, SvSocketCommon):
 class SvO3RaycastingSceneSocket(NodeSocket, SvSocketCommon):
     """Read-only Open3D spatial acceleration structure."""
     bl_idname = "SvO3RaycastingSceneSocket"
-    bl_label = "Open3D Raycasting Scene Socket"
+    bl_label = "O3D Scene"
     nesting_level: bpy.props.IntProperty(default=1)
     color = (0.32, 0.65, 0.78, 1.0)
 
@@ -58,7 +58,7 @@ class SvO3RaycastingSceneSocket(NodeSocket, SvSocketCommon):
 class SvO3VoxelGridSocket(NodeSocket, SvSocketCommon):
     """Sparse Open3D voxel grid."""
     bl_idname = "SvO3VoxelGridSocket"
-    bl_label = "Open3D Voxel Grid Socket"
+    bl_label = "O3D Grid"
     nesting_level: bpy.props.IntProperty(default=1)
     color = (0.36, 0.72, 0.38, 1.0)
 
@@ -73,7 +73,7 @@ class SvO3VoxelGridSocket(NodeSocket, SvSocketCommon):
 class SvO3PointCloudIndexSocket(NodeSocket, SvSocketCommon):
     """Reusable point cloud spatial index snapshot."""
     bl_idname = "SvO3PointCloudIndexSocket"
-    bl_label = "Open3D Point Cloud Index Socket"
+    bl_label = "O3D Point Cloud Index"
     nesting_level: bpy.props.IntProperty(default=1)
     color = (0.85, 0.53, 0.23, 1.0)
 

@@ -19,7 +19,7 @@ class SvO3VoxelGridBooleanNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
     def sv_init(self, context):
         for name in ('Grid A','Grid B'):
             self.inputs.new('SvO3VoxelGridSocket',name).is_mandatory = True
-        self.outputs.new('SvO3VoxelGridSocket','Grid')
+        self.outputs.new('SvO3VoxelGridSocket','O3D Grid')
 
     def draw_buttons(self, context, layout):
         layout.prop(self,'operation',text='')

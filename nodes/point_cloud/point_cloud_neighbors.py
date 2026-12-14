@@ -81,7 +81,7 @@ class SvO3PointCloudNeighborsNode(bpy.types.Node, SverchCustomTreeNode, SvRecurs
         self.inputs['Radius'].hide_safe = self.mode != 'HYBRID'
 
     def sv_init(self,context):
-        self.inputs.new('SvO3PointCloudSocket','Point Cloud').is_mandatory = True
+        self.inputs.new('SvO3PointCloudSocket','O3D Point Cloud').is_mandatory = True
         self.inputs.new('SvVerticesSocket','Queries').is_mandatory = True
         scalar_socket(self,'K','k')
         scalar_socket(self,'Radius','radius')

@@ -25,7 +25,7 @@ class SvO3MeshClipPlaneNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNod
     sv_dependencies = ['open3d']
 
     def sv_init(self, context):
-        self.inputs.new('SvO3TriangleMeshSocket', 'Mesh').is_mandatory = True
+        self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh').is_mandatory = True
         for name, value in [('Point', (0,0,0)), ('Normal', (0,0,1))]:
             socket = self.inputs.new('SvVerticesSocket', name)
             socket.use_prop = True

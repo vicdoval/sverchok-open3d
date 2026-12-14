@@ -56,14 +56,14 @@ class SvO3PointCloudOrientNormalsNode(bpy.types.Node, SverchCustomTreeNode, SvRe
     output_numpy: BoolProperty(name='Output NumPy',default=False,update=updateNode)
 
     def sv_init(self,context):
-        self.inputs.new('SvO3PointCloudSocket','Point Cloud').is_mandatory = True
+        self.inputs.new('SvO3PointCloudSocket','O3D Point Cloud').is_mandatory = True
         ref = self.inputs.new('SvVerticesSocket','Reference')
         ref.use_prop = True
         ref.default_property = (0,0,1)
         ref.nesting_level = 2
         ref.pre_processing = 'ONE_ITEM'
         scalar_socket(self,'K','k')
-        self.outputs.new('SvO3PointCloudSocket','Point Cloud')
+        self.outputs.new('SvO3PointCloudSocket','O3D Point Cloud')
         self.outputs.new('SvVerticesSocket','Normals')
 
     def draw_buttons(self,context,layout):

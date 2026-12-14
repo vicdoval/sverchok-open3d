@@ -17,6 +17,7 @@ try:
     q.geometry_mode = r.geometry_mode = 'SCENE'
     for node in (q, r):
         assert node.inputs[0].bl_idname == 'SvO3RaycastingSceneSocket'
+        assert node.inputs[0].name == 'O3D Scene'
         assert node.inputs[0].is_mandatory
         tree.links.new(builder.outputs[0], node.inputs[0])
     builder.outputs[0].sv_set([scene])

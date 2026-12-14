@@ -16,7 +16,7 @@ class SvO3MeshAnalysisNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode
              'Boundary Edges', 'Non-Manifold Edges', 'Euler Characteristic')
 
     def sv_init(self, context):
-        self.inputs.new('SvO3TriangleMeshSocket', 'Mesh').is_mandatory = True
+        self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh').is_mandatory = True
         for name in self.names:
             self.outputs.new('SvStringsSocket', name)
 

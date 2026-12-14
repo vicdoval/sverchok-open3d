@@ -16,7 +16,7 @@ class SvO3VoxelGridQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNo
     output_numpy: BoolProperty(name='Output NumPy', default=False, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3VoxelGridSocket','Grid').is_mandatory = True
+        self.inputs.new('SvO3VoxelGridSocket','O3D Grid').is_mandatory = True
         self.inputs.new('SvVerticesSocket','Points').is_mandatory = True
         self.outputs.new('SvStringsSocket','Occupied')
 

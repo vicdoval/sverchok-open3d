@@ -378,7 +378,7 @@ class SvO3PointCloudOutlierRemovalNode(
     def sv_init(self, context):
         self.inputs.new(
             "SvO3PointCloudSocket",
-            "Point Cloud",
+            "O3D Point Cloud",
         ).is_mandatory = True
 
         socket = self.inputs.new(
@@ -407,7 +407,7 @@ class SvO3PointCloudOutlierRemovalNode(
 
         self.outputs.new(
             "SvO3PointCloudSocket",
-            "Point Cloud",
+            "O3D Point Cloud",
         )
         self.outputs.new(
             "SvO3PointCloudSocket",
@@ -452,13 +452,13 @@ class SvO3PointCloudOutlierRemovalNode(
         )
 
     def process(self):
-        if not self.inputs["Point Cloud"].is_linked:
+        if not self.inputs["O3D Point Cloud"].is_linked:
             return
 
         if not any(socket.is_linked for socket in self.outputs):
             return
 
-        point_clouds = self.inputs["Point Cloud"].sv_get(
+        point_clouds = self.inputs["O3D Point Cloud"].sv_get(
             deepcopy=False
         )
 
@@ -501,8 +501,8 @@ class SvO3PointCloudOutlierRemovalNode(
             result_tree
         )
 
-        if self.outputs["Point Cloud"].is_linked:
-            self.outputs["Point Cloud"].sv_set(inliers)
+        if self.outputs["O3D Point Cloud"].is_linked:
+            self.outputs["O3D Point Cloud"].sv_set(inliers)
 
         if self.outputs["Outliers"].is_linked:
             self.outputs["Outliers"].sv_set(outliers)

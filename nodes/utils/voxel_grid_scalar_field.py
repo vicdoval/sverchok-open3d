@@ -81,7 +81,7 @@ class SvO3VoxelGridScalarFieldNode(bpy.types.Node, SverchCustomTreeNode, SvRecur
     batch_size: IntProperty(name='Batch Size',default=65536,min=1,update=updateNode)
 
     def sv_init(self,context):
-        self.inputs.new('SvO3VoxelGridSocket','Grid').is_mandatory = True
+        self.inputs.new('SvO3VoxelGridSocket','O3D Grid').is_mandatory = True
         self.outputs.new('SvScalarFieldSocket','Field')
 
     def draw_buttons(self,context,layout):
