@@ -21,7 +21,7 @@ class SvO3PointCloudDBSCANNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
     min_points: IntProperty(name='Min Points', default=5, min=1, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3PointCloudSocket', 'Point Cloud').is_mandatory = True
+        self.inputs.new('SvO3PointCloudSocket', 'O3D Point Cloud').is_mandatory = True
         scalar_socket(self, 'Radius', 'eps')
         scalar_socket(self, 'Min Points', 'min_points')
         self.outputs.new('SvStringsSocket', 'Labels')

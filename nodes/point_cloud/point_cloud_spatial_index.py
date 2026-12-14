@@ -12,8 +12,8 @@ class SvO3PointCloudSpatialIndexNode(bpy.types.Node,SverchCustomTreeNode,SvRecur
     sv_dependencies = ['open3d']
 
     def sv_init(self,context):
-        self.inputs.new('SvO3PointCloudSocket','Point Cloud').is_mandatory = True
-        self.outputs.new('SvO3PointCloudIndexSocket','Index')
+        self.inputs.new('SvO3PointCloudSocket','O3D Point Cloud').is_mandatory = True
+        self.outputs.new('SvO3PointCloudIndexSocket','O3D Point Cloud Index')
 
     def process_data(self,params):
         cache = {}

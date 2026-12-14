@@ -20,6 +20,7 @@ try:
     for node in (near,pca):
         node.geometry_mode = 'INDEX'
         assert node.inputs[0].bl_idname == 'SvO3PointCloudIndexSocket'
+        assert node.inputs[0].name == 'O3D Point Cloud Index'
         tree.links.new(builder.outputs[0],node.inputs[0])
         prepare_input_data([builder.outputs[0]],[node.inputs[0]])
         assert node.inputs[0].sv_get(deepcopy=False)[0] is idx

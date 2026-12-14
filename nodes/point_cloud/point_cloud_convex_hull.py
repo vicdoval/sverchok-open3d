@@ -23,7 +23,7 @@ class SvO3PointCloudConvexHullNode(bpy.types.Node, SverchCustomTreeNode, SvRecur
     joggle: BoolProperty(name='Joggle Input', default=False, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3PointCloudSocket', 'Point Cloud').is_mandatory = True
+        self.inputs.new('SvO3PointCloudSocket', 'O3D Point Cloud').is_mandatory = True
         self.outputs.new('SvO3TriangleMeshSocket', 'Hull')
         self.outputs.new('SvStringsSocket', 'Point Indices')
 

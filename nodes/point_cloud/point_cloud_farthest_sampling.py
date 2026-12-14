@@ -24,10 +24,10 @@ class SvO3PointCloudFarthestSamplingNode(bpy.types.Node, SverchCustomTreeNode, S
     start_index: IntProperty(name='Start Index', default=0, min=0, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3PointCloudSocket', 'Point Cloud').is_mandatory = True
+        self.inputs.new('SvO3PointCloudSocket', 'O3D Point Cloud').is_mandatory = True
         scalar(self, 'Count', 'count')
         scalar(self, 'Start Index', 'start_index')
-        self.outputs.new('SvO3PointCloudSocket', 'Point Cloud')
+        self.outputs.new('SvO3PointCloudSocket', 'O3D Point Cloud')
 
     def draw_buttons_ext(self, context, layout):
         layout.prop(self, 'list_match')

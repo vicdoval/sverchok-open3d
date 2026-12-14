@@ -21,7 +21,7 @@ class SvO3PointCloudSegmentPlaneNode(bpy.types.Node, SverchCustomTreeNode, SvRec
     iterations: IntProperty(name='Iterations', default=1000, min=1, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3PointCloudSocket', 'Point Cloud').is_mandatory = True
+        self.inputs.new('SvO3PointCloudSocket', 'O3D Point Cloud').is_mandatory = True
         scalar_socket(self, 'Threshold', 'threshold')
         scalar_socket(self, 'Iterations', 'iterations')
         self.outputs.new('SvStringsSocket', 'Plane')

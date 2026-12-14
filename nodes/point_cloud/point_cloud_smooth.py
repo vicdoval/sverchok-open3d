@@ -177,7 +177,7 @@ class SvO3PointCloudSmoothNode(SverchCustomTreeNode, bpy.types.Node):
     def sv_init(self, context):
         self.width = 190
 
-        self.inputs.new("SvO3PointCloudSocket", "Point Cloud").is_mandatory = True
+        self.inputs.new("SvO3PointCloudSocket", "O3D Point Cloud").is_mandatory = True
 
         socket = self.inputs.new("SvStringsSocket", "Radius")
         socket.prop_name = "radius"
@@ -203,7 +203,7 @@ class SvO3PointCloudSmoothNode(SverchCustomTreeNode, bpy.types.Node):
         socket = self.inputs.new("SvStringsSocket", "Sigma Range")
         socket.prop_name = "sigma_range"
 
-        self.outputs.new("SvO3PointCloudSocket", "Point Cloud")
+        self.outputs.new("SvO3PointCloudSocket", "O3D Point Cloud")
         update_sockets(self, context)
 
     def draw_buttons(self, context, layout):
@@ -295,12 +295,12 @@ class SvO3PointCloudSmoothNode(SverchCustomTreeNode, bpy.types.Node):
         return parameters, evaluate
 
     def process(self):
-        if not self.inputs["Point Cloud"].is_linked:
+        if not self.inputs["O3D Point Cloud"].is_linked:
             return
-        if not self.outputs["Point Cloud"].is_linked:
+        if not self.outputs["O3D Point Cloud"].is_linked:
             return
 
-        point_clouds = self.inputs["Point Cloud"].sv_get(deepcopy=False)
+        point_clouds = self.inputs["O3D Point Cloud"].sv_get(deepcopy=False)
         if isinstance(point_clouds, o3d.geometry.PointCloud):
             point_clouds = [point_clouds]
 
@@ -311,7 +311,7 @@ class SvO3PointCloudSmoothNode(SverchCustomTreeNode, bpy.types.Node):
             evaluate,
             list_match_func[self.list_match],
         )
-        self.outputs["Point Cloud"].sv_set(result)
+        self.outputs["O3D Point Cloud"].sv_set(result)
 
 
 def register():

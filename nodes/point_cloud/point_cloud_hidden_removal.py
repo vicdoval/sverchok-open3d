@@ -23,7 +23,7 @@ class SvO3PointCloudHiddenRemovalNode(bpy.types.Node, SverchCustomTreeNode, SvRe
     radius: FloatProperty(name='Radius', default=100.0, min=1e-8, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3PointCloudSocket', 'Point Cloud').is_mandatory = True
+        self.inputs.new('SvO3PointCloudSocket', 'O3D Point Cloud').is_mandatory = True
         camera = self.inputs.new('SvVerticesSocket', 'Camera')
         camera.is_mandatory = True
         camera.nesting_level = 2
