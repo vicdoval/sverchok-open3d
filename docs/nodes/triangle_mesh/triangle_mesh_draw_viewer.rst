@@ -8,3 +8,5 @@ Vertex, Edge and Face Color sockets support per-mesh or per-element colors; link
 Max Triangles, Max Vertices and Max Edges limit preview geometry independently (zero means unlimited). The triangle budget samples and compacts triangles, not geometric simplification. Thick edges and round points expand into quads, increasing memory relative to the old line/point primitives. GPU appearance and platform-specific rendering still require interactive validation.
 
 Bake creates independent Blender mesh objects from the complete source geometry, including source attributes, not the sampled display or its temporary color overrides. Smooth mode enables smooth shading on the baked mesh. Deleting the viewer does not remove baked objects.
+
+The toolbar contains three separate icon groups: Active, the four shading modes, and X-Ray. Vertex, edge and face visibility is controlled on the corresponding color socket rows, without duplicated buttons.

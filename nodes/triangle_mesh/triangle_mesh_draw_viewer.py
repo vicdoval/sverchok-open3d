@@ -296,14 +296,13 @@ class SvO3TriangleMeshDrawViewerNode(bpy.types.Node,SverchCustomTreeNode):
             layout.prop(self,prop,text='')
 
     def draw_buttons(self,context,layout):
-        row=layout.row(align=True)
-        row.prop(self,'activate',text='',icon='HIDE_OFF' if self.activate else 'HIDE_ON')
-        row.prop(self,'shade_mode',expand=True,icon_only=True)
-        row=layout.row(align=True)
-        row.prop(self,'show_verts',text='',icon='VERTEXSEL',toggle=True)
-        row.prop(self,'show_edges',text='',icon='EDGESEL',toggle=True)
-        row.prop(self,'show_faces',text='',icon='FACESEL',toggle=True)
-        row.prop(self,'xray',text='',icon='XRAY',toggle=True)
+        row=layout.row(align=False)
+        active=row.row(align=True)
+        active.prop(self,'activate',text='',icon='HIDE_OFF' if self.activate else 'HIDE_ON',toggle=True)
+        shading=row.row(align=True)
+        shading.prop(self,'shade_mode',expand=True,icon_only=True)
+        xray=row.row(align=True)
+        xray.prop(self,'xray',text='',icon='XRAY',toggle=True)
         if self.show_verts or self.show_edges:
             row=layout.row(align=True)
             if self.show_verts:

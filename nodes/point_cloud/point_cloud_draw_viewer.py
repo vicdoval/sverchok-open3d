@@ -145,7 +145,6 @@ class SvO3PointCloudDrawViewerNode(bpy.types.Node,SverchCustomTreeNode):
     random_seed: IntProperty(name='Seed',default=1,min=0,update=updateNode)
     max_points: IntProperty(name='Max Points',description='0 draws all points',
         default=1000000,min=0,update=updateNode)
-    xray: BoolProperty(name='X-Ray',default=False,update=updateNode)
     show_points: BoolProperty(name='Points',default=True,update=updateNode)
     show_normals: BoolProperty(name='Normals',default=False,update=updateNode)
     normal_length: FloatProperty(name='Normal Length',default=.1,min=0,update=updateNode)
@@ -166,7 +165,6 @@ class SvO3PointCloudDrawViewerNode(bpy.types.Node,SverchCustomTreeNode):
         self.sv_new_input('SvColorSocket','Colors',custom_draw='draw_color_socket',prop_name='point_color')
 
     def draw_color_socket(self,socket,context,layout):
-        layout.prop(self,'show_points',text='',icon='VERTEXSEL')
         layout.prop(self,'color_per_point',text='',icon='COLOR')
         layout.prop(self,'random_point_colors',text='',icon='MOD_NOISE')
         if self.random_point_colors:
@@ -179,11 +177,12 @@ class SvO3PointCloudDrawViewerNode(bpy.types.Node,SverchCustomTreeNode):
             layout.prop(self,'point_color',text='')
 
     def draw_buttons(self,context,layout):
-        row=layout.row(align=True)
-        row.prop(self,'activate',text='',icon='HIDE_OFF' if self.activate else 'HIDE_ON')
-        row.prop(self,'show_points',text='',icon='VERTEXSEL',toggle=True)
-        row.prop(self,'show_normals',text='',icon='NORMALS_VERTEX',toggle=True)
-        row.prop(self,'xray',text='',icon='XRAY',toggle=True)
+        row=layout.row(align=False)
+        active=row.row(align=True)
+        active.prop(self,'activate',text='',icon='HIDE_OFF' if self.activate else 'HIDE_ON',toggle=True)
+        components=row.row(align=True)
+        components.prop(self,'show_points',text='',icon='VERTEXSEL',toggle=True)
+        components.prop(self,'show_normals',text='',icon='NORMALS_VERTEX',toggle=True)
         if self.show_points:
             layout.prop(self,'point_size',text='Points px')
         if self.show_normals:
@@ -201,7 +200,7 @@ class SvO3PointCloudDrawViewerNode(bpy.types.Node,SverchCustomTreeNode):
 
     def create_config(self):
         return config(draw_points=self.show_points,draw_normals=self.show_normals,
-            point_size=self.point_size,line_width=self.normal_width,xray=self.xray,
+            point_size=self.point_size,line_width=self.normal_width,
             point_color=tuple(self.point_color),use_colors=self.use_colors,
             random=self.random_point_colors,seed=self.random_seed,color_per_point=self.color_per_point,
             max_points=self.max_points,max_normals=self.max_normals,
