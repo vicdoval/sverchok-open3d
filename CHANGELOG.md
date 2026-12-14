@@ -16,8 +16,10 @@
 - Simplification, subdivision and cloud filters validate parameters and handle empty inputs.
 - Packed edge extraction, compact separate loose extraction, batched ray-hit formatting, cached slice offsets, point preview and KNN formatting optimizations.
 
+- Addon activation/deactivation and persistent native viewers validated across fresh Blender processes.
+
 ## Compatibility
 
-Headless Blender 4.5.10 tests with Open3D 0.19 and 0.20. Native point cloud smoothing requires 0.20. GPU rendering and additional Blender/platform combinations are not yet certified. No release number has been assigned.
+Headless tests passed on Blender 4.5.10 and 5.0.1 with Open3D 0.19 and 0.20, and Blender 5.2.1 and 5.3.0 with Open3D 0.20. Native point cloud smoothing requires 0.20. GPU rendering and untested platforms remain unverified. No release number has been assigned.
 
 See [release validation](docs/release_validation.md) for the remaining checks.

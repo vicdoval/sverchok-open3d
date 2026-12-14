@@ -4,7 +4,7 @@ SVERCHOK OPEN3D
 This is an addon for [Blender][1], that extends [Sverchok][2]
 addon. Bringing functionalities from the [Open 3d][7] library.
 
-**Development preview:** the expanded addon is tested headlessly on Blender 4.5.10 LTS / Linux with Open3D 0.19.0 and 0.20.0. Point Cloud Smooth requires 0.20. GPU viewport behaviour and other Blender/platform combinations still require manual validation. Save work before experimenting with large native geometry operations.
+**Development preview:** the expanded addon has passed headless tests on Linux with Blender 4.5.10 LTS and 5.0.1 (Open3D 0.19.0 and 0.20.0), plus Blender 5.2.1 LTS and 5.3.0 (Open3D 0.20.0). See the [tested combinations](docs/blender_compatibility.md). Point Cloud Smooth requires 0.20. GPU viewport behaviour, other platforms and untested combinations still require validation. Save work before experimenting with large native geometry operations.
 
 [Node documentation](docs/main.rst) · [Examples](docs/open3d_examples.md) · [Release validation checklist](docs/release_validation.md)
 

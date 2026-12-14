@@ -10,6 +10,16 @@ This checklist is for the expanded Sverchok-Open3D development branch. It does n
 - [ ] Existing and new JSON examples import and evaluate without unexpected missing nodes.
 - [ ] Check addon disable/enable and Blender restart without duplicate registration or menu entries.
 
+## Recorded validation
+
+- [x] [Blender 5.x compatibility matrix](https://github.com/vicdoval/sverchok-open3d/actions/runs/49166317476): four combinations passed, in addition to two Blender 4.5.10 jobs.
+- [x] [Addon registration lifecycle](https://github.com/vicdoval/sverchok-open3d/actions/runs/49151854953): two reactivation cycles.
+- [x] [Native viewer persistence](https://github.com/vicdoval/sverchok-open3d/actions/runs/49151955808): save, reopen, update and deletion.
+- [x] [Consolidated benchmarks](https://github.com/vicdoval/sverchok-open3d/actions/runs/49149653474): all four scripts passed on the benchmark branch; not a measurement of every subsequent commit.
+- [x] [First candidate ZIP](https://github.com/vicdoval/sverchok-open3d/actions/runs/49166371397): extracted archive passed smoke tests on Open3D 0.20.
+
+These record completed tests on their specific commits. The final candidate still requires its own CI and interactive review.
+
 ## Interactive Blender checklist
 
 Use a fresh Blender profile or a separate portable installation and a saved test file. Install a compatible Sverchok build, then the candidate ZIP. Record Blender, OS, Open3D, GPU/backend and commit. Avoid testing over production files.
