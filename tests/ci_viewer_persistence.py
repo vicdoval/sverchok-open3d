@@ -105,7 +105,9 @@ def reopen():
     tree.nodes.remove(mv)
     assert not any(o.get('sv_o3d_pointcloud_owner')==owner_ids[0] or
                    o.get('sv_o3d_triangle_mesh_owner')==owner_ids[1] for o in bpy.data.objects)
-    print('Viewer persistence: fresh-process reload, update and deletion passed')
+    assert points.name in bpy.data.objects and triangles.name in bpy.data.objects
+    assert points.data.materials[0].name == triangles.data.materials[0].name == 'Persistence Material'
+    print('Viewer persistence: fresh-process reload, update and detach passed')
 
 
 mode = sys.argv[sys.argv.index('--')+1]

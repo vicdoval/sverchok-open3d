@@ -133,6 +133,9 @@ def write_mesh(obj,source,owner,smooth=False,material=None):
             bpy.data.meshes.remove(old)
 
 
+from sverchok_open3d.utils.viewer_conventions import viewer_color, new_object_name, slot_name, detach_objects
+
+
 class SvO3TriangleMeshObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
     """Create and update native Blender mesh objects directly from Open3D."""
     bl_idname = 'SvO3TriangleMeshObjectViewerNode'
@@ -146,13 +149,19 @@ class SvO3TriangleMeshObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
     collection: PointerProperty(name='Collection',type=bpy.types.Collection,update=updateNode)
     material: PointerProperty(name='Material',type=bpy.types.Material,update=updateNode)
 
+    @property
+    def sv_default_color(self):
+        return viewer_color()
+
     def sv_init(self,context):
         self.owner = uuid.uuid4().hex
+        self.object_name = new_object_name()
         self.inputs.new('SvO3TriangleMeshSocket','Mesh')
         self.outputs.new('SvObjectSocket','Objects')
 
     def sv_copy(self,node):
         self.owner = uuid.uuid4().hex
+        self.object_name = new_object_name()
 
     def owned_objects(self):
         return [o for o in bpy.data.objects if self.owner and o.type=='MESH' and o.get(OWNER)==self.owner]
@@ -164,8 +173,7 @@ class SvO3TriangleMeshObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
             bpy.data.meshes.remove(data)
 
     def sv_free(self):
-        for obj in self.owned_objects():
-            self.remove_object(obj)
+        detach_objects(self.owned_objects(),OWNER,SLOT,self.owner)
 
     def show_viewport(self,is_show):
         for obj in self.owned_objects():
@@ -203,7 +211,9 @@ class SvO3TriangleMeshObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
                 write_mesh(obj,source,self.owner,self.smooth,self.material)
                 if obj.name not in collection.objects:
                     collection.objects.link(obj)
-                obj.name = f'{self.object_name}.{i:03d}'
+                desired = slot_name(self.object_name,i)
+                if obj.name != desired:
+                    obj.name = desired
                 obj.hide_viewport = not self.id_data.sv_show
             except Exception:
                 if created:
