@@ -143,7 +143,7 @@ class SvO3PointCloudObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
     def sv_init(self,context):
         self.owner = uuid.uuid4().hex
         self.object_name = new_object_name()
-        self.inputs.new('SvO3PointCloudSocket','Point Cloud')
+        self.inputs.new('SvO3PointCloudSocket','O3D Point Cloud')
         self.inputs.new('SvStringsSocket','Radius')
         self.inputs.new('SvColorSocket','Colors')
         self.outputs.new('SvObjectSocket','Objects')

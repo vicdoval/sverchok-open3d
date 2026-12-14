@@ -156,7 +156,7 @@ class SvO3TriangleMeshObjectViewerNode(bpy.types.Node,SverchCustomTreeNode):
     def sv_init(self,context):
         self.owner = uuid.uuid4().hex
         self.object_name = new_object_name()
-        self.inputs.new('SvO3TriangleMeshSocket','Mesh')
+        self.inputs.new('SvO3TriangleMeshSocket','O3D Triangle Mesh')
         self.outputs.new('SvObjectSocket','Objects')
 
     def sv_copy(self,node):
