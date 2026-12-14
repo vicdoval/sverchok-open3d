@@ -34,6 +34,7 @@ from sverchok_open3d import settings
 from sverchok_open3d import sockets
 from sverchok_open3d import examples
 from sverchok_open3d.nodes_index import nodes_index
+from sverchok_open3d.utils.node_icons import configure_icon
 from sverchok_open3d.utils import show_welcome
 
 DOCS_LINK = 'https://github.com/vicdoval/sverchok-open3d/tree/master/utils'
@@ -86,11 +87,12 @@ def make_node_list():
     def collect_module_names(elem):
         if elem is not None:
             if isinstance(elem[0], str):
-                arr_items.append(elem[0])
+                arr_items.append(elem)
         return elem
     convert_config(nodes_index(), collect_module_names)
-    for module_name in arr_items:
+    for module_name,class_id in arr_items:
         module = importlib.import_module(f".{module_name}", base_name)
+        configure_icon(getattr(module,class_id))
         modules.append(module)
     return modules
 
