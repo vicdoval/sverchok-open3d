@@ -24,9 +24,9 @@ try:
     np.testing.assert_allclose(centers[0],np.array([grid.get_voxel_center_coordinate(i.astype(np.int32)) for i in ids[0]]))
     assert all(query.process_data([[grid],[centers[0]]])[0])
     np.testing.assert_array_equal(np.asarray(box.vertices),v)
-    builder.mode = 'POINTS'
     assert builder.inputs[0].bl_idname == 'SvStringsSocket'
-    assert builder.inputs[0].label == 'O3D Geometry'
+    assert builder.inputs[0].name == 'O3D Geometry'
+    assert builder.outputs[0].name == 'O3D Grid'
     cloud = o3d.geometry.PointCloud(o3d.utility.Vector3dVector([[0,0,0],[.01,0,0],[1,0,0]]))
     cloud.colors = o3d.utility.Vector3dVector([[1,0,0],[0,1,0],[0,0,1]])
     grid = builder.process_data([[cloud],[.2]])[0]

@@ -77,7 +77,7 @@ class SvO3PointCloudLocalFeaturesNode(bpy.types.Node, SverchCustomTreeNode, SvRe
     output_numpy: BoolProperty(name='Output NumPy',default=False,update=updateNode)
 
     def sv_init(self,context):
-        self.inputs.new('SvO3PointCloudSocket','Point Cloud').is_mandatory = True
+        self.inputs.new('SvO3PointCloudSocket','O3D Point Cloud').is_mandatory = True
         scalar_socket(self,'K','k')
         for kind,name in [
             ('SvStringsSocket','Normal Valid'),('SvVerticesSocket','Eigenvalues'),

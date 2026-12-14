@@ -47,13 +47,12 @@ def resolve_scene(geometry, scenes):
 
 
 def update_geometry_input(node, context):
-    socket = node.inputs.get('Mesh')
+    socket = node.inputs.get('O3D Triangle Mesh') or node.inputs.get('O3D Scene')
     if socket is not None:
         kind = 'SvO3RaycastingSceneSocket' if node.geometry_mode == 'SCENE' else 'SvO3TriangleMeshSocket'
         if socket.bl_idname != kind:
-            socket = socket.replace_socket(kind)
+            socket = socket.replace_socket(kind, 'O3D Scene' if node.geometry_mode == 'SCENE' else 'O3D Triangle Mesh')
             socket.is_mandatory = True
-        socket.label = 'O3D Scene' if node.geometry_mode == 'SCENE' else 'O3D Triangle Mesh'
     updateNode(node, context)
 
 
@@ -88,7 +87,7 @@ class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
     output_numpy: BoolProperty(name='Output NumPy', default=False, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3TriangleMeshSocket', 'Mesh').is_mandatory = True
+        self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh').is_mandatory = True
         self.inputs.new('SvVerticesSocket', 'Points').is_mandatory = True
         self.outputs.new('SvStringsSocket', 'Values')
         self.outputs.new('SvVerticesSocket', 'Closest Points')

@@ -85,7 +85,7 @@ class SvO3MeshThicknessNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNod
     output_numpy: BoolProperty(name='Output NumPy',default=False,update=updateNode)
 
     def sv_init(self,context):
-        self.inputs.new('SvO3TriangleMeshSocket','Mesh').is_mandatory = True
+        self.inputs.new('SvO3TriangleMeshSocket','O3D Triangle Mesh').is_mandatory = True
         self.inputs.new('SvVerticesSocket','Origins').is_mandatory = True
         self.inputs.new('SvVerticesSocket','Directions').is_mandatory = True
         for kind,name in [('SvStringsSocket','Valid'),('SvStringsSocket','Thickness'),

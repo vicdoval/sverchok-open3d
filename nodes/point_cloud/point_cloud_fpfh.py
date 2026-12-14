@@ -57,7 +57,7 @@ class SvO3PointCloudFPFHNode(bpy.types.Node,SverchCustomTreeNode,SvRecursiveNode
     output_numpy: BoolProperty(name='Output NumPy',default=False,update=updateNode)
 
     def sv_init(self,context):
-        self.inputs.new('SvO3PointCloudSocket','Point Cloud').is_mandatory = True
+        self.inputs.new('SvO3PointCloudSocket','O3D Point Cloud').is_mandatory = True
         scalar_socket(self,'K','k')
         scalar_socket(self,'Radius','radius')
         self.outputs.new('SvStringsSocket','Features')

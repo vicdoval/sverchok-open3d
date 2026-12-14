@@ -26,7 +26,7 @@ class SvO3MeshScalarFieldNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveN
     samples: IntProperty(name='Ray Samples', default=1, min=1, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3TriangleMeshSocket', 'Mesh').is_mandatory = True
+        self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh').is_mandatory = True
         self.outputs.new('SvScalarFieldSocket', 'Field')
 
     def draw_buttons(self, context, layout):

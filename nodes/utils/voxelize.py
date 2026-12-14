@@ -1,6 +1,6 @@
 import bpy
 import numpy as np
-from bpy.props import EnumProperty, FloatProperty, BoolProperty
+from bpy.props import FloatProperty
 from sverchok.node_tree import SverchCustomTreeNode
 from sverchok.data_structure import updateNode
 from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
@@ -14,31 +14,17 @@ class SvO3VoxelizeNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     bl_icon = 'MESH_CUBE'
     sv_dependencies = ['open3d']
 
-    # Retain the former property so old node trees still deserialize.
-    # Input geometry type now determines the native method automatically.
-    mode: EnumProperty(items=[('MESH','Mesh','Legacy surface mode'),
-        ('POINTS','Point Cloud','Legacy point mode')],
-        default='MESH', options={'HIDDEN'})
     voxel_size: FloatProperty(name='Voxel Size', default=.1, min=1e-8, update=updateNode)
 
     def sv_init(self, context):
-        geometry = self.inputs.new('SvStringsSocket','Geometry')
-        geometry.label = 'O3D Geometry'
+        geometry = self.inputs.new('SvStringsSocket','O3D Geometry')
         geometry.nesting_level = 1
         geometry.is_mandatory = True
         s = self.inputs.new('SvStringsSocket','Voxel Size')
         s.prop_name = 'voxel_size'
         s.nesting_level = 1
         s.pre_processing = 'ONE_ITEM'
-        self.outputs.new('SvO3VoxelGridSocket','Grid')
-
-    def sv_update(self):
-        socket = self.inputs.get('Geometry')
-        if socket is not None and socket.bl_idname != 'SvStringsSocket':
-            socket = socket.replace_socket('SvStringsSocket')
-            socket.label = 'O3D Geometry'
-            socket.nesting_level = 1
-            socket.is_mandatory = True
+        self.outputs.new('SvO3VoxelGridSocket','O3D Grid')
 
     def draw_buttons_ext(self, context, layout):
         layout.prop(self,'list_match')

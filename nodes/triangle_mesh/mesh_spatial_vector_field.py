@@ -26,7 +26,7 @@ class SvO3MeshVectorFieldNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveN
     ], default='DISPLACEMENT', update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3TriangleMeshSocket', 'Mesh').is_mandatory = True
+        self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh').is_mandatory = True
         self.outputs.new('SvVectorFieldSocket', 'Field')
 
     def draw_buttons(self, context, layout):
