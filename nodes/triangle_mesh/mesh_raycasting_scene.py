@@ -19,8 +19,8 @@ class SvO3MeshRaycastingSceneNode(bpy.types.Node, SverchCustomTreeNode, SvRecurs
     ], default='INDIVIDUAL', update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3TriangleMeshSocket', 'Mesh').is_mandatory = True
-        self.outputs.new('SvO3RaycastingSceneSocket', 'Scene')
+        self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh').is_mandatory = True
+        self.outputs.new('SvO3RaycastingSceneSocket', 'O3D Scene')
 
     def draw_buttons(self, context, layout):
         layout.prop(self, 'mode', expand=True)

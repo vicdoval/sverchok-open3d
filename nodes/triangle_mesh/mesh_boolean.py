@@ -29,10 +29,10 @@ class SvO3MeshBooleanNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode)
     tolerance: FloatProperty(name='Tolerance', default=1e-6, min=0, precision=6, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3TriangleMeshSocket', 'Mesh A').is_mandatory = True
-        self.inputs.new('SvO3TriangleMeshSocket', 'Mesh B').is_mandatory = True
+        self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh A').is_mandatory = True
+        self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh B').is_mandatory = True
         scalar(self, 'Tolerance', 'tolerance')
-        self.outputs.new('SvO3TriangleMeshSocket', 'Mesh')
+        self.outputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh')
 
     def draw_buttons(self, context, layout):
         layout.prop(self, 'operation', text='')

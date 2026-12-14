@@ -119,12 +119,12 @@ class SvO3VoxelGridMorphologyNode(bpy.types.Node, SverchCustomTreeNode, SvRecurs
     max_cells: IntProperty(name='Max Cells',default=2000000,min=1,update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3VoxelGridSocket','Grid').is_mandatory = True
+        self.inputs.new('SvO3VoxelGridSocket','O3D Grid').is_mandatory = True
         s = self.inputs.new('SvStringsSocket','Iterations')
         s.prop_name = 'iterations'
         s.nesting_level = 1
         s.pre_processing = 'ONE_ITEM'
-        self.outputs.new('SvO3VoxelGridSocket','Grid')
+        self.outputs.new('SvO3VoxelGridSocket','O3D Grid')
 
     def draw_buttons(self, context, layout):
         layout.prop(self,'operation',text='')

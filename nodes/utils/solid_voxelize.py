@@ -65,7 +65,7 @@ class SvO3SolidVoxelizeNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNod
     samples: IntProperty(name='Ray Samples', default=3, min=1, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3TriangleMeshSocket', 'Mesh').is_mandatory = True
+        self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh').is_mandatory = True
         s = self.inputs.new('SvStringsSocket','Voxel Size')
         s.prop_name = 'voxel_size'
         s.nesting_level = 1
@@ -75,7 +75,7 @@ class SvO3SolidVoxelizeNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNod
         origin.default_property = (0,0,0)
         origin.nesting_level = 2
         origin.pre_processing = 'ONE_ITEM'
-        self.outputs.new('SvO3VoxelGridSocket','Grid')
+        self.outputs.new('SvO3VoxelGridSocket','O3D Grid')
 
     def draw_buttons_ext(self, context, layout):
         layout.prop(self,'max_cells')

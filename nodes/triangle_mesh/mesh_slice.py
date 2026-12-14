@@ -70,7 +70,7 @@ class SvO3MeshSliceNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     output_numpy: BoolProperty(name='Output NumPy', default=False, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3TriangleMeshSocket', 'Mesh').is_mandatory = True
+        self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh').is_mandatory = True
         for name, value in [('Point',(0,0,0)), ('Normal',(0,0,1))]:
             socket = self.inputs.new('SvVerticesSocket', name)
             socket.use_prop = True

@@ -26,9 +26,9 @@ class SvO3MeshFillHolesNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNod
     radius: FloatProperty(name='Max Radius', default=1.0, min=0, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvO3TriangleMeshSocket', 'Mesh').is_mandatory = True
+        self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh').is_mandatory = True
         scalar(self, 'Max Radius', 'radius')
-        self.outputs.new('SvO3TriangleMeshSocket', 'Mesh')
+        self.outputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh')
 
     def draw_buttons_ext(self, context, layout):
         layout.prop(self, 'list_match')
