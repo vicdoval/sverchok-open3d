@@ -11,7 +11,7 @@
   "nodes": {
     "Frame": {
       "bl_idname": "NodeFrame",
-      "label": "01 \u00b7 Pittsburgh Bridge \u2014 bundled real RGB scan (CC0), centered and reduced",
+      "label": "01 · Pittsburgh Bridge — bundled real RGB scan (CC0), centered and reduced",
       "location": [
         -35,
         65
@@ -24,7 +24,7 @@
     },
     "Frame.001": {
       "bl_idname": "NodeFrame",
-      "label": "02 \u00b7 Fit a plane with RANSAC \u2014 compare inliers and rejected samples",
+      "label": "02 · Extract planes — Flatten gives matching matrices, indices and colored inliers",
       "location": [
         965,
         65
@@ -47,7 +47,11 @@
       "hide": false,
       "params": {
         "threshold": 0.035,
-        "iterations": 400
+        "iterations": 400,
+        "seed": 42,
+        "max_planes": 4,
+        "min_points": 500,
+        "flatten": true
       },
       "custom_socket_props": {}
     },
@@ -61,7 +65,11 @@
       "width": 205,
       "height": 100,
       "hide": false,
-      "params": {},
+      "params": {
+        "random_point_colors": true,
+        "color_per_point": false,
+        "point_size": 3
+      },
       "custom_socket_props": {}
     },
     "Point Cloud Draw Viewer.001": {
@@ -75,14 +83,15 @@
       "height": 100,
       "hide": false,
       "params": {
-        "activate": false,
+        "activate": true,
         "use_colors": false,
         "point_color": [
-          1.0,
-          0.3,
-          0.1,
-          1.0
-        ]
+          0.35,
+          0.35,
+          0.35,
+          1
+        ],
+        "point_size": 2
       },
       "custom_socket_props": {}
     },
