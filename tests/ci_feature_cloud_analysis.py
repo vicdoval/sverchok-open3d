@@ -16,7 +16,8 @@ try:
     assert labels[0][-1] == -1 and len(noise[0].points) == 1
     n = tree.nodes.new('SvO3PointCloudSegmentPlaneNode')
     c = cloud([[x,y,0] for x in range(4) for y in range(4)]+[[0,0,2]])
-    model, ids, inliers, outliers = n.process_data([[c],[.001],[1000]])
+    model, ids, inliers, outliers, matrices = n.process_data([[c],[.001],[1000]])
+    assert len(matrices)==1
     assert len(ids[0]) == 16 and len(outliers[0].points) == 1
     np.testing.assert_allclose(np.abs(model[0]), [0,0,1,0], atol=1e-6)
     n = tree.nodes.new('SvO3PointCloudDistanceNode')

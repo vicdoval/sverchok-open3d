@@ -23,14 +23,22 @@ Extraction stops at Max Planes, insufficient points or no qualifying hypothesis.
 Planes are not necessarily connected surfaces; use DBSCAN on inliers if needed.
 
 Outputs are Plane (ax+by+cz+d=0), Indices (zero-based indices in the original
-cloud), Inliers (attribute-preserving Open3D clouds) and Outliers (one final
-residual cloud per input). Accepted groups are disjoint and partition the
+cloud), Plane Inliers (attribute-preserving Open3D clouds), Outliers (one final
+residual cloud per input) and Matrix (one rigid 4x4 transformation per plane).
+The matrix origin is the inlier centroid projected onto the fitted plane;
+local Z is the canonical plane normal, local X is the least parallel world
+axis projected onto the plane, and local Y completes a right-handed frame.
+This defines the Sverchok plane as its local XY plane. Accepted groups are disjoint and partition the
 input together with the residual. With Max Planes = 1 (default), the original
 single-plane nesting is retained: one model, index list and cloud per input;
 a failed fit yields empty model/indices/cloud. With Max Planes > 1, each input
 has a list of models, a list of index lists and a list of inlier clouds.
-Outliers keeps its original structure. When no planes qualify, the lists are
-empty and the entire cloud is residual. Nonfinite coordinates and invalid
+Matrix follows the same plane grouping (an empty list for a failed single fit).
+Enable **Flatten** to return flat parallel lists of actual planes, index lists,
+inlier clouds and matrices across all input groups, including nested inputs.
+With Flatten enabled, unsuccessful fits add no placeholders. Outliers is
+never flattened by this toggle; it retains one residual per matched input.
+When no planes qualify, the lists are empty and the entire cloud is residual. Nonfinite coordinates and invalid
 parameters are rejected.
 
 Runtime is proportional to the number of tested hypotheses and remaining

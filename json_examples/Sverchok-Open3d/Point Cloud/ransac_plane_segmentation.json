@@ -24,7 +24,7 @@
     },
     "Frame.001": {
       "bl_idname": "NodeFrame",
-      "label": "02 · Extract dominant planes — fixed seed, distinct colors, residual scan",
+      "label": "02 · Extract planes — Flatten gives matching matrices, indices and colored inliers",
       "location": [
         965,
         65
@@ -50,7 +50,8 @@
         "iterations": 400,
         "seed": 42,
         "max_planes": 4,
-        "min_points": 500
+        "min_points": 500,
+        "flatten": true
       },
       "custom_socket_props": {}
     },

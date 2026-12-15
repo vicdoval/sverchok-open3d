@@ -4,6 +4,7 @@ import numpy as np
 import open3d as o3d
 from sverchok_open3d.utils.plane_segmentation import extract_planes
 from sverchok.core.update_system import prepare_input_data
+from mathutils import Matrix
 
 rng=np.random.default_rng(42)
 # Equal support, perpendicular planes, separated to avoid intersection.
@@ -65,13 +66,45 @@ try:
     multi=node.process_data([[cloud,cloud],[1e-7]*2,[400]*2,[17]*2,[5]*2,[100]*2])
     assert multi[0]==[models,models] and multi[1]==[ids,ids]
     empty=o3d.geometry.PointCloud()
-    m,i,s,r=node.process_data([[empty],[.01],[10],[0],[1],[3]])
-    assert m==[[]] and i==[[]] and not len(s[0].points) and not len(r[0].points)
+    m,i,s,r,t=node.process_data([[empty],[.01],[10],[0],[1],[3]])
+    assert m==[[]] and i==[[]] and t==[[]] and not len(s[0].points) and not len(r[0].points)
+    def check_matrix(model, c, mat):
+        assert isinstance(mat,Matrix)
+        a=np.asarray(mat,dtype=float)
+        np.testing.assert_allclose(a[:3,2],model[:3],atol=1e-6)
+        np.testing.assert_allclose(a[:3,:3].T@a[:3,:3],np.eye(3),atol=1e-6)
+        np.testing.assert_allclose(np.linalg.det(a[:3,:3]),1.,atol=1e-6)
+        np.testing.assert_allclose(a[:3,3]@model[:3]+model[3],0.,atol=1e-6)
+        center=np.asarray(c.points).mean(axis=0)
+        np.testing.assert_allclose(a[:3,3],center-(center@model[:3]+model[3])*np.asarray(model[:3]),atol=1e-6)
+        np.testing.assert_array_equal(a[3],[0,0,0,1])
+    for mm,cc,tt in zip(multi[0],multi[2],multi[4]):
+        assert len(mm)==len(cc)==len(tt)==2
+        for model,c,mat in zip(mm,cc,tt):
+            check_matrix(model,c,mat)
+    node.flatten=True
+    flat=node.process_data([[cloud,empty,cloud],[1e-7]*3,[400]*3,[17]*3,[5]*3,[100]*3])
+    assert flat[0]==models+models and flat[1]==ids+ids
+    assert len(flat[2])==len(flat[4])==4 and len(flat[3])==3
+    assert all(isinstance(t,Matrix) for t in flat[4])
+    node.flatten=False
     source=tree.nodes.new('SvO3PointCloudInNode')
     viewer=tree.nodes.new('SvO3PointCloudDrawViewerNode')
     tree.links.new(source.outputs[0],node.inputs[0])
-    tree.links.new(node.outputs['Inliers'],viewer.inputs[0])
-    source.outputs[0].sv_set([cloud])
+    # Recreate an already placed node with the three original sockets.
+    for name in ('Seed','Max Planes','Min Points'):
+        node.inputs.remove(node.inputs[name])
+    node.outputs.remove(node.outputs['Matrix'])
+    node.outputs['Plane Inliers'].name='Inliers'
+    link=tree.links.new(node.outputs['Inliers'],viewer.inputs[0])
+    node.pre_setup()
+    assert len(node.inputs)==6 and len(node.outputs)==5
+    assert link.from_socket==node.outputs['Plane Inliers']
+    # Connect a real Matrix socket as well as the cloud output.
+    transform=tree.nodes.new('SvO3Transform')
+    matrix_input=next(s for s in transform.inputs if s.bl_idname=='SvMatrixSocket')
+    tree.links.new(node.outputs['Matrix'],matrix_input)
+    source.outputs[0].sv_set([cloud,cloud])
     prepare_input_data([source.outputs[0]],[node.inputs[0]])
     node.threshold=1e-7
     node.iterations=400
@@ -79,9 +112,22 @@ try:
     node.max_planes=5
     node.min_points=100
     node.process()
-    out=node.outputs['Inliers'].sv_get(deepcopy=False)
-    assert len(out)==1 and len(out[0])==2
-    assert [len(c.points) for c in out[0]]==[240,240]
+    out=node.outputs['Plane Inliers'].sv_get(deepcopy=False)
+    assert len(out)==2 and all(len(group)==2 for group in out)
+    assert [len(c.points) for group in out for c in group]==[240]*4
+    mats=node.outputs['Matrix'].sv_get(deepcopy=False)
+    assert len(mats)==2 and all(len(group)==2 for group in mats)
+    node.flatten=True
+    node.process()
+    out=node.outputs['Plane Inliers'].sv_get(deepcopy=False)
+    mats=node.outputs['Matrix'].sv_get(deepcopy=False)
+    assert len(out)==len(mats)==4 and all(isinstance(m,Matrix) for m in mats)
+    # Deeply nested input also flattens; residual grouping is independent.
+    source.outputs[0].sv_set([[cloud],[cloud]])
+    prepare_input_data([source.outputs[0]],[node.inputs[0]])
+    node.process()
+    assert len(node.outputs['Plane Inliers'].sv_get(deepcopy=False))==4
+    assert len(node.outputs['Matrix'].sv_get(deepcopy=False))==4
 finally:
     bpy.data.node_groups.remove(tree)
 print('Deterministic RANSAC: repeatability, equal support, original indices and socket nesting passed')
