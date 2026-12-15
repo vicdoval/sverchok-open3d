@@ -101,9 +101,8 @@ try:
     assert len(node.inputs)==6 and len(node.outputs)==5
     assert link.from_socket==node.outputs['Plane Inliers']
     # Connect a real Matrix socket as well as the cloud output.
-    transform=tree.nodes.new('SvO3Transform')
-    matrix_input=next(s for s in transform.inputs if s.bl_idname=='SvMatrixSocket')
-    tree.links.new(node.outputs['Matrix'],matrix_input)
+    consumer=tree.nodes.new('SvO3PointCloudICPNode')
+    tree.links.new(node.outputs['Matrix'],consumer.inputs['Initial Matrix'])
     source.outputs[0].sv_set([cloud,cloud])
     prepare_input_data([source.outputs[0]],[node.inputs[0]])
     node.threshold=1e-7
