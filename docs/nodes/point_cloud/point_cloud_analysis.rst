@@ -29,11 +29,9 @@ The matrix origin is the inlier centroid projected onto the fitted plane;
 local Z is the canonical plane normal, local X is the least parallel world
 axis projected onto the plane, and local Y completes a right-handed frame.
 This defines the Sverchok plane as its local XY plane. Accepted groups are disjoint and partition the
-input together with the residual. With Max Planes = 1 (default), the original
-single-plane nesting is retained: one model, index list and cloud per input;
-a failed fit yields empty model/indices/cloud. With Max Planes > 1, each input
-has a list of models, a list of index lists and a list of inlier clouds.
-Matrix follows the same plane grouping (an empty list for a failed single fit).
+input together with the residual. With **Flatten** disabled, each input has a list of models,
+a list of index lists, a list of inlier clouds and a list of matrices, even
+when Max Planes = 1. Failed fits yield empty groups for all four outputs.
 Enable **Flatten** to return flat parallel lists of actual planes, index lists,
 inlier clouds and matrices across all input groups, including nested inputs.
 With Flatten enabled, unsuccessful fits add no placeholders. Outliers is

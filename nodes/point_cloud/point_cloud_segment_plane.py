@@ -6,7 +6,7 @@ from sverchok.node_tree import SverchCustomTreeNode
 from sverchok.data_structure import updateNode, ensure_min_nesting
 from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode, DEFAULT_TYPES, one_item_list
 from sverchok.utils.sv_itertools import process_matched
-from sverchok_open3d.utils.plane_segmentation import extract_planes, integer
+from sverchok_open3d.utils.plane_segmentation import extract_planes
 
 
 def scalar_socket(node, name, prop):
@@ -59,7 +59,7 @@ class SvO3PointCloudSegmentPlaneNode(bpy.types.Node, SverchCustomTreeNode, SvRec
     seed: IntProperty(name='Seed', default=0, min=0,
         description='Local random seed; identical inputs reproduce the same hypotheses', update=updateNode)
     max_planes: IntProperty(name='Max Planes', default=1, min=1,
-        description='Maximum planes per input cloud; 1 retains the original output nesting', update=updateNode)
+        description='Maximum planes per input cloud', update=updateNode)
     min_points: IntProperty(name='Min Points', default=3, min=3,
         description='Minimum accepted inliers per plane; increase to ignore small accidental planes', update=updateNode)
 
@@ -82,39 +82,17 @@ class SvO3PointCloudSegmentPlaneNode(bpy.types.Node, SverchCustomTreeNode, SvRec
     def draw_buttons(self, context, layout):
         layout.prop(self, 'flatten')
 
-    def pre_setup(self):
-        # Blender restores sockets from saved node trees, not from sv_init.
-        # Upgrade an already placed node in situ, preserving socket identities.
-        for name,prop in [('Seed','seed'),('Max Planes','max_planes'),('Min Points','min_points')]:
-            if name not in self.inputs:
-                scalar_socket(self,name,prop)
-        if 'Plane Inliers' not in self.outputs and 'Inliers' in self.outputs:
-            self.outputs['Inliers'].name = 'Plane Inliers'
-        if 'Matrix' not in self.outputs:
-            self.outputs.new('SvMatrixSocket','Matrix')
-
     def process_data(self, params):
-        if len(params) == 3:
-            # Also accept the original internal call convention.
-            params = [*params, *[[value]*len(params[0]) for value in
-                       (self.seed,self.max_planes,self.min_points)]]
         models, indices, inliers, outliers, matrices = [], [], [], [], []
         for cloud, threshold, iterations, seed, max_planes, min_points in zip(*params):
-            limit = integer(max_planes,'Max Planes',1)
             planes, ids, segments, residual = extract_planes(
-                cloud,threshold,iterations,seed,limit,min_points)
+                cloud,threshold,iterations,seed,max_planes,min_points)
             transforms = [plane_matrix(p,c) for p,c in zip(planes,segments)]
             if self.flatten:
                 models.extend(planes)
                 indices.extend(ids)
                 inliers.extend(segments)
                 matrices.extend(transforms)
-            elif limit == 1:
-                # The original one-plane socket structure is retained.
-                models.append(planes[0] if planes else [])
-                indices.append(ids[0] if ids else [])
-                inliers.append(segments[0] if segments else cloud.select_by_index([]))
-                matrices.append(transforms[0] if transforms else [])
             else:
                 models.append(planes)
                 indices.append(ids)
@@ -124,7 +102,6 @@ class SvO3PointCloudSegmentPlaneNode(bpy.types.Node, SverchCustomTreeNode, SvRec
         return models, indices, inliers, outliers, matrices
 
     def process(self):
-        self.pre_setup()
         if not self.inputs[0].is_linked or not any(s.is_linked for s in self.outputs):
             return
         params, nesting = [], []

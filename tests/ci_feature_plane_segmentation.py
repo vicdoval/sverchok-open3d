@@ -54,20 +54,20 @@ for bad in [(0,400,17,5,100),(np.nan,400,17,5,100),(.01,1.5,17,5,100),
         pass
     else:
         raise AssertionError(('accepted invalid parameters',bad))
-# Use actual node and socket recursion; one-plane shape stays compatible.
+# Use actual node and socket recursion; plane grouping is uniform.
 tree=bpy.data.node_groups.new('Multi plane CI','SverchCustomTreeType')
 tree.sv_process=False
 try:
     node=tree.nodes.new('SvO3PointCloudSegmentPlaneNode')
     one=node.process_data([[cloud],[1e-7],[400],[17],[1],[100]])
-    assert len(one[0])==1 and len(one[0][0])==4
-    assert one[1][0]==ids[0]
-    assert len(one[2][0].points)==240 and len(one[3][0].points)==260
+    assert one[0]==[[models[0]]] and one[1]==[[ids[0]]]
+    assert len(one[2][0])==len(one[4][0])==1
+    assert len(one[2][0][0].points)==240 and len(one[3][0].points)==260
     multi=node.process_data([[cloud,cloud],[1e-7]*2,[400]*2,[17]*2,[5]*2,[100]*2])
     assert multi[0]==[models,models] and multi[1]==[ids,ids]
     empty=o3d.geometry.PointCloud()
     m,i,s,r,t=node.process_data([[empty],[.01],[10],[0],[1],[3]])
-    assert m==[[]] and i==[[]] and t==[[]] and not len(s[0].points) and not len(r[0].points)
+    assert m==i==s==t==[[]] and not len(r[0].points)
     def check_matrix(model, c, mat):
         assert isinstance(mat,Matrix)
         a=np.asarray(mat,dtype=float)
@@ -83,6 +83,9 @@ try:
         for model,c,mat in zip(mm,cc,tt):
             check_matrix(model,c,mat)
     node.flatten=True
+    single=node.process_data([[cloud,empty],[1e-7]*2,[400]*2,[17]*2,[1]*2,[100]*2])
+    assert single[0]==[models[0]] and single[1]==[ids[0]]
+    assert len(single[2])==len(single[4])==1 and len(single[3])==2
     flat=node.process_data([[cloud,empty,cloud],[1e-7]*3,[400]*3,[17]*3,[5]*3,[100]*3])
     assert flat[0]==models+models and flat[1]==ids+ids
     assert len(flat[2])==len(flat[4])==4 and len(flat[3])==3
@@ -91,15 +94,8 @@ try:
     source=tree.nodes.new('SvO3PointCloudInNode')
     viewer=tree.nodes.new('SvO3PointCloudDrawViewerNode')
     tree.links.new(source.outputs[0],node.inputs[0])
-    # Recreate an already placed node with the three original sockets.
-    for name in ('Seed','Max Planes','Min Points'):
-        node.inputs.remove(node.inputs[name])
-    node.outputs.remove(node.outputs['Matrix'])
-    node.outputs['Plane Inliers'].name='Inliers'
-    link=tree.links.new(node.outputs['Inliers'],viewer.inputs[0])
-    node.pre_setup()
     assert len(node.inputs)==6 and len(node.outputs)==5
-    assert link.from_socket==node.outputs['Plane Inliers']
+    tree.links.new(node.outputs['Plane Inliers'],viewer.inputs[0])
     # Connect a real Matrix socket as well as the cloud output.
     consumer=tree.nodes.new('SvO3PointCloudICPNode')
     tree.links.new(node.outputs['Matrix'],consumer.inputs['Initial Matrix'])
