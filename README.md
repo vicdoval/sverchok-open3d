@@ -11,14 +11,14 @@ addon. Bringing functionalities from the [Open 3d][7] library.
 Features
 --------
 
-The expanded addon contains 82 registered nodes, with native Open3D geometry sockets, reusable raycasting scenes and point cloud spatial indices, and sparse voxel grids.
+The expanded addon contains 88 registered nodes, with native Open3D geometry sockets, reusable raycasting scenes and point cloud spatial indices, and sparse voxel grids.
 
 | Area | Nodes |
 | --- | ---: |
 | Utilities | 3 |
 | Voxel Grid | 8 |
 | Point Cloud | 28 |
-| Triangle Mesh | 43 |
+| Triangle Mesh | 49 |
 
 ### Main workflows
 
@@ -37,7 +37,7 @@ Installation
 * Download the addon ZIP from the branch or release you intend to test. The [master archive][4] is the original release until the integration branch is merged.
 * In Blender, go to User Preferences > Addons > install from file > choose
   zip-archive > activate flag beside Sverchok-Open3d.
-* In the addon options, check the installed Open3D version or use "Install with Pip". Open3D 0.20 is required for native point cloud smoothing.
+* In the addon options, check the installed Open3D version or use "Install with Pip". Open3D 0.20 is required for native point cloud smoothing and Triangle Mesh Ambient Occlusion.
 * Save preferences, if you want to enable the addon permanently.
 
 Sverchok Addon Template
