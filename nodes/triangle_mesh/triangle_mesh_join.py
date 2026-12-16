@@ -47,7 +47,8 @@ class SvO3TriangleMeshJoinNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
 
     def process_data(self, params):
         mesh_in = params[0]
-        mesh_out = []
+        if not len(mesh_in):
+            return []
         new_mesh = copy.deepcopy(mesh_in[0])
         new_mesh.vertices = o3d.utility.Vector3dVector(
             np.concatenate([np.asarray(mesh.vertices) for mesh in mesh_in])
@@ -58,21 +59,25 @@ class SvO3TriangleMeshJoinNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
             np.concatenate([np.asarray(mesh.triangles)+offset for mesh, offset in zip(mesh_in, triangles_len)])
             )
 
-        has_triangle_normals = [mesh.has_triangle_normals for mesh in mesh_in]
+        has_triangle_normals = [mesh.has_triangle_normals() for mesh in mesh_in]
         if all(has_triangle_normals):
             new_mesh.triangle_normals = o3d.utility.Vector3dVector(
                 np.concatenate([np.asarray(mesh.triangle_normals)  for mesh in mesh_in])
                 )
         elif self.compute_faces_normals:
             new_mesh.compute_triangle_normals(normalized=True)
+        else:
+            new_mesh.triangle_normals = o3d.utility.Vector3dVector()
         #
         has_vertex_normals = [mesh.has_vertex_normals() for mesh in mesh_in]
         if all(has_vertex_normals):
-            new_mesh.triangle_normals = o3d.utility.Vector3dVector(
+            new_mesh.vertex_normals = o3d.utility.Vector3dVector(
                 np.concatenate([np.asarray(mesh.vertex_normals)  for mesh in mesh_in])
                 )
         elif self.compute_vertex_normals:
             new_mesh.compute_vertex_normals(normalized=True)
+        else:
+            new_mesh.vertex_normals = o3d.utility.Vector3dVector()
 
         has_vertex_colors = [mesh.has_vertex_colors() for mesh in mesh_in]
         if all(has_vertex_colors):
@@ -81,7 +86,7 @@ class SvO3TriangleMeshJoinNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
                 )
         elif any(has_vertex_colors):
             new_mesh.vertex_colors = o3d.utility.Vector3dVector(
-                np.concatenate([np.asarray(mesh.vertex_colors) if mesh.has_vertex_colors else np.zeros((len(mesh.vertices),3), dtype='float')
+                np.concatenate([np.asarray(mesh.vertex_colors) if mesh.has_vertex_colors() else np.zeros((len(mesh.vertices),3), dtype='float')
                                 for mesh in mesh_in])
                 )
         has_triangle_uvs = [mesh.has_triangle_uvs() for mesh in mesh_in]
@@ -91,7 +96,7 @@ class SvO3TriangleMeshJoinNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
                 )
         elif any(has_triangle_uvs):
             new_mesh.triangle_uvs = o3d.utility.Vector2dVector(
-                np.concatenate([np.asarray(mesh.triangle_uvs) if mesh.has_triangle_uvs else np.zeros((len(mesh.triangles)*3, 2), dtype='float')
+                np.concatenate([np.asarray(mesh.triangle_uvs) if mesh.has_triangle_uvs() else np.zeros((len(mesh.triangles)*3, 2), dtype='float')
                 for mesh in mesh_in])
                 )
 
@@ -102,7 +107,7 @@ class SvO3TriangleMeshJoinNode(bpy.types.Node, SverchCustomTreeNode, SvRecursive
                 )
         elif any(has_triangle_material_ids):
             new_mesh.triangle_material_ids = o3d.utility.IntVector(
-                np.concatenate([np.asarray(mesh.triangle_material_ids) if mesh.has_triangle_uvs else np.zeros(len(mesh.triangles), dtype='int')
+                np.concatenate([np.asarray(mesh.triangle_material_ids) if mesh.has_triangle_material_ids() else np.zeros(len(mesh.triangles), dtype=np.int32)
                 for mesh in mesh_in])
                 )
 

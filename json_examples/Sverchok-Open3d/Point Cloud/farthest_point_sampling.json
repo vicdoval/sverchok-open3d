@@ -1,0 +1,118 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Point Cloud Farthest Sampling": "Frame.001",
+    "Point Cloud Draw Viewer": "Frame.001",
+    "Point Cloud Draw Viewer.001": "Frame.001",
+    "Open3D Import": "Frame"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Valencia — reduced RGB LiDAR scan (CC BY 4.0, scne.es)",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Farthest sampling — choose a well-distributed count",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Farthest Sampling": {
+      "bl_idname": "SvO3PointCloudFarthestSamplingNode",
+      "label": "",
+      "location": [
+        1000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "count": 1500
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "point_size": 3
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer.001": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        1260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "activate": false
+      },
+      "custom_socket_props": {}
+    },
+    "Open3D Import": {
+      "bl_idname": "SvO3ImportNode",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "source": "VALENCIA"
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Open3D Import",
+      0,
+      "Point Cloud Farthest Sampling",
+      0
+    ],
+    [
+      "Point Cloud Farthest Sampling",
+      0,
+      "Point Cloud Draw Viewer",
+      0
+    ],
+    [
+      "Open3D Import",
+      0,
+      "Point Cloud Draw Viewer.001",
+      0
+    ]
+  ]
+}

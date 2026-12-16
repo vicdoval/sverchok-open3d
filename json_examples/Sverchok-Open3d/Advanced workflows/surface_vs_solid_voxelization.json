@@ -1,0 +1,237 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Box": "Frame",
+    "Triangulate Mesh": "Frame",
+    "Triangle Mesh In": "Frame",
+    "Open3D Voxelize": "Frame.001",
+    "Solid Voxelize": "Frame.001",
+    "Voxel Grid Out": "Frame.001",
+    "Voxel Grid Out.001": "Frame.001",
+    "Viewer Draw+": "Frame.001",
+    "Viewer Draw+.001": "Frame.001"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Reference geometry — editable triangulated box",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "Size": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Triangulate Mesh": {
+      "bl_idname": "SvTriangulateNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh In": {
+      "bl_idname": "SvO3TriangleMeshInNode",
+      "label": "",
+      "location": [
+        520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Same source, two voxelization rules — surface shell versus volume",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Open3D Voxelize": {
+      "bl_idname": "SvO3VoxelizeNode",
+      "label": "",
+      "location": [
+        1000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "voxel_size": 0.25
+      },
+      "custom_socket_props": {}
+    },
+    "Solid Voxelize": {
+      "bl_idname": "SvO3SolidVoxelizeNode",
+      "label": "",
+      "location": [
+        1000,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "voxel_size": 0.25
+      },
+      "custom_socket_props": {}
+    },
+    "Voxel Grid Out": {
+      "bl_idname": "SvO3VoxelGridOutNode",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Voxel Grid Out.001": {
+      "bl_idname": "SvO3VoxelGridOutNode",
+      "label": "",
+      "location": [
+        1260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Viewer Draw+": {
+      "bl_idname": "SvViewerDrawMk5",
+      "label": "",
+      "location": [
+        1520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "display_verts": true,
+        "display_edges": false,
+        "display_faces": false
+      },
+      "custom_socket_props": {}
+    },
+    "Viewer Draw+.001": {
+      "bl_idname": "SvViewerDrawMk5",
+      "label": "",
+      "location": [
+        1520,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "display_verts": true,
+        "display_edges": false,
+        "display_faces": false,
+        "activate": false
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Box",
+      0,
+      "Triangulate Mesh",
+      0
+    ],
+    [
+      "Box",
+      2,
+      "Triangulate Mesh",
+      2
+    ],
+    [
+      "Triangulate Mesh",
+      0,
+      "Triangle Mesh In",
+      1
+    ],
+    [
+      "Triangulate Mesh",
+      2,
+      "Triangle Mesh In",
+      4
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Open3D Voxelize",
+      0
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Solid Voxelize",
+      0
+    ],
+    [
+      "Open3D Voxelize",
+      0,
+      "Voxel Grid Out",
+      0
+    ],
+    [
+      "Solid Voxelize",
+      0,
+      "Voxel Grid Out.001",
+      0
+    ],
+    [
+      "Voxel Grid Out",
+      0,
+      "Viewer Draw+",
+      0
+    ],
+    [
+      "Voxel Grid Out.001",
+      0,
+      "Viewer Draw+.001",
+      0
+    ]
+  ]
+}

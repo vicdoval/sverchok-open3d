@@ -1,0 +1,123 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Point Cloud Calc Normals": "Frame.001",
+    "Point Cloud Orient Normals": "Frame.001",
+    "Point Cloud Draw Viewer": "Frame.001",
+    "Open3D Import": "Frame"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Valencia — reduced RGB LiDAR scan (CC BY 4.0, scne.es)",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Estimate normals and orient them consistently across the scan",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Calc Normals": {
+      "bl_idname": "SvO3PointCloudCalcNormalsNode",
+      "label": "",
+      "location": [
+        1000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "normal_method": "STANDARD",
+        "normal_quality": 20
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Orient Normals": {
+      "bl_idname": "SvO3PointCloudOrientNormalsNode",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "mode": "CONSISTENT",
+        "k": 20
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        1520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "show_normals": true,
+        "normal_length": 1.5,
+        "max_normals": 4000,
+        "point_size": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Open3D Import": {
+      "bl_idname": "SvO3ImportNode",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "source": "VALENCIA"
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Open3D Import",
+      0,
+      "Point Cloud Calc Normals",
+      0
+    ],
+    [
+      "Point Cloud Calc Normals",
+      0,
+      "Point Cloud Orient Normals",
+      0
+    ],
+    [
+      "Point Cloud Orient Normals",
+      0,
+      "Point Cloud Draw Viewer",
+      0
+    ]
+  ]
+}

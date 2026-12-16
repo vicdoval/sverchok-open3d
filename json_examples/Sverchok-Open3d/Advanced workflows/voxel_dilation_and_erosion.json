@@ -1,0 +1,290 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Box": "Frame",
+    "Triangulate Mesh": "Frame",
+    "Triangle Mesh In": "Frame",
+    "Solid Voxelize": "Frame.001",
+    "Voxel Grid Morphology": "Frame.001",
+    "Voxel Grid Morphology.001": "Frame.001",
+    "Voxel Grid Surface": "Frame.002",
+    "Viewer Draw+": "Frame.002",
+    "Voxel Grid Surface.001": "Frame.002",
+    "Viewer Draw+.001": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Reference geometry — editable triangulated box",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "Size": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Triangulate Mesh": {
+      "bl_idname": "SvTriangulateNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh In": {
+      "bl_idname": "SvO3TriangleMeshInNode",
+      "label": "",
+      "location": [
+        520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Occupancy lattice and morphological alternatives",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Solid Voxelize": {
+      "bl_idname": "SvO3SolidVoxelizeNode",
+      "label": "",
+      "location": [
+        1000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "voxel_size": 0.25
+      },
+      "custom_socket_props": {}
+    },
+    "Voxel Grid Morphology": {
+      "bl_idname": "SvO3VoxelGridMorphologyNode",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "operation": "DILATE",
+        "iterations": 1
+      },
+      "custom_socket_props": {}
+    },
+    "Voxel Grid Morphology.001": {
+      "bl_idname": "SvO3VoxelGridMorphologyNode",
+      "label": "",
+      "location": [
+        1260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "operation": "ERODE",
+        "iterations": 1
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Rebuild surfaces — toggle the expanded and eroded previews",
+      "location": [
+        1965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Voxel Grid Surface": {
+      "bl_idname": "SvO3VoxelGridSurfaceNode",
+      "label": "",
+      "location": [
+        2000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "method": "GREEDY"
+      },
+      "custom_socket_props": {}
+    },
+    "Viewer Draw+": {
+      "bl_idname": "SvViewerDrawMk5",
+      "label": "",
+      "location": [
+        2260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "display_verts": false,
+        "display_edges": true,
+        "display_faces": true
+      },
+      "custom_socket_props": {}
+    },
+    "Voxel Grid Surface.001": {
+      "bl_idname": "SvO3VoxelGridSurfaceNode",
+      "label": "",
+      "location": [
+        2000,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "method": "GREEDY"
+      },
+      "custom_socket_props": {}
+    },
+    "Viewer Draw+.001": {
+      "bl_idname": "SvViewerDrawMk5",
+      "label": "",
+      "location": [
+        2260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "display_verts": false,
+        "display_edges": true,
+        "display_faces": true,
+        "activate": false
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Box",
+      0,
+      "Triangulate Mesh",
+      0
+    ],
+    [
+      "Box",
+      2,
+      "Triangulate Mesh",
+      2
+    ],
+    [
+      "Triangulate Mesh",
+      0,
+      "Triangle Mesh In",
+      1
+    ],
+    [
+      "Triangulate Mesh",
+      2,
+      "Triangle Mesh In",
+      4
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Solid Voxelize",
+      0
+    ],
+    [
+      "Solid Voxelize",
+      0,
+      "Voxel Grid Morphology",
+      0
+    ],
+    [
+      "Solid Voxelize",
+      0,
+      "Voxel Grid Morphology.001",
+      0
+    ],
+    [
+      "Voxel Grid Morphology",
+      0,
+      "Voxel Grid Surface",
+      0
+    ],
+    [
+      "Voxel Grid Surface",
+      0,
+      "Viewer Draw+",
+      0
+    ],
+    [
+      "Voxel Grid Surface",
+      1,
+      "Viewer Draw+",
+      2
+    ],
+    [
+      "Voxel Grid Morphology.001",
+      0,
+      "Voxel Grid Surface.001",
+      0
+    ],
+    [
+      "Voxel Grid Surface.001",
+      0,
+      "Viewer Draw+.001",
+      0
+    ],
+    [
+      "Voxel Grid Surface.001",
+      1,
+      "Viewer Draw+.001",
+      2
+    ]
+  ]
+}

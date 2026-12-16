@@ -71,7 +71,7 @@ class SvO3PointCloudDownSampleNode(bpy.types.Node, SverchCustomTreeNode, SvRecur
 
 
         self.outputs.new('SvO3PointCloudSocket', 'O3D Point Cloud')
-        self.outputs.new('SvStringsSocket', "Index")
+        self.outputs.new('SvStringsSocket', "Index").hide_safe = True
 
     def draw_buttons(self, context, layout):
         layout.prop(self, 'method')
@@ -88,20 +88,34 @@ class SvO3PointCloudDownSampleNode(bpy.types.Node, SverchCustomTreeNode, SvRecur
 
         pcd_out, index_out = [], []
         for pcd, nth, voxel_size, bbox in zip(*params):
+            points = np.asarray(pcd.points)
+            if not np.isfinite(points).all():
+                raise ValueError('Point coordinates must be finite')
+            indices = []
             if self.method == 'UNIFORM':
-                new_pcd = pcd.uniform_down_sample(nth)
-            elif self.method == 'VOXEL':
-                new_pcd = pcd.voxel_down_sample(voxel_size)
+                if not np.isfinite(nth) or nth < 1 or nth != int(nth):
+                    raise ValueError('Every N must be a positive integer')
+                new_pcd = pcd.uniform_down_sample(int(nth)) if len(points) else o3d.geometry.PointCloud(pcd)
             else:
-                np_bbox = np.array(bbox)
-                if len(bbox) <2:
-                    raise  Exception('No valid bounding box given')
-                min_bound = np.amin(np_bbox, axis=0)
-                max_bound = np.amax(np_bbox, axis=0)
-                new_pcd, new_index, _ = pcd.voxel_down_sample_and_trace(voxel_size, min_bound, max_bound, approximate_class=self.approximate_class)
-                index_out.append(new_index.tolist())
-
+                if not np.isfinite(voxel_size) or voxel_size <= 0:
+                    raise ValueError('Voxel Size must be finite and positive')
+                if self.method == 'VOXEL':
+                    new_pcd = pcd.voxel_down_sample(float(voxel_size)) if len(points) else o3d.geometry.PointCloud(pcd)
+                else:
+                    if not len(points):
+                        new_pcd = o3d.geometry.PointCloud(pcd)
+                    else:
+                        np_bbox = np.asarray(bbox,dtype=np.float64)
+                        if np_bbox.ndim != 2 or np_bbox.shape[1] != 3 or len(np_bbox) < 2 or not np.isfinite(np_bbox).all():
+                            raise ValueError('Bounding Box requires at least two finite 3D points')
+                        min_bound = np_bbox.min(axis=0)
+                        max_bound = np_bbox.max(axis=0)
+                        new_pcd, new_index, _ = pcd.voxel_down_sample_and_trace(
+                            float(voxel_size),min_bound,max_bound,approximate_class=self.approximate_class)
+                        indices = new_index.tolist()
             pcd_out.append(new_pcd)
+            # One entry per geometry in every mode, including empty inputs.
+            index_out.append(indices)
 
         return pcd_out, index_out
 

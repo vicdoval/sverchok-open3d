@@ -15,10 +15,10 @@ Inputs
     Number of smoothing iterations.
 
 **Lambda**
-    Reserved smoothing parameter input.
+    Laplacian step for Laplacian and Taubin methods (default 0.5).
 
 **Mu**
-    Reserved Taubin smoothing parameter input.
+    Second Taubin step (default -0.53).
 
 Parameters
 ----------
@@ -35,8 +35,11 @@ Output
 Notes
 -----
 
-The current node exposes Lambda and Mu sockets, but its Open3D calls use the
-Open3D default values for those parameters.
+Filter Scope selects all vertex data, positions, colors or normals. Lambda and Mu
+are passed to Open3D; unused sockets are hidden. The input remains unchanged.
+The output keeps topology, UVs, materials and textures. Face normals are recomputed
+when positions are filtered and face normals already exist; vertex normals outside
+the selected scope are preserved (and may need recalculation after deformation).
 
 List Matching
 -------------

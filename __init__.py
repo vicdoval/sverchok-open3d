@@ -34,6 +34,7 @@ from sverchok_open3d import settings
 from sverchok_open3d import sockets
 from sverchok_open3d import examples
 from sverchok_open3d.nodes_index import nodes_index
+from sverchok_open3d.utils.node_icons import configure_icon
 from sverchok_open3d.utils import show_welcome
 
 DOCS_LINK = 'https://github.com/vicdoval/sverchok-open3d/tree/master/utils'
@@ -77,7 +78,7 @@ def collect_classes_names(elem):
         res = elem[1]  # class name to bind to menu Shift-A
     return res
 nodes_items = convert_config(nodes_index(), collect_classes_names)
-add_node_menu.append_from_config( nodes_items )
+
 
 def make_node_list():
     modules = []
@@ -86,15 +87,16 @@ def make_node_list():
     def collect_module_names(elem):
         if elem is not None:
             if isinstance(elem[0], str):
-                arr_items.append(elem[0])
+                arr_items.append(elem)
         return elem
     convert_config(nodes_index(), collect_module_names)
-    for module_name in arr_items:
+    for module_name,class_id in arr_items:
         module = importlib.import_module(f".{module_name}", base_name)
+        configure_icon(getattr(module,class_id))
         modules.append(module)
     return modules
 
-imported_modules = [icons] + make_node_list()
+imported_modules = make_node_list()
 
 reload_event = False
 
@@ -129,7 +131,11 @@ def register():
 
     sv_logger.debug("Registering sverchok-open3d")
 
-    add_node_menu.register()
+    # Resolve the current menu rather than retaining a stale root after a Sverchok reload.
+    from sverchok.ui.nodeview_space_menu import get_add_node_menu
+    menu = get_add_node_menu()
+    menu.append_from_config(nodes_items)
+    menu.register()
     settings.register()
     icons.register()
     sockets.register()
@@ -155,4 +161,11 @@ def unregister():
     sockets.unregister()
     icons.unregister()
     settings.unregister()
-    #add_node_menu.unregister() - do not unregister!!! See sverchok\ui\nodeview_space_menu.py module's comments 
+    # Remove only this extension's category, never the shared Sverchok menu.
+    from sverchok.ui.nodeview_space_menu import get_add_node_menu
+    menu = get_add_node_menu()
+    for category in list(menu):
+        if getattr(category, 'name', None) == 'Open 3D':
+            if category.is_registered:
+                category.unregister()
+            menu.menu_cls.draw_data.remove(category)

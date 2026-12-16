@@ -1,0 +1,145 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Point Cloud Outlier Removal": "Frame.001",
+    "Point Cloud Draw Viewer": "Frame.001",
+    "Point Cloud Draw Viewer.001": "Frame.001",
+    "Stethoscope MK2": "Frame.001",
+    "Open3D Import": "Frame"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Valencia — reduced RGB LiDAR scan (CC BY 4.0, scne.es)",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Statistical filtering — inspect the retained points and outliers",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Outlier Removal": {
+      "bl_idname": "SvO3PointCloudOutlierRemovalNode",
+      "label": "",
+      "location": [
+        1000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "method": "STATISTICAL",
+        "nb_neighbors": 20,
+        "std_ratio": 1.5
+      },
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        1260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Point Cloud Draw Viewer.001": {
+      "bl_idname": "SvO3PointCloudDrawViewerNode",
+      "label": "",
+      "location": [
+        1260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "activate": false,
+        "use_colors": false,
+        "point_color": [
+          1,
+          0.15,
+          0.05,
+          1
+        ]
+      },
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        1520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Open3D Import": {
+      "bl_idname": "SvO3ImportNode",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "source": "VALENCIA"
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Open3D Import",
+      0,
+      "Point Cloud Outlier Removal",
+      0
+    ],
+    [
+      "Point Cloud Outlier Removal",
+      0,
+      "Point Cloud Draw Viewer",
+      0
+    ],
+    [
+      "Point Cloud Outlier Removal",
+      1,
+      "Point Cloud Draw Viewer.001",
+      0
+    ],
+    [
+      "Point Cloud Outlier Removal",
+      2,
+      "Stethoscope MK2",
+      0
+    ]
+  ]
+}

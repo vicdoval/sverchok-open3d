@@ -1,0 +1,3 @@
+# Surface and solid voxelization
+
+Open3D Voxelize accepts O3D Geometry (a triangle mesh or point cloud). For meshes, it marks cells intersecting triangles: a surface shell, which can be open. For point clouds, cells containing samples are marked. Solid Voxelize instead evaluates cell centers inside a watertight mesh on an explicit origin-aligned lattice. It fills the volume, not merely the boundary; it is suitable for occupancy, solid booleans and morphology. The two discretizations may differ at the boundary. Solid Voxelize has a candidate cell limit because interior sampling can be expensive. Both return O3D Grid.

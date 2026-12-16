@@ -1,0 +1,3 @@
+# CPU point cloud neighbor search benchmark
+
+Compare SciPy cKDTree and Open3D tensor NearestNeighborSearch on 100k and 1M uniformly sampled Float64 points, with 1k, 10k and 100k queries and K=1,8,32. Median of three warm runs, exact indices and Euclidean distance agreement checked. Build includes data copy / tensor construction; queries include conversion to NumPy and square root for Open3D, not Sverchok list formatting. SciPy uses four workers; OMP_NUM_THREADS and threadpoolctl request four threads for Open3D, but the backend may use an independent scheduler, so this is not a verified equal-thread comparison. No GPU or interactive latency is measured.

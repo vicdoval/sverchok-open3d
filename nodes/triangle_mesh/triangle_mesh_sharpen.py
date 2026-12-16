@@ -26,6 +26,9 @@ class SvO3TriangleMeshSharpenNode(bpy.types.Node, SverchCustomTreeNode, SvRecurs
     
     viewer_map = triangle_mesh_viewer_map
 
+    scope: EnumProperty(name='Filter Scope', items=[('All','All',''), ('Vertex','Vertices',''),
+                        ('Color','Colors',''), ('Normal','Normals','')], default='All', update=updateNode)
+
     iterations: IntProperty(
         name="Iterations",
         default=1,
@@ -50,6 +53,9 @@ class SvO3TriangleMeshSharpenNode(bpy.types.Node, SverchCustomTreeNode, SvRecurs
 
         self.outputs.new('SvO3TriangleMeshSocket', "O3D Triangle Mesh")
 
+    def draw_buttons(self, context, layout):
+        layout.prop(self, 'scope')
+
     def draw_buttons_ext(self, context, layout):
         layout.prop(self, 'list_match')
 
@@ -63,11 +69,23 @@ class SvO3TriangleMeshSharpenNode(bpy.types.Node, SverchCustomTreeNode, SvRecurs
         mesh_out = []
 
         for mesh, iterations, strength in zip(*params):
-            if iterations < 1:
-                mesh_new = mesh
-            else:
-                mesh_new = mesh.filter_sharpen(number_of_iterations=iterations, strength=strength)
-
+            if not np.isfinite(iterations) or iterations < 0 or int(iterations) != iterations:
+                raise ValueError('Iterations must be a nonnegative integer')
+            mesh_new = copy.deepcopy(mesh)
+            if iterations and len(mesh.triangles):
+                if not np.isfinite(strength):
+                    raise ValueError('Strength must be finite')
+                filtered = mesh.filter_sharpen(number_of_iterations=int(iterations),
+                                               strength=float(strength),
+                                               filter_scope=getattr(o3d.geometry.FilterScope,self.scope))
+                if self.scope in ('All','Vertex'):
+                    mesh_new.vertices = filtered.vertices
+                    if mesh.has_triangle_normals():
+                        mesh_new.compute_triangle_normals()
+                if self.scope in ('All','Color') and mesh.has_vertex_colors():
+                    mesh_new.vertex_colors = filtered.vertex_colors
+                if self.scope in ('All','Normal') and mesh.has_vertex_normals():
+                    mesh_new.vertex_normals = filtered.vertex_normals
             mesh_out.append(mesh_new)
 
 

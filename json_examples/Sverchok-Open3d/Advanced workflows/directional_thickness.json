@@ -1,0 +1,276 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Box": "Frame",
+    "Triangulate Mesh": "Frame",
+    "Triangle Mesh In": "Frame",
+    "Triangle Mesh Raycasting Scene": "Frame.001",
+    "Vector P Field": "Frame.001",
+    "Vector in": "Frame.001",
+    "Triangle Mesh Thickness": "Frame.002",
+    "Stethoscope MK2": "Frame.002",
+    "Viewer Draw+": "Frame.002",
+    "Triangle Mesh Draw Viewer": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Reference geometry — editable triangulated box",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "Size": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Triangulate Mesh": {
+      "bl_idname": "SvTriangulateNode",
+      "label": "",
+      "location": [
+        260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh In": {
+      "bl_idname": "SvO3TriangleMeshInNode",
+      "label": "",
+      "location": [
+        520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · One reusable scene and an editable array of upward rays",
+      "location": [
+        965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Raycasting Scene": {
+      "bl_idname": "SvO3MeshRaycastingSceneNode",
+      "label": "",
+      "location": [
+        1000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector P Field": {
+      "bl_idname": "SvHomogenousVectorField",
+      "label": "",
+      "location": [
+        1000,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "xdim__": 9,
+        "ydim__": 9,
+        "zdim__": 1,
+        "sizex__": 1.5,
+        "sizey__": 1.5,
+        "sizez__": 6
+      },
+      "custom_socket_props": {}
+    },
+    "Vector in": {
+      "bl_idname": "GenVectorsNode",
+      "label": "",
+      "location": [
+        1260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "z_": 1
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Measure thickness — each interior ray should return 2 units",
+      "location": [
+        1965,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Thickness": {
+      "bl_idname": "SvO3MeshThicknessNode",
+      "label": "",
+      "location": [
+        2000,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "geometry_mode": "SCENE"
+      },
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        2260,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Viewer Draw+": {
+      "bl_idname": "SvViewerDrawMk5",
+      "label": "",
+      "location": [
+        2260,
+        -350
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "display_verts": true,
+        "display_edges": false,
+        "display_faces": false,
+        "point_size": 5
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        2520,
+        0
+      ],
+      "width": 205,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "show_edges": true,
+        "show_faces": false
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Box",
+      0,
+      "Triangulate Mesh",
+      0
+    ],
+    [
+      "Box",
+      2,
+      "Triangulate Mesh",
+      2
+    ],
+    [
+      "Triangulate Mesh",
+      0,
+      "Triangle Mesh In",
+      1
+    ],
+    [
+      "Triangulate Mesh",
+      2,
+      "Triangle Mesh In",
+      4
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Triangle Mesh Raycasting Scene",
+      0
+    ],
+    [
+      "Triangle Mesh Raycasting Scene",
+      0,
+      "Triangle Mesh Thickness",
+      0
+    ],
+    [
+      "Vector P Field",
+      0,
+      "Triangle Mesh Thickness",
+      1
+    ],
+    [
+      "Vector in",
+      0,
+      "Triangle Mesh Thickness",
+      2
+    ],
+    [
+      "Triangle Mesh Thickness",
+      1,
+      "Stethoscope MK2",
+      0
+    ],
+    [
+      "Triangle Mesh Thickness",
+      2,
+      "Viewer Draw+",
+      0
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Triangle Mesh Draw Viewer",
+      0
+    ]
+  ]
+}

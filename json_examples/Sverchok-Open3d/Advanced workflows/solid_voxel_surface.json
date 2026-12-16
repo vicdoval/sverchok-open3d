@@ -1,0 +1,329 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Box": "Frame",
+    "Triangulate Mesh": "Frame",
+    "Triangle Mesh In": "Frame",
+    "Solid Voxelize": "Frame.001",
+    "Voxel Grid Out": "Frame.001",
+    "Voxel Grid Surface": "Frame.001",
+    "Voxel Grid Surface.001": "Frame.001",
+    "Viewer Draw+": "Frame.002",
+    "Viewer Draw+.001": "Frame.002",
+    "Viewer Draw+.002": "Frame.002",
+    "Stethoscope MK2": "Frame.002",
+    "Stethoscope MK2.001": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Closed reference mesh",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "params": {
+        "Size": 2
+      },
+      "width": 190
+    },
+    "Triangulate Mesh": {
+      "bl_idname": "SvTriangulateNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        250,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Triangle Mesh In": {
+      "bl_idname": "SvO3TriangleMeshInNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        500,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Fill the lattice and extract surfaces",
+      "location": [
+        1065,
+        65
+      ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Solid Voxelize": {
+      "bl_idname": "SvO3SolidVoxelizeNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1100,
+        0
+      ],
+      "params": {
+        "voxel_size": 0.25
+      },
+      "width": 190
+    },
+    "Voxel Grid Out": {
+      "bl_idname": "SvO3VoxelGridOutNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1350,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Voxel Grid Surface": {
+      "bl_idname": "SvO3VoxelGridSurfaceNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1600,
+        0
+      ],
+      "params": {
+        "method": "CELLS"
+      },
+      "width": 190
+    },
+    "Voxel Grid Surface.001": {
+      "bl_idname": "SvO3VoxelGridSurfaceNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1850,
+        0
+      ],
+      "params": {
+        "method": "GREEDY"
+      },
+      "width": 190
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Compare centers, unit faces and greedy rectangles",
+      "location": [
+        2165,
+        65
+      ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Viewer Draw+": {
+      "bl_idname": "SvViewerDrawMk5",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2200,
+        0
+      ],
+      "params": {
+        "display_verts": true,
+        "display_edges": false,
+        "display_faces": false,
+        "point_size": 3
+      },
+      "width": 190
+    },
+    "Viewer Draw+.001": {
+      "bl_idname": "SvViewerDrawMk5",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2450,
+        0
+      ],
+      "params": {
+        "activate": false,
+        "display_verts": false,
+        "display_edges": false,
+        "display_faces": true
+      },
+      "width": 190
+    },
+    "Viewer Draw+.002": {
+      "bl_idname": "SvViewerDrawMk5",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2700,
+        0
+      ],
+      "params": {
+        "display_verts": false,
+        "display_edges": false,
+        "display_faces": true
+      },
+      "width": 190
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2950,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Stethoscope MK2.001": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2200,
+        -340
+      ],
+      "params": {},
+      "width": 190
+    }
+  },
+  "update_lists": [
+    [
+      "Box",
+      0,
+      "Triangulate Mesh",
+      0
+    ],
+    [
+      "Box",
+      2,
+      "Triangulate Mesh",
+      2
+    ],
+    [
+      "Triangulate Mesh",
+      0,
+      "Triangle Mesh In",
+      1
+    ],
+    [
+      "Triangulate Mesh",
+      2,
+      "Triangle Mesh In",
+      4
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Solid Voxelize",
+      0
+    ],
+    [
+      "Solid Voxelize",
+      0,
+      "Voxel Grid Out",
+      0
+    ],
+    [
+      "Voxel Grid Out",
+      0,
+      "Viewer Draw+",
+      0
+    ],
+    [
+      "Solid Voxelize",
+      0,
+      "Voxel Grid Surface",
+      0
+    ],
+    [
+      "Solid Voxelize",
+      0,
+      "Voxel Grid Surface.001",
+      0
+    ],
+    [
+      "Voxel Grid Surface",
+      0,
+      "Viewer Draw+.001",
+      0
+    ],
+    [
+      "Voxel Grid Surface",
+      1,
+      "Viewer Draw+.001",
+      2
+    ],
+    [
+      "Voxel Grid Surface.001",
+      0,
+      "Viewer Draw+.002",
+      0
+    ],
+    [
+      "Voxel Grid Surface.001",
+      1,
+      "Viewer Draw+.002",
+      2
+    ],
+    [
+      "Voxel Grid Surface",
+      1,
+      "Stethoscope MK2",
+      0
+    ],
+    [
+      "Voxel Grid Surface.001",
+      1,
+      "Stethoscope MK2.001",
+      0
+    ]
+  ]
+}

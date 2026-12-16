@@ -103,6 +103,9 @@ class SvO3TriangleMeshSamplingNode(bpy.types.Node, SverchCustomTreeNode, SvRecur
                 seed_kwargs = {'seed': seed}
 
             if self.normal_method == 'TRIANGLES':
+                # Open3D can populate triangle normals in place during sampling.
+                if not mesh.has_triangle_normals():
+                    mesh = copy.deepcopy(mesh)
                 use_triangle_normal = True
             elif self.normal_method == 'VERTEX':
                 use_triangle_normal = False

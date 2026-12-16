@@ -4,55 +4,42 @@ SVERCHOK OPEN3D
 This is an addon for [Blender][1], that extends [Sverchok][2]
 addon. Bringing functionalities from the [Open 3d][7] library.
 
-**NOTE**: Sverchok-Open3d contains nodes that may crash Blender so please save frequently.
+**Development preview:** the expanded addon has passed headless tests on Linux with Blender 4.5.10 LTS and 5.0.1 (Open3D 0.19.0 and 0.20.0), plus Blender 5.2.1 LTS and 5.3.0 (Open3D 0.20.0). See the [tested combinations](docs/blender_compatibility.md). Point Cloud Smooth requires 0.20. GPU viewport behaviour, other platforms and untested combinations still require validation. Save work before experimenting with large native geometry operations.
 
-The documentation is almost absent, but you can check the open3d documentation.
+[Node documentation](docs/main.rst) · [Examples](docs/open3d_examples.md) · [Release validation checklist](docs/release_validation.md)
 
 Features
 --------
 
-At the moment, this addon includes the following nodes for Sverchok:
+The expanded addon contains 92 registered nodes, with native Open3D geometry sockets, reusable raycasting scenes and point cloud spatial indices, and sparse voxel grids.
 
-* *Open 3d Import*: Import Point Cloud or Triangle mesh form file
-* *Open 3d Export*: Export Point Cloud or Triangle mesh form file
-* *Open 3d Transform*: Apply transformations to Triangle Mesh or Point Cloud. Accepts Matrix, Vector Field, and Vector Lists to displace vertices/points and Scalar Field and Number List to displace along Normal
+| Area | Nodes |
+| --- | ---: |
+| Utilities | 3 |
+| Voxel Grid | 8 |
+| Point Cloud | 29 |
+| Triangle Mesh | 52 |
 
-* *Point Cloud In*: create Point Cloud from Sverchok Data
-* *Point Cloud Out*: Point Cloud to Sverchok Data
-* *Point Cloud Downsample*: Reduce density of Point Cloud
-  * Point Cloud Outlier Removal: Remove statistical or radius-based outliers from a Point Cloud
-* *Point Cloud Smooth*: Smooth Point Clouds with MLS, Bilateral, Laplacian or Taubin methods
-* *Point Cloud Mask*: Filter parts of a point cloud
-* *Point Cloud Calc Normals*: Calculate Point Cloud normals, offers 'Standard' and 'Tangent Plane' methods
+See the [node menu guide](docs/node_menu.md) for the Point Cloud and Triangle Mesh submenus.
 
-* *Triangle Mesh In*: create Triangle Mesh from Sverchok Data
-* *Triangle Mesh Out*: create Triangle Mesh to Sverchok Data
-* *Triangle Mesh from Point Cloud*: Creates mesh from Point Cloud, offers Alpha Shape, Ball Pivoting and Poisson Reconstruction algorithms
-* *Triangle Mesh Sampling*: Creates Point Cloud from mesh, offers Standard and Poisson Distribution
-* *Triangle Mesh Simplify*: Simplifies mesh. Offers: Quadric Decimation, Vertex Clustering and Merge by Distance
-* *Triangle Mesh Clean*: Remove doubled faces and verts, align and normalize normals, delete unused verts, Remove non-manifold edges
-* *Triangle Mesh Smooth*: Offers Simple, Laplacian and  Taubin algorithms.
-* *Triangle Mesh Sharpen*: Sharpen mesh
-* *Triangle Mesh Subdivide*: Offers, Loop and Midpoint algorithms.
-* *Triangle Mesh Mask*: Filter parts of a Triangle Mesh.
-* *Triangle Mesh Separate Loose Parts*: Split separated mesh parts into different meshes.
-* *Triangle Mesh Join*: Join multiple meshes into one mesh.
-* *Triangle Mesh Mask*: Filter parts of a Triangle Mesh.
-* *Triangle Mesh Deform as Rigid*: Deforms the mesh using the method by Sorkine and Alexa, ‘As-Rigid-As-Possible Surface Modeling’, 2007.
-* *Triangle Mesh Intersects*: Determine if two meshes intersect.
-* *Triangle Mesh Self Intersect*: Determine if one mesh intersect with itself and the intersecting face pairs.
+### Main workflows
 
+- Point cloud processing: sampling, filtering, local PCA, density, FPFH, matching, ICP and global registration.
+- Triangle meshes: reconstruction, topology operations, surface sections, booleans, ray intersections, thickness and visibility.
+- Spatial fields: reuse a Raycasting Scene for distance, occupancy, closest points and Sverchok scalar/vector fields.
+- Voxel grids: surface and solid voxelization, sparse boolean operations, morphology and surface extraction.
+- Blender integration: direct point cloud and triangle mesh viewport previews, native object viewers, native point cloud import.
 
-There will be more.
+See the [documentation index](docs/main.rst) for node-specific inputs, outputs and limitations.
 
 Installation
 ------------
 
 * Download and Install [Sverchok][2]
-* Download [Sverchok-Open3d zip archive][4] from GitHub
+* Download the addon ZIP from the branch or release you intend to test. The [master archive][4] is the original release until the integration branch is merged.
 * In Blender, go to User Preferences > Addons > install from file > choose
   zip-archive > activate flag beside Sverchok-Open3d.
-* In the addon options you will see if you have already installed Open3d library otherwise click on "Install with Pip"
+* In the addon options, check the installed Open3D version or use "Install with Pip". Open3D 0.20 is required for native point cloud smoothing and Triangle Mesh Ambient Occlusion.
 * Save preferences, if you want to enable the addon permanently.
 
 Sverchok Addon Template

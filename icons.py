@@ -2,6 +2,7 @@
 import os
 import glob
 
+from sverchok.ui import sv_icons
 from sverchok.ui.sv_icons import register_custom_icon_provider
 
 class SvO3IconProvider(object):
@@ -23,4 +24,12 @@ def register():
     register_custom_icon_provider("sverchok_open3d", SvO3IconProvider())
 
 def unregister():
-    pass
+    # The pinned Sverchok API has registration but no public removal function.
+    # Limit cleanup to our own provider and unique icon IDs.
+    providers = getattr(sv_icons,'_icon_providers',{})
+    record = providers.pop('sverchok_open3d',None)
+    previews = getattr(sv_icons,'_icon_collection',{}).get('main')
+    if record is not None and previews is not None:
+        for icon_id,_ in record.provider.get_icons():
+            if icon_id in previews:
+                del previews[icon_id]

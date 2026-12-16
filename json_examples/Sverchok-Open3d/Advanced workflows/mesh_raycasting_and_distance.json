@@ -1,0 +1,331 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Box": "Frame",
+    "Triangulate Mesh": "Frame",
+    "Triangle Mesh In": "Frame",
+    "Triangle Mesh Raycasting Scene": "Frame",
+    "Viewer Draw+.001": "Frame",
+    "Vector P Field": "Frame.001",
+    "Vector in": "Frame.001",
+    "Triangle Mesh Raycast": "Frame.001",
+    "Triangle Mesh Spatial Query": "Frame.001",
+    "Viewer Draw+": "Frame.002",
+    "Stethoscope MK2": "Frame.002",
+    "Stethoscope MK2.001": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Reference mesh and reusable scene",
+      "location": [
+        -35,
+        65
+      ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "params": {
+        "Size": 2
+      },
+      "width": 190
+    },
+    "Triangulate Mesh": {
+      "bl_idname": "SvTriangulateNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        250,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Triangle Mesh In": {
+      "bl_idname": "SvO3TriangleMeshInNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        500,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Triangle Mesh Raycasting Scene": {
+      "bl_idname": "SvO3MeshRaycastingSceneNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        750,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Viewer Draw+.001": {
+      "bl_idname": "SvViewerDrawMk5",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        0,
+        -340
+      ],
+      "params": {
+        "display_verts": false,
+        "display_edges": true,
+        "display_faces": false
+      },
+      "width": 190
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Construct origins and directions, query the scene",
+      "location": [
+        1065,
+        65
+      ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Vector P Field": {
+      "bl_idname": "SvHomogenousVectorField",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1100,
+        0
+      ],
+      "params": {
+        "xdim__": 9,
+        "ydim__": 9,
+        "zdim__": 1,
+        "sizex__": 1.5,
+        "sizey__": 1.5,
+        "sizez__": 6
+      },
+      "width": 190
+    },
+    "Vector in": {
+      "bl_idname": "GenVectorsNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1350,
+        0
+      ],
+      "params": {
+        "z_": 1
+      },
+      "width": 190
+    },
+    "Triangle Mesh Raycast": {
+      "bl_idname": "SvO3MeshRaycastNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1600,
+        0
+      ],
+      "params": {
+        "geometry_mode": "SCENE"
+      },
+      "width": 190
+    },
+    "Triangle Mesh Spatial Query": {
+      "bl_idname": "SvO3MeshSpatialQueryNode",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        1850,
+        0
+      ],
+      "params": {
+        "geometry_mode": "SCENE"
+      },
+      "width": 190
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Visualize the hits and distances",
+      "location": [
+        2165,
+        65
+      ],
+      "width": 1020,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Viewer Draw+": {
+      "bl_idname": "SvViewerDrawMk5",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2200,
+        0
+      ],
+      "params": {
+        "display_verts": true,
+        "display_edges": false,
+        "display_faces": false,
+        "point_size": 5
+      },
+      "width": 190
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2450,
+        0
+      ],
+      "params": {},
+      "width": 190
+    },
+    "Stethoscope MK2.001": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "custom_socket_props": {},
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "location": [
+        2700,
+        0
+      ],
+      "params": {},
+      "width": 190
+    }
+  },
+  "update_lists": [
+    [
+      "Box",
+      0,
+      "Triangulate Mesh",
+      0
+    ],
+    [
+      "Box",
+      2,
+      "Triangulate Mesh",
+      2
+    ],
+    [
+      "Triangulate Mesh",
+      0,
+      "Triangle Mesh In",
+      1
+    ],
+    [
+      "Triangulate Mesh",
+      2,
+      "Triangle Mesh In",
+      4
+    ],
+    [
+      "Triangle Mesh In",
+      0,
+      "Triangle Mesh Raycasting Scene",
+      0
+    ],
+    [
+      "Triangle Mesh Raycasting Scene",
+      0,
+      "Triangle Mesh Raycast",
+      0
+    ],
+    [
+      "Triangle Mesh Raycasting Scene",
+      0,
+      "Triangle Mesh Spatial Query",
+      0
+    ],
+    [
+      "Vector P Field",
+      0,
+      "Triangle Mesh Raycast",
+      1
+    ],
+    [
+      "Vector in",
+      0,
+      "Triangle Mesh Raycast",
+      2
+    ],
+    [
+      "Vector P Field",
+      0,
+      "Triangle Mesh Spatial Query",
+      1
+    ],
+    [
+      "Triangle Mesh Raycast",
+      1,
+      "Viewer Draw+",
+      0
+    ],
+    [
+      "Triangle Mesh Raycast",
+      2,
+      "Stethoscope MK2",
+      0
+    ],
+    [
+      "Triangle Mesh Spatial Query",
+      0,
+      "Stethoscope MK2.001",
+      0
+    ],
+    [
+      "Box",
+      0,
+      "Viewer Draw+.001",
+      0
+    ],
+    [
+      "Box",
+      1,
+      "Viewer Draw+.001",
+      1
+    ]
+  ]
+}

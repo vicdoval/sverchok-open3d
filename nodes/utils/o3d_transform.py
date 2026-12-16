@@ -49,9 +49,11 @@ def transform_mode(transformation):
 
 def vector_transform(af_verts, transformation, transformation_mode, iterations, coeff):
     if transformation_mode == 'MATRIX':
-        matrix = transformation
+        matrix = np.asarray(transformation,dtype=np.float64)
+        if matrix.shape != (4,4) or not np.isfinite(matrix).all():
+            raise ValueError('Transformation matrix must be finite and 4x4')
         for i in range(iterations):
-            af_verts += (matrix_apply_np(af_verts, matrix)-af_verts)*coeff[i%len(coeff)]
+            af_verts += (af_verts @ matrix[:3,:3].T + matrix[:3,3] - af_verts)*coeff[i%len(coeff)]
     elif transformation_mode == 'VECTOR':
         offset_verts = numpy_full_list_cycle(np.array(transformation), af_verts.shape[0])
         for i in range(iterations):
@@ -95,6 +97,45 @@ def scalar_field_transform(tris, transformation, verts, np_mask, use_mask, itera
             offset_vals = transformation.evaluate_grid(verts[:, 0], verts[:, 1], verts[:, 2])
             verts += v_normals * offset_vals[:, np.newaxis] * coeff[i%len(coeff)]
     return verts
+
+def update_point_attributes(result, original, mode, transformation, iterations, coeff, full_selection):
+    """Update attributes for known affine maps, invalidate for arbitrary deformation."""
+    if not (result.has_normals() or result.has_covariances()):
+        return
+    linear = None
+    if full_selection and mode == 'MATRIX':
+        matrix = np.asarray(transformation,dtype=np.float64)
+        linear = np.eye(3)
+        for i in range(iterations):
+            linear = (np.eye(3) + coeff[i%len(coeff)]*(matrix[:3,:3]-np.eye(3))) @ linear
+    elif full_selection and mode == 'VECTOR':
+        vectors = np.asarray(transformation,dtype=np.float64).reshape(-1,3)
+        if len(vectors) and np.all(vectors == vectors[0]):
+            return
+    if linear is None or not np.isfinite(linear).all():
+        result.normals = o3d.utility.Vector3dVector()
+        result.covariances = o3d.utility.Matrix3dVector()
+        return
+    if np.array_equal(linear,np.eye(3)):
+        return
+    if result.has_normals():
+        try:
+            inverse = np.linalg.inv(linear)
+        except np.linalg.LinAlgError:
+            result.normals = o3d.utility.Vector3dVector()
+        else:
+            normals = np.asarray(original.normals) @ inverse
+            lengths = np.linalg.norm(normals,axis=1,keepdims=True)
+            np.divide(normals,lengths,out=normals,where=lengths>0)
+            if np.isfinite(normals).all():
+                result.normals = o3d.utility.Vector3dVector(normals)
+            else:
+                result.normals = o3d.utility.Vector3dVector()
+    if result.has_covariances():
+        covariances = linear @ np.asarray(original.covariances) @ linear.T
+        result.covariances = (o3d.utility.Matrix3dVector(covariances) if np.isfinite(covariances).all()
+                              else o3d.utility.Matrix3dVector())
+
 
 class SvO3Transform(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """
@@ -176,52 +217,64 @@ class SvO3Transform(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     def process_data(self, params):
         mesh_out = []
         transformation_mode = self.method
-        geometry = params[0][0]
-
-        if isinstance(geometry, o3d.geometry.TriangleMesh):
-            geo_type = 'TRIS'
-        elif isinstance(geometry, o3d.geometry.PointCloud):
-            geo_type = 'POINT_CLOUD'
-        else:
-            raise TypeError(f"Unsupported Open3D geometry type: {type(geometry)}")
-
         for mesh, transformation, mask, iterations, coeff in zip(*params):
-            new_mesh = copy.deepcopy(mesh)
-            use_mask = len(mask) > 0
-            if geo_type == 'TRIS':
-                verts = np.asarray(new_mesh.vertices)
+            if isinstance(mesh,o3d.geometry.TriangleMesh):
+                geo_type = 'TRIS'
+            elif isinstance(mesh,o3d.geometry.PointCloud):
+                geo_type = 'POINT_CLOUD'
             else:
-                verts = np.asarray(new_mesh.points)
+                raise TypeError(f"Unsupported Open3D geometry type: {type(mesh)}")
+            new_mesh = copy.deepcopy(mesh)
+            verts = np.asarray(new_mesh.vertices if geo_type == 'TRIS' else new_mesh.points)
+            iterations = int(iterations)
+            if not len(verts) or iterations <= 0:
+                mesh_out.append(new_mesh)
+                continue
+            if not len(coeff) or not np.isfinite(coeff).all():
+                raise ValueError('Coefficient must contain finite values')
+            use_mask = len(mask) > 0
             if use_mask:
-                np_mask = numpy_full_list_cycle(np.array(mask).astype('bool'), len(verts))
+                np_mask = numpy_full_list_cycle(np.array(mask).astype('bool'),len(verts))
+                if not np.any(np_mask):
+                    mesh_out.append(new_mesh)
+                    continue
                 af_verts = verts[np_mask]
             else:
                 np_mask = []
                 af_verts = verts
-            if transformation_mode in ['MATRIX', 'VECTOR', 'VECTOR_FIELD']:
-                af_verts = vector_transform(af_verts, transformation, transformation_mode, iterations, coeff)
+            if transformation_mode in ['MATRIX','VECTOR','VECTOR_FIELD']:
+                if transformation_mode == 'VECTOR' and not len(transformation):
+                    raise ValueError('Vector transformation must not be empty')
+                vector_transform(af_verts,transformation,transformation_mode,iterations,coeff)
                 if use_mask:
                     verts[np_mask] = af_verts
+            elif geo_type == 'TRIS':
+                tris = np.asarray(mesh.triangles)
+                if transformation_mode == 'NUMBER':
+                    if not len(transformation):
+                        raise ValueError('Number transformation must not be empty')
+                    number_transform(tris,transformation,verts,np_mask,use_mask,iterations,coeff)
                 else:
-                    verts = af_verts
-
+                    scalar_field_transform(tris,transformation,verts,np_mask,use_mask,iterations,coeff)
             else:
+                raise ValueError('Transformation along normal is not implemented for Point Clouds')
+            if not np.isfinite(verts).all():
+                raise ValueError('Transformed coordinates must be finite')
+            original = np.asarray(mesh.vertices if geo_type == 'TRIS' else mesh.points)
+            # NumPy views already write into the independent Open3D copy.
+            # Do not allocate a second coordinate buffer.
+            if not np.array_equal(verts,original):
                 if geo_type == 'TRIS':
-                    tris = np.asarray(mesh.triangles)
-                    if transformation_mode == 'NUMBER':
-                        verts = number_transform(tris, transformation, verts, np_mask, use_mask, iterations, coeff)
-                    else:
-                        verts = scalar_field_transform(tris, transformation, verts, np_mask, use_mask, iterations, coeff)
+                    if mesh.has_vertex_normals():
+                        new_mesh.compute_vertex_normals()
+                        if not mesh.has_triangle_normals():
+                            new_mesh.triangle_normals = o3d.utility.Vector3dVector()
+                    elif mesh.has_triangle_normals():
+                        new_mesh.compute_triangle_normals()
                 else:
-                    raise Exception('Transformation along normal is not implemented for Point Clouds')
-            if geo_type == 'TRIS':
-                new_mesh.vertices = o3d.utility.Vector3dVector(verts)
-            else:
-                new_mesh.points = o3d.utility.Vector3dVector(verts)
-
+                    update_point_attributes(new_mesh,mesh,transformation_mode,transformation,
+                                            iterations,coeff,not use_mask or np.all(np_mask))
             mesh_out.append(new_mesh)
-
-
         return mesh_out
 
 

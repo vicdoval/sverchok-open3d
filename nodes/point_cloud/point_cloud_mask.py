@@ -13,6 +13,7 @@ from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
 
 import numpy as np
 from sverchok_open3d.dependencies import open3d as o3d
+from sverchok_open3d.utils.geometry_selection import selection_indices, selection_mask
 
 class SvO3PointCloudMaskNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """
@@ -62,10 +63,10 @@ class SvO3PointCloudMaskNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNo
         for pcd, indexes, mask in zip(*params):
 
             if self.filter_method == 'INDEX':
-                new_pcd = pcd.select_by_index(indexes)
+                new_pcd = pcd.select_by_index(selection_indices(indexes,len(pcd.points)).tolist())
             else:
-                index_n = np.arange(len(pcd.points), dtype='int')[mask]
-                new_pcd = pcd.select_by_index(index_n)
+                index_n = np.flatnonzero(selection_mask(mask,len(pcd.points)))
+                new_pcd = pcd.select_by_index(index_n.tolist())
 
 
             pcd_out.append(new_pcd)
