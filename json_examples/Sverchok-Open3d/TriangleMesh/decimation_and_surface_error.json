@@ -1,0 +1,314 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Triangle Mesh Primitives": "Frame",
+    "Triangle Mesh Subdivide": "Frame",
+    "Triangle Mesh Simplify": "Frame.001",
+    "Triangle Mesh Simplify.001": "Frame.001",
+    "Triangle Mesh Compare": "Frame.001",
+    "Triangle Mesh Compare.001": "Frame.001",
+    "Triangle Mesh Draw Viewer": "Frame.002",
+    "Triangle Mesh Draw Viewer.001": "Frame.002",
+    "Triangle Mesh Draw Viewer.002": "Frame.002",
+    "Stethoscope MK2": "Frame.002",
+    "Stethoscope MK2.001": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Refined icosahedron as reference",
+      "location": [
+        -45,
+        65
+      ],
+      "width": 910,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Primitives": {
+      "bl_idname": "SvO3TriangleMeshPrimitivesNode",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "mode": "ICOSA",
+        "radius": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Subdivide": {
+      "bl_idname": "SvO3TriangleMeshSubdivideNode",
+      "label": "",
+      "location": [
+        290,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "method": "loop",
+        "iterations": 3
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Reduce complexity with two quadric algorithms",
+      "location": [
+        985,
+        65
+      ],
+      "width": 920,
+      "height": 1050,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Simplify": {
+      "bl_idname": "SvO3TriangleMeshSimplifyNode",
+      "label": "",
+      "location": [
+        1030,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "method": "quadric_decimation",
+        "target_number_of_triangles": 320
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Simplify.001": {
+      "bl_idname": "SvO3TriangleMeshSimplifyNode",
+      "label": "",
+      "location": [
+        1030,
+        -450
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "method": "tensor_decimation",
+        "reduction": 0.75,
+        "preserve_volume": true
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Compare": {
+      "bl_idname": "SvO3TriangleMeshCompareNode",
+      "label": "",
+      "location": [
+        1320,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "samples": 2000,
+        "radius": 0.05
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Compare.001": {
+      "bl_idname": "SvO3TriangleMeshCompareNode",
+      "label": "",
+      "location": [
+        1320,
+        -450
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "samples": 2000,
+        "radius": 0.05
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Toggle wire comparisons; inspect Chamfer distances",
+      "location": [
+        2025,
+        65
+      ],
+      "width": 960,
+      "height": 1450,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        2070,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "show_edges": true
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer.001": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        2070,
+        -450
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "activate": false,
+        "show_edges": true,
+        "face_color": [
+          0.86,
+          0.51,
+          0.22,
+          1
+        ]
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer.002": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        2070,
+        -900
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "activate": false,
+        "show_edges": true,
+        "face_color": [
+          0.2,
+          0.8,
+          0.42,
+          1
+        ]
+      },
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        2360,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2.001": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        2360,
+        -450
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Triangle Mesh Primitives",
+      0,
+      "Triangle Mesh Subdivide",
+      0
+    ],
+    [
+      "Triangle Mesh Subdivide",
+      0,
+      "Triangle Mesh Simplify",
+      0
+    ],
+    [
+      "Triangle Mesh Subdivide",
+      0,
+      "Triangle Mesh Simplify.001",
+      0
+    ],
+    [
+      "Triangle Mesh Subdivide",
+      0,
+      "Triangle Mesh Compare",
+      0
+    ],
+    [
+      "Triangle Mesh Simplify",
+      0,
+      "Triangle Mesh Compare",
+      1
+    ],
+    [
+      "Triangle Mesh Subdivide",
+      0,
+      "Triangle Mesh Compare.001",
+      0
+    ],
+    [
+      "Triangle Mesh Simplify.001",
+      0,
+      "Triangle Mesh Compare.001",
+      1
+    ],
+    [
+      "Triangle Mesh Subdivide",
+      0,
+      "Triangle Mesh Draw Viewer",
+      0
+    ],
+    [
+      "Triangle Mesh Simplify",
+      0,
+      "Triangle Mesh Draw Viewer.001",
+      0
+    ],
+    [
+      "Triangle Mesh Simplify.001",
+      0,
+      "Triangle Mesh Draw Viewer.002",
+      0
+    ],
+    [
+      "Triangle Mesh Compare",
+      0,
+      "Stethoscope MK2",
+      0
+    ],
+    [
+      "Triangle Mesh Compare.001",
+      0,
+      "Stethoscope MK2.001",
+      0
+    ]
+  ]
+}

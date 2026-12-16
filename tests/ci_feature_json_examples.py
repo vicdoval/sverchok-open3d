@@ -15,7 +15,7 @@ for category in sorted(root.iterdir()):
     if not category.is_dir():
         continue
     paths=sorted(category.glob('*.json'))
-    assert len(paths)==10,category
+    assert len(paths)=={'TriangleMesh':16,'Point Cloud':10,'Advanced workflows':12}[category.name],category
     for path in paths:
         print('Example:',category.name,path.stem)
         spec=json.loads(path.read_text())
@@ -52,6 +52,47 @@ for category in sorted(root.iterdir()):
                             raise RuntimeError(f'{path.stem}: {node.name}') from exc
                     pending.remove(node)
                     done.add(node)
+            def output(kind, index=0, occurrence=0):
+                node = [n for n in nodes if n.bl_idname==kind][occurrence]
+                return node.outputs[index].sv_get(deepcopy=False)
+            if path.stem=='text_extrusion_and_normals':
+                mesh=output('SvO3TriangleMeshNormalsNode')[0]
+                assert len(mesh.triangles)>0 and mesh.has_vertex_normals()
+            if path.stem=='separate_loose_and_join':
+                parts=output('SvO3TriangleMeshSeparateNode')
+                joined=output('SvO3TriangleMeshJoinNode')[0]
+                assert len(parts)>1 and sum(len(m.triangles) for m in parts)==len(joined.triangles)
+            if path.stem=='crop_and_clip':
+                crop=output('SvO3TriangleMeshCropNode')[0]
+                assert len(crop.triangles)>0
+            if path.stem=='mesh_partition_and_adjacency':
+                counts=output('SvO3TriangleMeshPartitionNode',2)[0]
+                assert len(counts)>1 and max(counts)<=50 and sum(counts)==320
+            if path.stem=='signed_distance_to_isosurface':
+                iso=next(n for n in nodes if n.bl_idname=='SvO3TriangleMeshIsosurfaceNode')
+                assert iso.inputs['Field'].nesting_level==1
+                # Simulate the legacy socket nesting stored in an existing blend.
+                iso.inputs['Field'].nesting_level=2
+                iso.process()
+                assert iso.inputs['Field'].nesting_level==1
+                mesh=output('SvO3TriangleMeshIsosurfaceNode')[0]
+                assert len(mesh.triangles)>0 and np.isfinite(np.asarray(mesh.vertices)).all()
+                assert mesh.has_vertex_normals()
+                original=output('SvO3TriangleMeshSubdivideNode')[0]
+                assert np.ptp(np.asarray(mesh.vertices),axis=0).max()>np.ptp(np.asarray(original.vertices),axis=0).max()
+            if path.stem=='convex_hull_and_bounding_boxes':
+                hull=output('SvO3TriangleMeshConvexHullNode')[0]
+                assert len(hull.triangles)>0 and hull.is_watertight()
+            if path.stem=='decimation_and_surface_error':
+                reference=output('SvO3TriangleMeshSubdivideNode')[0]
+                for i in range(2):
+                    reduced=output('SvO3TriangleMeshSimplifyNode',occurrence=i)[0]
+                    assert 0<len(reduced.triangles)<len(reference.triangles)
+                    assert np.isfinite(output('SvO3TriangleMeshCompareNode',occurrence=i)).all()
+            if path.stem=='uv_atlas_and_texture_roundtrip':
+                mesh=output('SvO3TriangleMeshTextureInNode')[0]
+                assert mesh.has_triangle_uvs() and len(mesh.textures)==1
+                assert np.asarray(mesh.textures[0]).shape==(256,256,3)
             if path.stem in ('point_cloud_density_and_radius','point_cloud_local_analysis'):
                 cloud=next(n for n in nodes if n.bl_idname=='SvO3PointCloudInNode').outputs[0].sv_get(deepcopy=False)[0]
                 assert len(cloud.points)==432
@@ -66,4 +107,4 @@ for category in sorted(root.iterdir()):
                     bpy.data.objects.remove(obj,do_unlink=True)
                     if d and not d.users and isinstance(d,bpy.types.PointCloud):
                         bpy.data.pointclouds.remove(d)
-print('Example library: 30 JSON imports, 27 evaluated workflows')
+print('Example library: 38 JSON imports, 35 evaluated workflows')

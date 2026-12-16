@@ -1,0 +1,229 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Triangle Mesh Primitives": "Frame",
+    "Triangle Mesh Subdivide": "Frame",
+    "Triangle Mesh Partition": "Frame.001",
+    "Triangle Mesh Adjacency": "Frame.001",
+    "Stethoscope MK2": "Frame.001",
+    "Stethoscope MK2.001": "Frame.001",
+    "Triangle Mesh Draw Viewer": "Frame.002",
+    "Triangle Mesh Draw Viewer.001": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Refine a closed icosahedron",
+      "location": [
+        -45,
+        65
+      ],
+      "width": 670,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Primitives": {
+      "bl_idname": "SvO3TriangleMeshPrimitivesNode",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "mode": "ICOSA",
+        "radius": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Subdivide": {
+      "bl_idname": "SvO3TriangleMeshSubdivideNode",
+      "label": "",
+      "location": [
+        290,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "method": "midpoint",
+        "iterations": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Recursive PCA partition and original vertex adjacency",
+      "location": [
+        745,
+        65
+      ],
+      "width": 940,
+      "height": 1050,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Partition": {
+      "bl_idname": "SvO3TriangleMeshPartitionNode",
+      "label": "",
+      "location": [
+        790,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "max_faces": 50
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Adjacency": {
+      "bl_idname": "SvO3TriangleMeshAdjacencyNode",
+      "label": "",
+      "location": [
+        790,
+        -450
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        1080,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2.001": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        1080,
+        -450
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Display spatial parts; compare the full original mesh",
+      "location": [
+        1805,
+        65
+      ],
+      "width": 670,
+      "height": 1030,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        1850,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "show_edges": true,
+        "show_faces": true,
+        "face_color": [
+          0.2,
+          0.66,
+          0.72,
+          1
+        ]
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer.001": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        1850,
+        -450
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "activate": false,
+        "show_edges": true,
+        "face_color": [
+          0.86,
+          0.52,
+          0.24,
+          1
+        ]
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Triangle Mesh Primitives",
+      0,
+      "Triangle Mesh Subdivide",
+      0
+    ],
+    [
+      "Triangle Mesh Subdivide",
+      0,
+      "Triangle Mesh Partition",
+      0
+    ],
+    [
+      "Triangle Mesh Subdivide",
+      0,
+      "Triangle Mesh Adjacency",
+      0
+    ],
+    [
+      "Triangle Mesh Partition",
+      2,
+      "Stethoscope MK2",
+      0
+    ],
+    [
+      "Triangle Mesh Adjacency",
+      1,
+      "Stethoscope MK2.001",
+      0
+    ],
+    [
+      "Triangle Mesh Partition",
+      0,
+      "Triangle Mesh Draw Viewer",
+      0
+    ],
+    [
+      "Triangle Mesh Subdivide",
+      0,
+      "Triangle Mesh Draw Viewer.001",
+      0
+    ]
+  ]
+}
