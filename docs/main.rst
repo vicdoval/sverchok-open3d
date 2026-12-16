@@ -75,6 +75,9 @@ the corresponding Open3D API documentation.
    nodes/triangle_mesh/mesh_raycast_all
    nodes/triangle_mesh/mesh_operations
    nodes/triangle_mesh/mesh_analysis
+   nodes/triangle_mesh/triangle_mesh_bounding_ellipsoid
+   nodes/triangle_mesh/triangle_mesh_normal_map_transform
+   nodes/triangle_mesh/triangle_mesh_tangent_space
    nodes/triangle_mesh/triangle_mesh_ambient_occlusion
    nodes/triangle_mesh/triangle_mesh_project_images
    nodes/triangle_mesh/triangle_mesh_bake_texture
