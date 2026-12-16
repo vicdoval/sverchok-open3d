@@ -31,15 +31,15 @@ class SvO3ImportNode(bpy.types.Node, SverchCustomTreeNode):
     def update_sockets(self, context):
         if not self.inputs or not self.outputs:
             return
-        example = self.source == 'PITTSBURGH_BRIDGE'
+        example = self.source == 'VALENCIA'
         self.inputs['File Path'].hide_safe = example
         self.outputs['O3D Point Cloud'].hide_safe = not example and self.import_type == 'triangle_mesh'
         self.outputs['O3D Triangle Mesh'].hide_safe = example or self.import_type == 'point_cloud'
         updateNode(self, context)
 
     source: EnumProperty(name='Source', items=[
-        ('FILE', 'File', 'Read paths from the File Path socket'),
-        ('PITTSBURGH_BRIDGE', 'Pittsburgh Bridge', 'Bundled CC0 colored scan, no external file required')],
+        ('FILE', 'File', 'Read paths from the File Path socket', 0),
+        ('VALENCIA', 'Valencia', 'Bundled RGB LiDAR-PNOA-cob3 2022-2025 scan, CC BY 4.0, scne.es', 1)],
         default='FILE', update=update_sockets)
     import_type: EnumProperty(
         name="Import",
@@ -74,7 +74,7 @@ class SvO3ImportNode(bpy.types.Node, SverchCustomTreeNode):
         layout.prop(self, 'source')
         if self.source == 'FILE':
             layout.prop(self, 'import_type')
-        if self.source == 'PITTSBURGH_BRIDGE' or self.import_type == 'point_cloud':
+        if self.source == 'VALENCIA' or self.import_type == 'point_cloud':
             layout.prop(self, 'remove_nan_points')
             layout.prop(self, 'remove_infinite_points')
         else:
@@ -89,9 +89,9 @@ class SvO3ImportNode(bpy.types.Node, SverchCustomTreeNode):
         if not any([s.is_linked for s in self.outputs]):
             return
 
-        example = self.source == 'PITTSBURGH_BRIDGE'
+        example = self.source == 'VALENCIA'
         if example:
-            path = Path(__file__).resolve().parents[2] / 'example_data' / 'pittsburgh_bridge.ply'
+            path = Path(__file__).resolve().parents[2] / 'example_data' / 'Valencia.ply'
             if not path.is_file():
                 raise FileNotFoundError(f'Bundled example data not found: {path}')
             files_s = [[str(path)]]

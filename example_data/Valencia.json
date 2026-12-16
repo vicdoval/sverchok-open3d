@@ -1,0 +1,25 @@
+{
+  "license": "CC-BY-4.0",
+  "attribution": "Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es",
+  "source": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12599592",
+  "point_count": 116467,
+  "output_sha256": "9040ee8834c99fc57c25efdcd276a2e008dc967139be3b4117bd7d1aa50141ae",
+  "bounds_local": [
+    [
+      -58.74497925,
+      -104.51499512,
+      -52.457
+    ],
+    [
+      63.01502075,
+      101.94500488,
+      71.44
+    ]
+  ],
+  "modifications": [
+    "Spatial subset",
+    "Reduced point count",
+    "Local coordinates",
+    "Binary PLY conversion"
+  ]
+}
