@@ -11,14 +11,14 @@ addon. Bringing functionalities from the [Open 3d][7] library.
 Features
 --------
 
-The expanded addon contains 88 registered nodes, with native Open3D geometry sockets, reusable raycasting scenes and point cloud spatial indices, and sparse voxel grids.
+The expanded addon contains 91 registered nodes, with native Open3D geometry sockets, reusable raycasting scenes and point cloud spatial indices, and sparse voxel grids.
 
 | Area | Nodes |
 | --- | ---: |
 | Utilities | 3 |
 | Voxel Grid | 8 |
 | Point Cloud | 28 |
-| Triangle Mesh | 49 |
+| Triangle Mesh | 52 |
 
 ### Main workflows
 
