@@ -51,12 +51,18 @@ assert extract_components(o3d.geometry.TriangleMesh(),[],[])==[]
 tree=bpy.data.node_groups.new('Separate loose regression','SverchCustomTreeType')
 try:
     node=tree.nodes.new('SvO3TriangleMeshSeparateNode')
-    parts,nums,sizes=node.process_data([[mesh]])
+    parts,nums,sizes,component_ids,source_faces=node.process_data([[mesh]])
     assert len(parts)==8 and nums==[[12]*8]
     np.testing.assert_allclose(sizes,[[6]*8])
+    assert len(source_faces)==8
+    for i, group in enumerate(source_faces):
+        assert all(component_ids[0][j]==i for j in group)
+    parts,nums,sizes,component_ids,source_faces=node.process_data([[mesh,mesh]])
+    assert len(parts)==16 and min(component_ids[1])==8
     node.join=False
-    parts,nums,sizes=node.process_data([[mesh,mesh]])
+    parts,nums,sizes,component_ids,source_faces=node.process_data([[mesh,mesh]])
     assert len(parts)==2 and len(parts[0])==len(parts[1])==8
+    assert component_ids[0]==component_ids[1] and len(source_faces)==2
     assert len(mesh.vertices)==64 and len(mesh.triangles)==96
 finally:
     bpy.data.node_groups.remove(tree)
