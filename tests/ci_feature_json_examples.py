@@ -69,6 +69,12 @@ for category in sorted(root.iterdir()):
                 counts=output('SvO3TriangleMeshPartitionNode',2)[0]
                 assert len(counts)>1 and max(counts)<=50 and sum(counts)==320
             if path.stem=='signed_distance_to_isosurface':
+                iso=next(n for n in nodes if n.bl_idname=='SvO3TriangleMeshIsosurfaceNode')
+                assert iso.inputs['Field'].nesting_level==1
+                # Simulate the legacy socket nesting stored in an existing blend.
+                iso.inputs['Field'].nesting_level=2
+                iso.process()
+                assert iso.inputs['Field'].nesting_level==1
                 mesh=output('SvO3TriangleMeshIsosurfaceNode')[0]
                 assert len(mesh.triangles)>0 and np.isfinite(np.asarray(mesh.vertices)).all()
                 assert mesh.has_vertex_normals()

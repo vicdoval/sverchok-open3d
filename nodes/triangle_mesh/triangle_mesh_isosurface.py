@@ -87,6 +87,10 @@ class SvO3TriangleMeshIsosurfaceNode(bpy.types.Node, SverchCustomTreeNode, SvRec
             scalar(self, name, prop)
         self.outputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh')
 
+    def pre_setup(self):
+        # Also correct sockets stored in .blend files created before this fix.
+        self.inputs['Field'].nesting_level = 1
+
     def process_data(self, params):
         return [extract_isosurface(field, lo, hi, (nx,ny,nz), level)
                 for field, lo, hi, nx, ny, nz, level in zip(*params)]
