@@ -3,7 +3,7 @@ Triangle Mesh Simplify
 Functionality
 -------------
 
-Reduces Triangle Mesh complexity using one of three methods.
+Reduces Triangle Mesh complexity using one of four methods.
 
 Input
 -----
@@ -19,6 +19,20 @@ Quadric Decimation
 
 **Boundary Weight**
     Weight used to preserve boundaries.
+
+**Limit Error / Maximum Error**
+    Optional finite nonnegative maximum merge error. Disabled uses Open3D's unlimited default.
+
+Quadric Decimation (Tensor)
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Reduction**
+    Fraction of triangles to remove, from zero to less than one.
+
+**Preserve Volume**
+    Enables volume-preserving native decimation. Positive reduction outputs
+    geometry only; no colors, normals, UVs, materials or textures are transferred.
+    Zero reduction returns a full independent copy. No public tensor socket is used.
 
 Vertex Clustering
 ~~~~~~~~~~~~~~~~~

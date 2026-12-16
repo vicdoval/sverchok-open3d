@@ -21,13 +21,20 @@ Ball Pivoting
 ~~~~~~~~~~~~~
 
 **Radius**
-    Ball radius used by the reconstruction.
+    One or more positive ball radii per cloud. Values are sorted and deduplicated
+    before passing to Open3D; ascending radii permit multiple pivoting passes.
 
 Poisson
 ~~~~~~~
 
 **Depth**
     Maximum octree depth used by Poisson reconstruction.
+
+**Use Width / Width**
+    Optional target width of the finest octree cells in model units, instead of Depth.
+
+**Linear Fit**
+    Use linear interpolation to estimate iso-vertex positions.
 
 **Scale**
     Ratio between the reconstruction cube and the sample bounding cube.
