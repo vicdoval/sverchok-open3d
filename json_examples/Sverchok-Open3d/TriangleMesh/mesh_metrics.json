@@ -4,7 +4,7 @@
     "Box": "Frame",
     "Triangulate Mesh": "Frame",
     "Triangle Mesh In": "Frame",
-    "Mesh Analysis": "Frame.001",
+    "Triangle Mesh Analysis": "Frame.001",
     "Stethoscope MK2": "Frame.001",
     "Stethoscope MK2.001": "Frame.001",
     "Stethoscope MK2.002": "Frame.001",
@@ -79,7 +79,7 @@
       "params": {},
       "custom_socket_props": {}
     },
-    "Mesh Analysis": {
+    "Triangle Mesh Analysis": {
       "bl_idname": "SvO3MeshAnalysisNode",
       "label": "",
       "location": [
@@ -173,23 +173,23 @@
     [
       "Triangle Mesh In",
       0,
-      "Mesh Analysis",
+      "Triangle Mesh Analysis",
       0
     ],
     [
-      "Mesh Analysis",
+      "Triangle Mesh Analysis",
       0,
       "Stethoscope MK2",
       0
     ],
     [
-      "Mesh Analysis",
+      "Triangle Mesh Analysis",
       1,
       "Stethoscope MK2.001",
       0
     ],
     [
-      "Mesh Analysis",
+      "Triangle Mesh Analysis",
       2,
       "Stethoscope MK2.002",
       0

@@ -4,10 +4,10 @@
     "Box": "Frame",
     "Triangulate Mesh": "Frame",
     "Triangle Mesh In": "Frame",
-    "Mesh Raycasting Scene": "Frame.001",
+    "Triangle Mesh Raycasting Scene": "Frame.001",
     "Vector P Field": "Frame.001",
     "Vector in": "Frame.001",
-    "Mesh Raycast All Intersections": "Frame.002",
+    "Triangle Mesh Raycast All Intersections": "Frame.002",
     "Stethoscope MK2": "Frame.002",
     "Stethoscope MK2.001": "Frame.002",
     "Stethoscope MK2.002": "Frame.002",
@@ -82,7 +82,7 @@
       "params": {},
       "custom_socket_props": {}
     },
-    "Mesh Raycasting Scene": {
+    "Triangle Mesh Raycasting Scene": {
       "bl_idname": "SvO3MeshRaycastingSceneNode",
       "label": "",
       "location": [
@@ -143,7 +143,7 @@
       "params": {},
       "custom_socket_props": {}
     },
-    "Mesh Raycast All Intersections": {
+    "Triangle Mesh Raycast All Intersections": {
       "bl_idname": "SvO3MeshRaycastAllNode",
       "label": "",
       "location": [
@@ -242,41 +242,41 @@
     [
       "Triangle Mesh In",
       0,
-      "Mesh Raycasting Scene",
+      "Triangle Mesh Raycasting Scene",
       0
     ],
     [
-      "Mesh Raycasting Scene",
+      "Triangle Mesh Raycasting Scene",
       0,
-      "Mesh Raycast All Intersections",
+      "Triangle Mesh Raycast All Intersections",
       0
     ],
     [
       "Vector P Field",
       0,
-      "Mesh Raycast All Intersections",
+      "Triangle Mesh Raycast All Intersections",
       1
     ],
     [
       "Vector in",
       0,
-      "Mesh Raycast All Intersections",
+      "Triangle Mesh Raycast All Intersections",
       2
     ],
     [
-      "Mesh Raycast All Intersections",
+      "Triangle Mesh Raycast All Intersections",
       0,
       "Stethoscope MK2",
       0
     ],
     [
-      "Mesh Raycast All Intersections",
+      "Triangle Mesh Raycast All Intersections",
       2,
       "Stethoscope MK2.001",
       0
     ],
     [
-      "Mesh Raycast All Intersections",
+      "Triangle Mesh Raycast All Intersections",
       3,
       "Stethoscope MK2.002",
       0

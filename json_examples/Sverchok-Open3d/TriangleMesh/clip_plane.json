@@ -4,7 +4,7 @@
     "Box": "Frame",
     "Triangulate Mesh": "Frame",
     "Triangle Mesh In": "Frame",
-    "Mesh Clip Plane": "Frame.001",
+    "Triangle Mesh Clip Plane": "Frame.001",
     "Triangle Mesh Draw Viewer": "Frame.001",
     "Triangle Mesh Draw Viewer.001": "Frame.001"
   },
@@ -77,7 +77,7 @@
       "params": {},
       "custom_socket_props": {}
     },
-    "Mesh Clip Plane": {
+    "Triangle Mesh Clip Plane": {
       "bl_idname": "SvO3MeshClipPlaneNode",
       "label": "",
       "location": [
@@ -150,17 +150,17 @@
     [
       "Triangle Mesh In",
       0,
-      "Mesh Clip Plane",
+      "Triangle Mesh Clip Plane",
       0
     ],
     [
-      "Mesh Clip Plane",
+      "Triangle Mesh Clip Plane",
       0,
       "Triangle Mesh Draw Viewer",
       0
     ],
     [
-      "Mesh Clip Plane",
+      "Triangle Mesh Clip Plane",
       1,
       "Triangle Mesh Draw Viewer.001",
       0

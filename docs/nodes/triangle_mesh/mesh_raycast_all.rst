@@ -1,5 +1,5 @@
-Mesh Raycast All Intersections
-==============================
+Triangle Mesh Raycast All Intersections
+=======================================
 
 Returns every Open3D surface intersection per ray, sorted by increasing ray parameter. Distance is a ray parameter; normalize directions for physical distances. Outputs preserve one list per ray including empty lists for misses. Count is the number of hits. Face Indices are local to the hit mesh, and Mesh Indices identify the original mesh in a combined scene. UV contains triangle barycentric coordinates.
 

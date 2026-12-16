@@ -5,7 +5,7 @@
     "Triangulate Mesh": "Frame",
     "Triangle Mesh In": "Frame",
     "Number Range": "Frame.001",
-    "Mesh Slice Planes": "Frame.001",
+    "Triangle Mesh Slice Planes": "Frame.001",
     "Stethoscope MK2": "Frame.001",
     "Stethoscope MK2.001": "Frame.001"
   },
@@ -97,7 +97,7 @@
       },
       "custom_socket_props": {}
     },
-    "Mesh Slice Planes": {
+    "Triangle Mesh Slice Planes": {
       "bl_idname": "SvO3MeshSliceNode",
       "label": "",
       "location": [
@@ -165,23 +165,23 @@
     [
       "Triangle Mesh In",
       0,
-      "Mesh Slice Planes",
+      "Triangle Mesh Slice Planes",
       0
     ],
     [
       "Number Range",
       0,
-      "Mesh Slice Planes",
+      "Triangle Mesh Slice Planes",
       3
     ],
     [
-      "Mesh Slice Planes",
+      "Triangle Mesh Slice Planes",
       0,
       "Stethoscope MK2",
       0
     ],
     [
-      "Mesh Slice Planes",
+      "Triangle Mesh Slice Planes",
       1,
       "Stethoscope MK2.001",
       0
