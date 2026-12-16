@@ -73,7 +73,7 @@ def format_thickness(result, origins, unit, epsilon):
 class SvO3MeshThicknessNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """First chord through the first hit mesh, assuming exterior ray origins."""
     bl_idname = 'SvO3MeshThicknessNode'
-    bl_label = 'Mesh Thickness'
+    bl_label = 'Triangle Mesh Thickness'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
     geometry_mode: EnumProperty(name='Geometry',items=[

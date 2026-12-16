@@ -9,7 +9,7 @@ from .mesh_spatial_query import resolve_scene, make_combined_scene
 class SvO3MeshRaycastingSceneNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Build a reusable spatial acceleration structure from a triangle mesh."""
     bl_idname = 'SvO3MeshRaycastingSceneNode'
-    bl_label = 'Mesh Raycasting Scene'
+    bl_label = 'Triangle Mesh Raycasting Scene'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
 

@@ -10,7 +10,7 @@ from sverchok_open3d.utils.spatial_fields import O3DScalarField, O3DClosestVecto
 class SvO3MeshScalarFieldNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Distance, signed distance and occupancy as lazy Sverchok scalar fields."""
     bl_idname = 'SvO3MeshScalarFieldNode'
-    bl_label = 'Mesh Spatial Scalar Field'
+    bl_label = 'Triangle Mesh Spatial Scalar Field'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
     geometry_mode: EnumProperty(name='Geometry', items=[

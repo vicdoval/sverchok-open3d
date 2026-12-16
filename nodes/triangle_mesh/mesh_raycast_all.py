@@ -39,7 +39,7 @@ def format_intersections(result, origins, directions, output_numpy):
 class SvO3MeshRaycastAllNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """All surface hits along each ray, sorted by ray parameter."""
     bl_idname = 'SvO3MeshRaycastAllNode'
-    bl_label = 'Mesh Raycast All Intersections'
+    bl_label = 'Triangle Mesh Raycast All Intersections'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
     geometry_mode: EnumProperty(name='Geometry', items=[

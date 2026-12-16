@@ -14,7 +14,7 @@ from sverchok_open3d.utils.spatial_validation import finite_float32, ray_tensor
 class SvO3MeshRaycastNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Cast batches of rays; distances are ray parameters, not normalized."""
     bl_idname = 'SvO3MeshRaycastNode'
-    bl_label = 'Mesh Raycast'
+    bl_label = 'Triangle Mesh Raycast'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
     geometry_mode: EnumProperty(name='Geometry', items=[

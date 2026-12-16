@@ -64,7 +64,7 @@ def slice_mesh(mesh, point, normal, offsets):
 class SvO3MeshSliceNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Extract parallel planar sections as Sverchok vertices and edges."""
     bl_idname = 'SvO3MeshSliceNode'
-    bl_label = 'Mesh Slice Planes'
+    bl_label = 'Triangle Mesh Slice Planes'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
     output_numpy: BoolProperty(name='Output NumPy', default=False, update=updateNode)
