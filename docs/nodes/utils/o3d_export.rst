@@ -10,7 +10,9 @@ Inputs
 ------
 
 **Folder Path**
-    Destination folder.
+    Destination folder (must already exist). A trailing path separator is not
+    required. Blender-relative paths are resolved before writing. If multiple
+    folder paths are supplied, the first is used.
 
 **O3D Point Cloud**
     Point Clouds to export when **Export** is set to **Point Cloud**.
@@ -25,7 +27,9 @@ Parameters
     Selects Point Cloud or Triangle Mesh output.
 
 **Base Name**
-    Base file name. Objects are numbered sequentially.
+    Base file name, without directory components. Objects are numbered
+    sequentially from 00000. Existing files of the same name may be overwritten.
+    An empty name uses the geometry-specific default.
 
 **Write Ascii**
     Writes ASCII where supported by the selected Open3D writer.
@@ -58,3 +62,7 @@ Open3D Reference
 
 * `open3d.io.write_point_cloud <https://www.open3d.org/docs/latest/python_api/open3d.io.write_point_cloud.html>`_
 * `open3d.io.write_triangle_mesh <https://www.open3d.org/docs/latest/python_api/open3d.io.write_triangle_mesh.html>`_
+
+An export reports success only if every Open3D write succeeds. A failed
+write stops the operation and reports the failing path; previously written
+files are not removed. Export is manual, not triggered by graph evaluation.
