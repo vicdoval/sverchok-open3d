@@ -31,8 +31,9 @@ Parameters
     sequentially from 00000. Existing files of the same name may be overwritten.
     An empty name uses the geometry-specific default.
 
-**Write Ascii**
-    Writes ASCII where supported by the selected Open3D writer.
+**Write ASCII**
+    Writes human-readable text where supported. Disabled by default; binary
+    PLY is usually smaller and faster.
 
 **Compressed**
     Requests compressed output where supported.

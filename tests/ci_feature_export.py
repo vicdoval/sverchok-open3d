@@ -20,7 +20,7 @@ try:
     cloud = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(coords))
     cloud.paint_uniform_color([1,0,0])
     mesh = o3d.geometry.TriangleMesh.create_box()
-    node.write_ascii = False
+    assert not node.write_ascii
     node.compressed = False
 
     def invoke(**kwargs):

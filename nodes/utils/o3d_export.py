@@ -65,7 +65,7 @@ class SvO3ExportNode(bpy.types.Node, SverchCustomTreeNode):
     write_ascii: BoolProperty(
         name="Write ASCII",
         description="Write human-readable text instead of binary data where supported; binary PLY is usually smaller and faster",
-        default=True,
+        default=False,
         update=updateNode)
     compressed: BoolProperty(
         name="Compressed",
