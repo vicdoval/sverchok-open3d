@@ -75,6 +75,12 @@ the corresponding Open3D API documentation.
    nodes/triangle_mesh/mesh_raycast_all
    nodes/triangle_mesh/mesh_operations
    nodes/triangle_mesh/mesh_analysis
+   nodes/triangle_mesh/triangle_mesh_ambient_occlusion
+   nodes/triangle_mesh/triangle_mesh_project_images
+   nodes/triangle_mesh/triangle_mesh_bake_texture
+   nodes/triangle_mesh/triangle_mesh_texture_out
+   nodes/triangle_mesh/triangle_mesh_texture_in
+   nodes/triangle_mesh/triangle_mesh_paint
    nodes/triangle_mesh/triangle_mesh_normals
    nodes/triangle_mesh/triangle_mesh_isosurface
    nodes/triangle_mesh/triangle_mesh_primitives

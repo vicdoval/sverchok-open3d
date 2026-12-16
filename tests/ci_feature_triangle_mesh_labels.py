@@ -16,7 +16,7 @@ def ids(config):
 tree=bpy.data.node_groups.new('Triangle Mesh naming CI','SverchCustomTreeType')
 try:
     node_ids=list(ids(nodes_index()))
-    assert len(node_ids)==43, node_ids
+    assert len(node_ids)==49, node_ids
     for node_id in node_ids:
         node=tree.nodes.new(node_id)
         assert node.bl_label.startswith('Triangle Mesh '), (node_id,node.bl_label)
