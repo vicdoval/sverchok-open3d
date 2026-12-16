@@ -15,7 +15,7 @@ Parameters
 ----------
 
 **Source**
-    File reads the linked file paths. Pittsburgh Bridge reads the bundled CC0 example scan from the installed add-on directory, without external paths or a network connection.
+    File reads the linked file paths. Valencia reads the bundled CC BY 4.0 example scan from the installed add-on directory, without external paths or a network connection.
 
 **Import**
     Selects **Point Cloud** or **Triangle Mesh**.
@@ -46,6 +46,15 @@ Outputs
 
 **O3D Triangle Mesh**
     Visible when importing Triangle Meshes.
+
+Bundled Valencia data
+---------------------
+
+Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 `scne.es <https://www.scne.es/>`_.
+The uploaded asset is a reduced spatial subset in local coordinates, converted
+to colored PLY. See the `data attribution <../../../example_data/LICENSE.md>`_,
+`original CNIG record <https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12599592>`_
+and `CC BY 4.0 license <https://creativecommons.org/licenses/by/4.0/>`_.
 
 Open3D Reference
 ----------------
