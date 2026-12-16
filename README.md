@@ -20,6 +20,8 @@ The expanded addon contains 92 registered nodes, with native Open3D geometry soc
 | Point Cloud | 29 |
 | Triangle Mesh | 52 |
 
+See the [node menu guide](docs/node_menu.md) for the Point Cloud and Triangle Mesh submenus.
+
 ### Main workflows
 
 - Point cloud processing: sampling, filtering, local PCA, density, FPFH, matching, ICP and global registration.
