@@ -29,6 +29,7 @@ the corresponding Open3D API documentation.
    nodes/point_cloud/point_cloud_object_viewer
    nodes/point_cloud/point_cloud_downsample
    nodes/point_cloud/point_cloud_mask
+   nodes/point_cloud/point_cloud_crop
    nodes/point_cloud/point_cloud_join
    nodes/point_cloud/point_cloud_calc_normals
    nodes/point_cloud/point_cloud_orient_normals

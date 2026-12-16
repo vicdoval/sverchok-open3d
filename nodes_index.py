@@ -26,6 +26,7 @@ def nodes_index():
                     ("point_cloud.point_cloud_outlier_removal", "SvO3PointCloudOutlierRemovalNode"),
                     ("point_cloud.point_cloud_smooth", "SvO3PointCloudSmoothNode"),
                     ("point_cloud.point_cloud_mask", "SvO3PointCloudMaskNode"),
+                    ("point_cloud.point_cloud_crop", "SvO3PointCloudCropNode"),
                     ("point_cloud.point_cloud_join", "SvO3PointCloudJoinNode"),
                     ("point_cloud.point_cloud_calc_normals", "SvO3PointCloudCalcNormalsNode"),
                     ("point_cloud.point_cloud_orient_normals", "SvO3PointCloudOrientNormalsNode"),
