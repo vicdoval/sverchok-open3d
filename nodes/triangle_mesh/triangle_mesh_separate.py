@@ -76,6 +76,8 @@ class SvO3TriangleMeshSeparateNode(bpy.types.Node, SverchCustomTreeNode, SvRecur
         self.outputs.new('SvO3TriangleMeshSocket', "O3D Triangle Mesh")
         self.outputs.new('SvStringsSocket', "Num of Triangles")
         self.outputs.new('SvStringsSocket', "Area")
+        self.outputs.new('SvStringsSocket', 'Component IDs')
+        self.outputs.new('SvStringsSocket', 'Source Face Indices')
 
 
     def draw_buttons(self, context, layout):
@@ -84,10 +86,22 @@ class SvO3TriangleMeshSeparateNode(bpy.types.Node, SverchCustomTreeNode, SvRecur
 
     def process_data(self, params):
 
-        mesh_out, area_out, number_out = [], [], []
+        mesh_out, area_out, number_out, labels_out, face_ids_out = [], [], [], [], []
+        offset = 0
         for mesh in params[0]:
             meshes = []
             indexes, number, area = mesh.cluster_connected_triangles()
+            labels = np.asarray(indexes,dtype=np.int64)
+            counts = np.asarray(number,dtype=np.int64)
+            labels_out.append((labels + offset if self.join else labels).tolist())
+            # Stable grouping in O(F log F), never scan all faces once per component.
+            order = np.argsort(labels, kind='stable')
+            groups = np.split(order,np.cumsum(counts)[:-1]) if len(counts) else []
+            if self.join:
+                face_ids_out.extend(group.tolist() for group in groups)
+                offset += len(counts)
+            else:
+                face_ids_out.append([group.tolist() for group in groups])
             if self.join:
                 area_out.extend(np.asarray(area).tolist())
                 number_out.extend(np.asarray(number).tolist())
@@ -104,9 +118,9 @@ class SvO3TriangleMeshSeparateNode(bpy.types.Node, SverchCustomTreeNode, SvRecur
                 mesh_out.append(meshes)
 
         if self.join:
-            return mesh_out, [number_out], [area_out]
+            return mesh_out, [number_out], [area_out], labels_out, face_ids_out
 
-        return mesh_out, number_out, area_out
+        return mesh_out, number_out, area_out, labels_out, face_ids_out
 
 
 

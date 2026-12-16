@@ -13,7 +13,9 @@ class SvO3MeshAnalysisNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode
 
     names = ('Area', 'Volume', 'Watertight', 'Edge Manifold',
              'Vertex Manifold', 'Orientable', 'Self Intersecting',
-             'Boundary Edges', 'Non-Manifold Edges', 'Euler Characteristic')
+             'Boundary Edges', 'Non-Manifold Edges', 'Euler Characteristic',
+             'Non-Manifold Vertices', 'Boundary Vertex Mask', 'Non-Manifold Vertex Mask',
+             'Intersecting Face Pairs', 'Intersecting Face Mask')
 
     def sv_init(self, context):
         self.inputs.new('SvO3TriangleMeshSocket', 'O3D Triangle Mesh').is_mandatory = True
@@ -45,7 +47,7 @@ class SvO3MeshAnalysisNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode
                 row[5] = mesh.is_orientable()
             if needed[6]:
                 row[6] = mesh.is_self_intersecting()
-            if needed[7] or needed[8] or needed[9]:
+            if any(needed[i] for i in (7,8,9,11)):
                 triangles = np.asarray(mesh.triangles)
                 edges = np.concatenate((triangles[:, [0,1]], triangles[:, [1,2]], triangles[:, [2,0]]))
                 edges.sort(axis=1)
@@ -53,6 +55,22 @@ class SvO3MeshAnalysisNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode
                 row[7] = unique[counts == 1].tolist()
                 row[8] = unique[counts > 2].tolist()
                 row[9] = len(mesh.vertices) - len(unique) + len(triangles)
+                if needed[11]:
+                    mask = np.zeros(len(mesh.vertices),dtype=bool)
+                    mask[unique[counts == 1].ravel()] = True
+                    row[11] = mask.tolist()
+            if needed[10] or needed[12]:
+                ids = np.asarray(mesh.get_non_manifold_vertices(),dtype=np.int64)
+                row[10] = ids.tolist()
+                mask = np.zeros(len(mesh.vertices),dtype=bool)
+                mask[ids] = True
+                row[12] = mask.tolist()
+            if needed[13] or needed[14]:
+                pairs = np.asarray(mesh.get_self_intersecting_triangles(),dtype=np.int64).reshape(-1,2)
+                row[13] = pairs.tolist()
+                mask = np.zeros(len(mesh.triangles),dtype=bool)
+                mask[pairs.ravel()] = True
+                row[14] = mask.tolist()
             for out, value in zip(outputs, row):
                 out.append(value)
         return outputs

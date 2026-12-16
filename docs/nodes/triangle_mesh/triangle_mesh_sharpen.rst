@@ -35,3 +35,8 @@ Open3D Reference
 ----------------
 
 * `TriangleMesh.filter_sharpen <https://www.open3d.org/docs/latest/python_api/open3d.geometry.TriangleMesh.html#open3d.geometry.TriangleMesh.filter_sharpen>`_
+
+Filter Scope (All, Vertices, Colors, Normals) selects vertex attributes to filter.
+Topology, UVs, textures and material IDs are preserved on an independent copy.
+Face normals are recomputed when positions change if present. Vertex normals
+outside the selected scope may need recalculation after deformation.

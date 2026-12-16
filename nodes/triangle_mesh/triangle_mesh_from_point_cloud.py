@@ -37,7 +37,13 @@ class SvO3TriangleMeshFromPointCloudNode(bpy.types.Node, SverchCustomTreeNode, S
         self.inputs['Depth'].hide_safe = self.method != 'POISSON'
         self.inputs['Scale'].hide_safe = self.method != 'POISSON'
         self.inputs['Density filter'].hide_safe = self.method != 'POISSON'
+        self.inputs['Width'].hide_safe = self.method != 'POISSON' or not self.use_width
+        self.inputs['Depth'].hide_safe = self.method != 'POISSON' or self.use_width
         updateNode(self, context)
+
+    use_width: BoolProperty(name='Use Width', default=False, update=update_sockets)
+    width_poisson: FloatProperty(name='Width', default=0.1, min=0, update=updateNode)
+    linear_fit: BoolProperty(name='Linear Fit', default=False, update=updateNode)
 
     method: EnumProperty(
         name="Method",
@@ -87,8 +93,7 @@ class SvO3TriangleMeshFromPointCloudNode(bpy.types.Node, SverchCustomTreeNode, S
         alpha.pre_processing = 'ONE_ITEM'
         radius = self.inputs.new('SvStringsSocket', "Radius")
         radius.prop_name = 'radius'
-        radius.nesting_level = 1
-        radius.pre_processing = 'ONE_ITEM'
+        radius.nesting_level = 2
         depth = self.inputs.new('SvStringsSocket', "Depth")
         depth.prop_name = 'depth'
         depth.nesting_level = 1
@@ -101,6 +106,11 @@ class SvO3TriangleMeshFromPointCloudNode(bpy.types.Node, SverchCustomTreeNode, S
         density_filter.prop_name = 'density_filter'
         density_filter.pre_processing = 'ONE_ITEM'
         density_filter.nesting_level = 1
+        width = self.inputs.new('SvStringsSocket', 'Width')
+        width.prop_name = 'width_poisson'
+        width.nesting_level = 1
+        width.pre_processing = 'ONE_ITEM'
+        width.hide_safe = True
         self.inputs['Alpha'].hide_safe = True
         self.inputs['Radius'].hide_safe = True
 
@@ -109,6 +119,9 @@ class SvO3TriangleMeshFromPointCloudNode(bpy.types.Node, SverchCustomTreeNode, S
 
     def draw_buttons(self, context, layout):
         layout.prop(self, 'method')
+        if self.method == 'POISSON':
+            layout.prop(self, 'use_width')
+            layout.prop(self, 'linear_fit')
 
     def draw_buttons_ext(self, context, layout):
         layout.prop(self, 'list_match')
@@ -123,7 +136,9 @@ class SvO3TriangleMeshFromPointCloudNode(bpy.types.Node, SverchCustomTreeNode, S
     def process_data(self, params):
 
         omesh, ovals = [], []
-        for pcd, alpha, radius, depth, scale, density_filter in zip(*params):
+        if len(params) == 6:
+            params = [*params, [self.width_poisson]*len(params[0])]
+        for pcd, alpha, radius, depth, scale, density_filter, width in zip(*params):
             vals = []
             points = np.asarray(pcd.points)
             if not np.isfinite(points).all():
@@ -150,12 +165,13 @@ class SvO3TriangleMeshFromPointCloudNode(bpy.types.Node, SverchCustomTreeNode, S
                 if not np.isfinite(lengths).all() or np.any(lengths==0):
                     raise ValueError('Reconstruction requires finite nonzero normals')
                 if self.method == 'BALL_PIVOTING':
-                    if not np.isfinite(radius) or radius <= 0:
-                        raise ValueError('Radius must be finite and positive')
-                    radi = o3d.utility.DoubleVector([float(radius)])
+                    radii = np.asarray(radius,dtype=float).reshape(-1)
+                    if not len(radii) or not np.isfinite(radii).all() or np.any(radii <= 0):
+                        raise ValueError('Radii must be finite and positive')
+                    radi = o3d.utility.DoubleVector(np.unique(radii).tolist())
                     mesh = o3d.geometry.TriangleMesh.create_from_point_cloud_ball_pivoting(pcd,radi)
                 else:
-                    if not np.isfinite(depth) or depth < 2 or depth != int(depth):
+                    if not self.use_width and (not np.isfinite(depth) or depth < 2 or depth != int(depth)):
                         raise ValueError('Poisson Depth must be an integer >= 2')
                     if not np.isfinite(scale) or scale <= 0:
                         raise ValueError('Poisson Scale must be finite and positive')
@@ -163,8 +179,13 @@ class SvO3TriangleMeshFromPointCloudNode(bpy.types.Node, SverchCustomTreeNode, S
                         raise ValueError('Min Density must be finite and nonnegative')
                     if self.n_threads != -1 and self.n_threads < 1:
                         raise ValueError('Processing Threads must be -1 or positive')
+                    if self.use_width and (not np.isfinite(width) or width <= 0):
+                        raise ValueError('Poisson Width must be finite and positive')
+                    # Open3D documents width as ignored when depth is specified.
                     mesh, vals = o3d.geometry.TriangleMesh.create_from_point_cloud_poisson(
-                        pcd,depth=int(depth),scale=float(scale),n_threads=self.n_threads)
+                        pcd,depth=0 if self.use_width else int(depth),
+                        width=float(width) if self.use_width else 0.0,scale=float(scale),
+                        linear_fit=self.linear_fit,n_threads=self.n_threads)
                     vals = np.asarray(vals).copy()
                     if density_filter > 0:
                         mask = vals < density_filter
