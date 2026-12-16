@@ -1,0 +1,169 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Triangle Mesh Text": "Frame",
+    "Triangle Mesh Extrude": "Frame.001",
+    "Triangle Mesh Normals": "Frame.001",
+    "Triangle Mesh Draw Viewer": "Frame.002",
+    "Triangle Mesh Draw Viewer.001": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Editable text profile — Depth 0 creates a planar triangulated surface",
+      "location": [
+        -45,
+        65
+      ],
+      "width": 660,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Text": {
+      "bl_idname": "SvO3TriangleMeshTextNode",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "text": "Open3D",
+        "depth": 0
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Linear extrusion and surface normals",
+      "location": [
+        735,
+        65
+      ],
+      "width": 910,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Extrude": {
+      "bl_idname": "SvO3TriangleMeshExtrudeNode",
+      "label": "",
+      "location": [
+        780,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "scale": 0.7,
+        "capping": true
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Normals": {
+      "bl_idname": "SvO3TriangleMeshNormalsNode",
+      "label": "",
+      "location": [
+        1070,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "mode": "BOTH"
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Toggle the profile or inspect the solid",
+      "location": [
+        1755,
+        65
+      ],
+      "width": 680,
+      "height": 1030,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        1800,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "shade_mode": "facet",
+        "face_color": [
+          0.14,
+          0.55,
+          0.83,
+          1
+        ]
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer.001": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        1800,
+        -450
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "activate": false,
+        "show_edges": true,
+        "show_faces": false,
+        "edge_color": [
+          1,
+          0.64,
+          0.18,
+          1
+        ]
+      },
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Triangle Mesh Text",
+      0,
+      "Triangle Mesh Extrude",
+      0
+    ],
+    [
+      "Triangle Mesh Extrude",
+      0,
+      "Triangle Mesh Normals",
+      0
+    ],
+    [
+      "Triangle Mesh Normals",
+      0,
+      "Triangle Mesh Draw Viewer",
+      0
+    ],
+    [
+      "Triangle Mesh Text",
+      0,
+      "Triangle Mesh Draw Viewer.001",
+      0
+    ]
+  ]
+}

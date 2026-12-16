@@ -1,0 +1,235 @@
+{
+  "export_version": "0.10",
+  "framed_nodes": {
+    "Triangle Mesh Primitives": "Frame",
+    "Triangle Mesh Subdivide": "Frame",
+    "Triangle Mesh Spatial Scalar Field": "Frame.001",
+    "Triangle Mesh Isosurface": "Frame.001",
+    "Triangle Mesh Draw Viewer": "Frame.002",
+    "Triangle Mesh Draw Viewer.001": "Frame.002",
+    "Triangle Mesh Analysis": "Frame.002",
+    "Stethoscope MK2": "Frame.002"
+  },
+  "groups": {},
+  "nodes": {
+    "Frame": {
+      "bl_idname": "NodeFrame",
+      "label": "01 · Closed reference mesh — stays inside the sampling bounds",
+      "location": [
+        -45,
+        65
+      ],
+      "width": 960,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Primitives": {
+      "bl_idname": "SvO3TriangleMeshPrimitivesNode",
+      "label": "",
+      "location": [
+        0,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "mode": "ICOSA",
+        "radius": 0.55
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Subdivide": {
+      "bl_idname": "SvO3TriangleMeshSubdivideNode",
+      "label": "",
+      "location": [
+        290,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "method": "loop",
+        "iterations": 2
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.001": {
+      "bl_idname": "NodeFrame",
+      "label": "02 · Reuse the signed-distance field to extract a 0.12-unit offset",
+      "location": [
+        1035,
+        65
+      ],
+      "width": 940,
+      "height": 600,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Spatial Scalar Field": {
+      "bl_idname": "SvO3MeshScalarFieldNode",
+      "label": "",
+      "location": [
+        1080,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "mode": "SIGNED",
+        "samples": 3
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Isosurface": {
+      "bl_idname": "SvO3TriangleMeshIsosurfaceNode",
+      "label": "",
+      "location": [
+        1370,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "resolution_x": 48,
+        "resolution_y": 48,
+        "resolution_z": 48,
+        "level": 0.12
+      },
+      "custom_socket_props": {}
+    },
+    "Frame.002": {
+      "bl_idname": "NodeFrame",
+      "label": "03 · Inspect the offset shell and its area",
+      "location": [
+        2095,
+        65
+      ],
+      "width": 970,
+      "height": 1050,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        2140,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "show_edges": false,
+        "face_color": [
+          0.15,
+          0.59,
+          0.78,
+          1
+        ],
+        "shade_mode": "smooth"
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Draw Viewer.001": {
+      "bl_idname": "SvO3TriangleMeshDrawViewerNode",
+      "label": "",
+      "location": [
+        2140,
+        -450
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {
+        "activate": false,
+        "show_edges": true,
+        "face_color": [
+          0.89,
+          0.52,
+          0.24,
+          1
+        ]
+      },
+      "custom_socket_props": {}
+    },
+    "Triangle Mesh Analysis": {
+      "bl_idname": "SvO3MeshAnalysisNode",
+      "label": "",
+      "location": [
+        2430,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    },
+    "Stethoscope MK2": {
+      "bl_idname": "SvStethoscopeNodeMK2",
+      "label": "",
+      "location": [
+        2720,
+        0
+      ],
+      "width": 210,
+      "height": 100,
+      "hide": false,
+      "params": {},
+      "custom_socket_props": {}
+    }
+  },
+  "update_lists": [
+    [
+      "Triangle Mesh Primitives",
+      0,
+      "Triangle Mesh Subdivide",
+      0
+    ],
+    [
+      "Triangle Mesh Subdivide",
+      0,
+      "Triangle Mesh Spatial Scalar Field",
+      0
+    ],
+    [
+      "Triangle Mesh Spatial Scalar Field",
+      0,
+      "Triangle Mesh Isosurface",
+      0
+    ],
+    [
+      "Triangle Mesh Isosurface",
+      0,
+      "Triangle Mesh Draw Viewer",
+      0
+    ],
+    [
+      "Triangle Mesh Subdivide",
+      0,
+      "Triangle Mesh Draw Viewer.001",
+      0
+    ],
+    [
+      "Triangle Mesh Isosurface",
+      0,
+      "Triangle Mesh Analysis",
+      0
+    ],
+    [
+      "Triangle Mesh Analysis",
+      0,
+      "Stethoscope MK2",
+      0
+    ]
+  ]
+}
