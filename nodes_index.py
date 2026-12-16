@@ -82,6 +82,10 @@ def nodes_index():
                     ("triangle_mesh.mesh_clip_plane", "SvO3MeshClipPlaneNode"),
                     ("triangle_mesh.mesh_fill_holes", "SvO3MeshFillHolesNode"),
                     ("triangle_mesh.mesh_analysis", "SvO3MeshAnalysisNode"),
+                    ("triangle_mesh.triangle_mesh_adjacency", "SvO3TriangleMeshAdjacencyNode"),
+                    ("triangle_mesh.triangle_mesh_partition", "SvO3TriangleMeshPartitionNode"),
+                    ("triangle_mesh.triangle_mesh_compare", "SvO3TriangleMeshCompareNode"),
+                    ("triangle_mesh.triangle_mesh_convex_hull", "SvO3TriangleMeshConvexHullNode"),
                     ("triangle_mesh.mesh_slice", "SvO3MeshSliceNode"),
                 ]},
             ]}]

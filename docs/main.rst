@@ -75,6 +75,10 @@ the corresponding Open3D API documentation.
    nodes/triangle_mesh/mesh_raycast_all
    nodes/triangle_mesh/mesh_operations
    nodes/triangle_mesh/mesh_analysis
+   nodes/triangle_mesh/triangle_mesh_adjacency
+   nodes/triangle_mesh/triangle_mesh_partition
+   nodes/triangle_mesh/triangle_mesh_compare
+   nodes/triangle_mesh/triangle_mesh_convex_hull
    nodes/triangle_mesh/mesh_slice
 
 Open3D

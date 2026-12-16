@@ -70,6 +70,10 @@ NODE_ICONS = {
     'SvO3MeshClipPlaneNode': "AXIS_SIDE",
     'SvO3MeshFillHolesNode': "MESH_PLANE",
     'SvO3MeshAnalysisNode': "INFO",
+    'SvO3TriangleMeshAdjacencyNode': "MESH_DATA",
+    'SvO3TriangleMeshPartitionNode': "GROUP",
+    'SvO3TriangleMeshCompareNode': "DRIVER_DISTANCE",
+    'SvO3TriangleMeshConvexHullNode': "MESH_ICOSPHERE",
     'SvO3MeshSliceNode': "MOD_WIREFRAME",
 }
 
