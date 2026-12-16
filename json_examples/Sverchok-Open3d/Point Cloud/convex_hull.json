@@ -10,7 +10,7 @@
   "nodes": {
     "Frame": {
       "bl_idname": "NodeFrame",
-      "label": "01 \u00b7 Pittsburgh Bridge \u2014 bundled real RGB scan (CC0), centered and reduced",
+      "label": "01 · Valencia — reduced RGB LiDAR scan (CC BY 4.0, scne.es)",
       "location": [
         -35,
         65
@@ -23,7 +23,7 @@
     },
     "Frame.001": {
       "bl_idname": "NodeFrame",
-      "label": "02 \u00b7 Convex hull \u2014 compare the enclosing mesh and original points",
+      "label": "02 · Convex hull — compare the enclosing mesh and original points",
       "location": [
         965,
         65
@@ -90,7 +90,7 @@
       "height": 100,
       "hide": false,
       "params": {
-        "source": "PITTSBURGH_BRIDGE"
+        "source": "VALENCIA"
       },
       "custom_socket_props": {}
     }

@@ -71,6 +71,18 @@ for category in sorted(root.iterdir()):
             if path.stem=='signed_distance_to_isosurface':
                 mesh=output('SvO3TriangleMeshIsosurfaceNode')[0]
                 assert len(mesh.triangles)>0 and np.isfinite(np.asarray(mesh.vertices)).all()
+                assert mesh.has_vertex_normals()
+                original=output('SvO3TriangleMeshSubdivideNode')[0]
+                assert np.ptp(np.asarray(mesh.vertices),axis=0).max()>np.ptp(np.asarray(original.vertices),axis=0).max()
+            if path.stem=='convex_hull_and_bounding_boxes':
+                hull=output('SvO3TriangleMeshConvexHullNode')[0]
+                assert len(hull.triangles)>0 and hull.is_watertight()
+            if path.stem=='decimation_and_surface_error':
+                reference=output('SvO3TriangleMeshSubdivideNode')[0]
+                for i in range(2):
+                    reduced=output('SvO3TriangleMeshSimplifyNode',occurrence=i)[0]
+                    assert 0<len(reduced.triangles)<len(reference.triangles)
+                    assert np.isfinite(output('SvO3TriangleMeshCompareNode',occurrence=i)).all()
             if path.stem=='uv_atlas_and_texture_roundtrip':
                 mesh=output('SvO3TriangleMeshTextureInNode')[0]
                 assert mesh.has_triangle_uvs() and len(mesh.textures)==1

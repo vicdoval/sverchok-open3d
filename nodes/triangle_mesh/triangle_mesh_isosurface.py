@@ -77,7 +77,9 @@ class SvO3TriangleMeshIsosurfaceNode(bpy.types.Node, SverchCustomTreeNode, SvRec
     level: FloatProperty(name='Iso Value', default=0, update=updateNode)
 
     def sv_init(self, context):
-        self.inputs.new('SvScalarFieldSocket', 'Field').is_mandatory = True
+        field = self.inputs.new('SvScalarFieldSocket', 'Field')
+        field.is_mandatory = True
+        field.nesting_level = 1
         vector(self, 'Min', (-1,-1,-1))
         vector(self, 'Max', (1,1,1))
         for name, prop in [('Samples X','resolution_x'),('Samples Y','resolution_y'),

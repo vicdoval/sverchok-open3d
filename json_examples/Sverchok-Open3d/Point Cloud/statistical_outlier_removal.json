@@ -11,7 +11,7 @@
   "nodes": {
     "Frame": {
       "bl_idname": "NodeFrame",
-      "label": "01 \u00b7 Pittsburgh Bridge \u2014 bundled real RGB scan (CC0), centered and reduced",
+      "label": "01 · Valencia — reduced RGB LiDAR scan (CC BY 4.0, scne.es)",
       "location": [
         -35,
         65
@@ -24,7 +24,7 @@
     },
     "Frame.001": {
       "bl_idname": "NodeFrame",
-      "label": "02 \u00b7 Statistical filtering \u2014 inspect the retained points and outliers",
+      "label": "02 · Statistical filtering — inspect the retained points and outliers",
       "location": [
         965,
         65
@@ -79,10 +79,10 @@
         "activate": false,
         "use_colors": false,
         "point_color": [
-          1.0,
+          1,
           0.15,
           0.05,
-          1.0
+          1
         ]
       },
       "custom_socket_props": {}
@@ -111,7 +111,7 @@
       "height": 100,
       "hide": false,
       "params": {
-        "source": "PITTSBURGH_BRIDGE"
+        "source": "VALENCIA"
       },
       "custom_socket_props": {}
     }

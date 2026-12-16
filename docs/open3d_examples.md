@@ -2,7 +2,9 @@
 
 Open **Examples → Sverchok-Open3d** to find the three categories.
 
-Thirty-eight self-contained examples, organized by workflow. New graphs use the normal Blender node names and explanatory frames, rather than renaming individual nodes. Toggle overlapping comparison viewers to inspect alternatives. No external scan files are needed. Six Point Cloud examples use the bundled [Pittsburgh Bridge scan](../example_data/LICENSE.md); the others retain synthetic inputs for controlled comparisons.
+Thirty-eight self-contained examples, organized by workflow. New graphs use the normal Blender node names and explanatory frames, rather than renaming individual nodes. Toggle overlapping comparison viewers to inspect alternatives. No external scan files are needed. Six Point Cloud examples use the bundled [Valencia LiDAR scan](../example_data/LICENSE.md); the others retain synthetic inputs for controlled comparisons.
+
+**Data attribution:** Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 [scne.es](https://www.scne.es/). See [source, license and modifications](../example_data/LICENSE.md).
 
 ## TriangleMesh
 
@@ -27,7 +29,7 @@ Thirty-eight self-contained examples, organized by workflow. New graphs use the 
 
 - [uniform_and_voxel_downsample](../json_examples/Sverchok-Open3d/Point%20Cloud/uniform_and_voxel_downsample.json): Compare uniform index sampling with spatial voxel averaging.
 - [estimate_and_orient_normals](../json_examples/Sverchok-Open3d/Point%20Cloud/estimate_and_orient_normals.json): Estimate and consistently orient normals on a real scan.
-- [statistical_outlier_removal](../json_examples/Sverchok-Open3d/Point%20Cloud/statistical_outlier_removal.json): Compare inliers and outliers of the real bridge scan.
+- [statistical_outlier_removal](../json_examples/Sverchok-Open3d/Point%20Cloud/statistical_outlier_removal.json): Compare inliers and outliers of the real Valencia scan.
 - [dbscan_clusters](../json_examples/Sverchok-Open3d/Point%20Cloud/dbscan_clusters.json): Detect connected clusters using radius and minimum density.
 - [ransac_plane_segmentation](../json_examples/Sverchok-Open3d/Point%20Cloud/ransac_plane_segmentation.json): Extract up to four reproducible dominant planes and compare colored inliers with the residual scan.
 - [farthest_point_sampling](../json_examples/Sverchok-Open3d/Point%20Cloud/farthest_point_sampling.json): Select a spatially distributed subset of points.

@@ -21,6 +21,7 @@ NODE_ICONS = {
     'SvO3PointCloudOutlierRemovalNode': "FILTER",
     'SvO3PointCloudSmoothNode': "MOD_SMOOTH",
     'SvO3PointCloudMaskNode': "MOD_MASK",
+    'SvO3PointCloudCropNode': "MOD_MASK",
     'SvO3PointCloudJoinNode': "AUTOMERGE_ON",
     'SvO3PointCloudCalcNormalsNode': "NORMALS_VERTEX",
     'SvO3PointCloudOrientNormalsNode': "ORIENTATION_NORMAL",
