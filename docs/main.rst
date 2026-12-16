@@ -75,6 +75,10 @@ the corresponding Open3D API documentation.
    nodes/triangle_mesh/mesh_raycast_all
    nodes/triangle_mesh/mesh_operations
    nodes/triangle_mesh/mesh_analysis
+   nodes/triangle_mesh/triangle_mesh_normals
+   nodes/triangle_mesh/triangle_mesh_isosurface
+   nodes/triangle_mesh/triangle_mesh_primitives
+   nodes/triangle_mesh/triangle_mesh_text
    nodes/triangle_mesh/triangle_mesh_crop
    nodes/triangle_mesh/triangle_mesh_bounding_box
    nodes/triangle_mesh/triangle_mesh_extrude

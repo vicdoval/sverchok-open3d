@@ -32,11 +32,19 @@ class SvO3TriangleMeshSmoothNode(bpy.types.Node, SverchCustomTreeNode, SvRecursi
         ('taubin', "Taubin", "Smooth mesh using Taubin algorithm", 2),
     ]
 
+    def update_sockets(self, context):
+        if 'Lambda' in self.inputs:
+            self.inputs['Lambda'].hide_safe = self.method == 'simple'
+            self.inputs['Mu'].hide_safe = self.method != 'taubin'
+        updateNode(self, context)
+
+    scope: EnumProperty(name='Filter Scope', items=[('All','All',''), ('Vertex','Vertices',''), ('Color','Colors',''), ('Normal','Normals','')], default='All', update=updateNode)
+
     method: EnumProperty(
         name="Method",
         items=methods,
         default='simple',
-        update=updateNode)
+        update=update_sockets)
     iterations: IntProperty(
         name="Iterations",
         default=1,
@@ -48,7 +56,7 @@ class SvO3TriangleMeshSmoothNode(bpy.types.Node, SverchCustomTreeNode, SvRecursi
             update=updateNode)
     filter_mu: FloatProperty(
             name="Mu",
-            default=0.53,
+            default=-0.53,
             update=updateNode)
 
 
@@ -70,6 +78,7 @@ class SvO3TriangleMeshSmoothNode(bpy.types.Node, SverchCustomTreeNode, SvRecursi
 
     def draw_buttons(self, context, layout):
         layout.prop(self, 'method')
+        layout.prop(self, 'scope')
 
 
     def draw_buttons_ext(self, context, layout):
@@ -85,16 +94,32 @@ class SvO3TriangleMeshSmoothNode(bpy.types.Node, SverchCustomTreeNode, SvRecursi
         mesh_out = []
 
         for mesh, iterations, filter_lambda, filter_mu in zip(*params):
-            if iterations < 1:
-                mesh_new = mesh
-            else:
+            if not np.isfinite(iterations) or iterations < 0 or int(iterations) != iterations:
+                raise ValueError('Iterations must be a nonnegative integer')
+            mesh_new = copy.deepcopy(mesh)
+            if iterations and len(mesh.triangles):
+                if self.method != 'simple' and not np.isfinite(filter_lambda):
+                    raise ValueError('Lambda must be finite')
+                if self.method == 'taubin' and not np.isfinite(filter_mu):
+                    raise ValueError('Mu must be finite')
+                scope = getattr(o3d.geometry.FilterScope, self.scope)
+                options = dict(number_of_iterations=int(iterations), filter_scope=scope)
                 if self.method == 'simple':
-                    mesh_new = mesh.filter_smooth_simple(number_of_iterations=iterations)
+                    filtered = mesh.filter_smooth_simple(**options)
                 elif self.method == 'laplacian':
-                    mesh_new = mesh.filter_smooth_laplacian(number_of_iterations=iterations)#, lambda=filter_lamda)
+                    filtered = mesh.filter_smooth_laplacian(lambda_filter=float(filter_lambda), **options)
                 else:
-                    mesh_new = mesh.filter_smooth_taubin(number_of_iterations=iterations)#,lambda=filter_lamda, mu=filter_mu)
-
+                    filtered = mesh.filter_smooth_taubin(lambda_filter=float(filter_lambda), mu=float(filter_mu), **options)
+                # Filters preserve topology. Copy only the selected vertex data
+                # back to the original Legacy copy so UV/material data survive.
+                if self.scope in ('All', 'Vertex'):
+                    mesh_new.vertices = filtered.vertices
+                    if mesh.has_triangle_normals():
+                        mesh_new.compute_triangle_normals()
+                if self.scope in ('All', 'Color') and mesh.has_vertex_colors():
+                    mesh_new.vertex_colors = filtered.vertex_colors
+                if self.scope in ('All', 'Normal') and mesh.has_vertex_normals():
+                    mesh_new.vertex_normals = filtered.vertex_normals
             mesh_out.append(mesh_new)
 
 
