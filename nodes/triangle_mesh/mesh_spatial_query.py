@@ -63,7 +63,7 @@ def as_tensor(vectors):
 class SvO3MeshSpatialQueryNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Distance, signed distance, occupancy or nearest surface point."""
     bl_idname = 'SvO3MeshSpatialQueryNode'
-    bl_label = 'Mesh Spatial Query'
+    bl_label = 'Triangle Mesh Spatial Query'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
 

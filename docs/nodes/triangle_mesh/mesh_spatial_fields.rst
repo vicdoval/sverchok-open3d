@@ -1,5 +1,5 @@
-Mesh Spatial Fields
-===================
+Triangle Mesh Spatial Fields
+============================
 
 Scalar Field exposes unsigned distance, signed distance (negative inside) and occupancy (0 or 1) using native Sverchok scalar field sockets. Signed distance and occupancy assume watertight non-intersecting surfaces. Ray Samples is rounded up to the next odd number when even.
 

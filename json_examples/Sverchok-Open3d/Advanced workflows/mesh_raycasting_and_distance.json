@@ -4,12 +4,12 @@
     "Box": "Frame",
     "Triangulate Mesh": "Frame",
     "Triangle Mesh In": "Frame",
-    "Mesh Raycasting Scene": "Frame",
+    "Triangle Mesh Raycasting Scene": "Frame",
     "Viewer Draw+.001": "Frame",
     "Vector P Field": "Frame.001",
     "Vector in": "Frame.001",
-    "Mesh Raycast": "Frame.001",
-    "Mesh Spatial Query": "Frame.001",
+    "Triangle Mesh Raycast": "Frame.001",
+    "Triangle Mesh Spatial Query": "Frame.001",
     "Viewer Draw+": "Frame.002",
     "Stethoscope MK2": "Frame.002",
     "Stethoscope MK2.001": "Frame.002"
@@ -70,7 +70,7 @@
       "params": {},
       "width": 190
     },
-    "Mesh Raycasting Scene": {
+    "Triangle Mesh Raycasting Scene": {
       "bl_idname": "SvO3MeshRaycastingSceneNode",
       "custom_socket_props": {},
       "height": 100,
@@ -148,7 +148,7 @@
       },
       "width": 190
     },
-    "Mesh Raycast": {
+    "Triangle Mesh Raycast": {
       "bl_idname": "SvO3MeshRaycastNode",
       "custom_socket_props": {},
       "height": 100,
@@ -163,7 +163,7 @@
       },
       "width": 190
     },
-    "Mesh Spatial Query": {
+    "Triangle Mesh Spatial Query": {
       "bl_idname": "SvO3MeshSpatialQueryNode",
       "custom_socket_props": {},
       "height": 100,
@@ -264,53 +264,53 @@
     [
       "Triangle Mesh In",
       0,
-      "Mesh Raycasting Scene",
+      "Triangle Mesh Raycasting Scene",
       0
     ],
     [
-      "Mesh Raycasting Scene",
+      "Triangle Mesh Raycasting Scene",
       0,
-      "Mesh Raycast",
+      "Triangle Mesh Raycast",
       0
     ],
     [
-      "Mesh Raycasting Scene",
+      "Triangle Mesh Raycasting Scene",
       0,
-      "Mesh Spatial Query",
+      "Triangle Mesh Spatial Query",
       0
     ],
     [
       "Vector P Field",
       0,
-      "Mesh Raycast",
+      "Triangle Mesh Raycast",
       1
     ],
     [
       "Vector in",
       0,
-      "Mesh Raycast",
+      "Triangle Mesh Raycast",
       2
     ],
     [
       "Vector P Field",
       0,
-      "Mesh Spatial Query",
+      "Triangle Mesh Spatial Query",
       1
     ],
     [
-      "Mesh Raycast",
+      "Triangle Mesh Raycast",
       1,
       "Viewer Draw+",
       0
     ],
     [
-      "Mesh Raycast",
+      "Triangle Mesh Raycast",
       2,
       "Stethoscope MK2",
       0
     ],
     [
-      "Mesh Spatial Query",
+      "Triangle Mesh Spatial Query",
       0,
       "Stethoscope MK2.001",
       0

@@ -10,7 +10,7 @@ from sverchok_open3d.utils.spatial_fields import O3DScalarField, O3DClosestVecto
 class SvO3MeshVectorFieldNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Closest-surface displacement, position or normal vector field."""
     bl_idname = 'SvO3MeshVectorFieldNode'
-    bl_label = 'Mesh Spatial Vector Field'
+    bl_label = 'Triangle Mesh Spatial Vector Field'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
     geometry_mode: EnumProperty(name='Geometry', items=[

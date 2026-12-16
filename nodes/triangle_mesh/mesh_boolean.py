@@ -20,7 +20,7 @@ def scalar(node, name, prop):
 class SvO3MeshBooleanNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Boolean operation on two closed manifold triangle meshes."""
     bl_idname = 'SvO3MeshBooleanNode'
-    bl_label = 'Mesh Boolean'
+    bl_label = 'Triangle Mesh Boolean'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
     operation: EnumProperty(items=[

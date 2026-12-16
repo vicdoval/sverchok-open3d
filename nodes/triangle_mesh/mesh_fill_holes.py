@@ -20,7 +20,7 @@ def scalar(node, name, prop):
 class SvO3MeshFillHolesNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Triangulate holes up to an approximate radius."""
     bl_idname = 'SvO3MeshFillHolesNode'
-    bl_label = 'Mesh Fill Holes'
+    bl_label = 'Triangle Mesh Fill Holes'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
     radius: FloatProperty(name='Max Radius', default=1.0, min=0, update=updateNode)

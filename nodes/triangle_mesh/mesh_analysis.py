@@ -7,7 +7,7 @@ from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
 class SvO3MeshAnalysisNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Measure surface geometry and check triangle mesh topology."""
     bl_idname = 'SvO3MeshAnalysisNode'
-    bl_label = 'Mesh Analysis'
+    bl_label = 'Triangle Mesh Analysis'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
 

@@ -20,7 +20,7 @@ def scalar(node, name, prop):
 class SvO3MeshClipPlaneNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Clip a mesh against a plane; the cut boundary is not capped."""
     bl_idname = 'SvO3MeshClipPlaneNode'
-    bl_label = 'Mesh Clip Plane'
+    bl_label = 'Triangle Mesh Clip Plane'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
 

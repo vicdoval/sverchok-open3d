@@ -4,10 +4,10 @@
     "Box": "Frame",
     "Triangulate Mesh": "Frame",
     "Triangle Mesh In": "Frame",
-    "Mesh Raycasting Scene": "Frame.001",
+    "Triangle Mesh Raycasting Scene": "Frame.001",
     "Vector P Field": "Frame.001",
     "Vector in": "Frame.001",
-    "Mesh Thickness": "Frame.002",
+    "Triangle Mesh Thickness": "Frame.002",
     "Stethoscope MK2": "Frame.002",
     "Viewer Draw+": "Frame.002",
     "Triangle Mesh Draw Viewer": "Frame.002"
@@ -81,7 +81,7 @@
       "params": {},
       "custom_socket_props": {}
     },
-    "Mesh Raycasting Scene": {
+    "Triangle Mesh Raycasting Scene": {
       "bl_idname": "SvO3MeshRaycastingSceneNode",
       "label": "",
       "location": [
@@ -142,7 +142,7 @@
       "params": {},
       "custom_socket_props": {}
     },
-    "Mesh Thickness": {
+    "Triangle Mesh Thickness": {
       "bl_idname": "SvO3MeshThicknessNode",
       "label": "",
       "location": [
@@ -233,35 +233,35 @@
     [
       "Triangle Mesh In",
       0,
-      "Mesh Raycasting Scene",
+      "Triangle Mesh Raycasting Scene",
       0
     ],
     [
-      "Mesh Raycasting Scene",
+      "Triangle Mesh Raycasting Scene",
       0,
-      "Mesh Thickness",
+      "Triangle Mesh Thickness",
       0
     ],
     [
       "Vector P Field",
       0,
-      "Mesh Thickness",
+      "Triangle Mesh Thickness",
       1
     ],
     [
       "Vector in",
       0,
-      "Mesh Thickness",
+      "Triangle Mesh Thickness",
       2
     ],
     [
-      "Mesh Thickness",
+      "Triangle Mesh Thickness",
       1,
       "Stethoscope MK2",
       0
     ],
     [
-      "Mesh Thickness",
+      "Triangle Mesh Thickness",
       2,
       "Viewer Draw+",
       0

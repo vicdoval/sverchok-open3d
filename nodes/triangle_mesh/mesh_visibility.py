@@ -13,7 +13,7 @@ from sverchok_open3d.utils.spatial_validation import ray_tensor
 class SvO3MeshVisibilityNode(bpy.types.Node, SverchCustomTreeNode, SvRecursiveNode):
     """Check whether finite segments are blocked by a triangle surface."""
     bl_idname = 'SvO3MeshVisibilityNode'
-    bl_label = 'Mesh Visibility'
+    bl_label = 'Triangle Mesh Visibility'
     bl_icon = 'MESH_DATA'
     sv_dependencies = ['open3d']
     geometry_mode: EnumProperty(name='Geometry',items=[
