@@ -14,13 +14,15 @@ from sverchok.utils.nodes_mixins.recursive_nodes import SvRecursiveNode
 from sverchok_open3d.dependencies import open3d as o3d
 from sverchok_open3d.utils.triangle_mesh import triangle_mesh_viewer_map
 
-def extract_components(mesh, labels, counts):
+def extract_components(mesh, labels, counts, face_ids=None):
     """Build compact component meshes without copying the entire source per part."""
     if not len(counts):
         return []
     vertices = np.asarray(mesh.vertices)
     triangles = np.asarray(mesh.triangles)
     order = np.argsort(labels, kind='stable')
+    if face_ids is not None:
+        order = np.asarray(face_ids, dtype=np.int64)[order]
     boundaries = np.concatenate(([0], np.cumsum(counts,dtype=np.int64)))
     vertex_attrs = [(name,np.asarray(getattr(mesh,name))) for name,present in
                     (('vertex_normals',mesh.has_vertex_normals()),

@@ -16,7 +16,7 @@ def ids(config):
         yield config[1]
 
 node_ids=list(ids(nodes_index()))
-assert len(node_ids)==74
+assert len(node_ids)==78
 
 def categories():
     return [c for c in get_add_node_menu() if getattr(c,'name',None)=='Open 3D']
